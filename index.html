@@ -110,9 +110,9 @@ input[type=range]{width:130px;accent-color:var(--acc)}
     <h1>BULL<br><span>ROYALE</span></h1>
     <p class="sub">Drop onto Bull Island, crack open loot boxes, gear up and be the last player standing while the zone closes in.</p>
     <div><button class="big" id="bPlay">▶ PLAY</button></div>
-    <div class="mrow"><button class="sec" id="bLock">Locker</button><button class="sec" id="bTut">Tutorial</button><button class="sec" id="bHow">Controls</button></div>
+    <div class="mrow"><button class="sec" id="bHub">Hub</button><button class="sec" id="bLock">Locker</button><button class="sec" id="bTut">Tutorial</button><button class="sec" id="bHow">Controls</button></div>
     <div id="acctChip" class="achip"></div>
-    <div id="lvl" class="lvl"></div>
+    <div id="lvl" class="lvl"></div><div id="rankM" class="lvl" style="margin-top:6px"></div>
     <div class="stats"><div><b id="stC"><i class="coin"></i>0</b>Coins</div><div><b id="stW">0</b>Wins</div><div><b id="stK">0</b>Kills</div><div><b id="stG">0</b>Matches</div></div>
   </div>
   <div class="col">
@@ -121,6 +121,7 @@ input[type=range]{width:130px;accent-color:var(--acc)}
       <div id="tab-solo">
         <div class="set"><label>Mode</label><div class="seg" id="sMode"><button data-v="solo">Solo</button><button data-v="squad">Squads (4)</button></div></div>
         <div class="set"><label>Max players<small>You + bots in the match</small></label><div class="step"><button id="pMinus" aria-label="Fewer players">−</button><output id="pVal">13</output><button id="pPlus" aria-label="More players">+</button></div></div>
+        <div class="set"><label>Ranked<small>Win Rank Points (RP) — harder bots</small></label><div class="seg" id="sRank"><button data-v="0">Off</button><button data-v="1">On</button></div></div>
         <div class="set"><label>Bot skill</label><div class="seg" id="sDiff"><button data-v="0">Easy</button><button data-v="1">Normal</button><button data-v="2">Hard</button></div></div>
         <div class="rars" id="rarLegend"></div>
       </div>
@@ -163,6 +164,8 @@ input[type=range]{width:130px;accent-color:var(--acc)}
 <tr><td>Jump · Reload · Heal</td><td>JUMP · ↻ · ✚ · Space · R · Q</td></tr>
 <tr><td>Switch gun</td><td>Tap a gun card · 1 / 2 · mouse wheel</td></tr>
 <tr><td>Camera</td><td>1st / 3rd button under the map · V — aiming always looks down the sight (red dot), the sniper uses its scope</td></tr>
+<tr><td>Crouch · Prone · Slide</td><td>CROUCH / PRONE buttons · C / Z — crouch while sprinting to slide · JUMP stands you up</td></tr>
+<tr><td>Ping · Chat · Emote</td><td>PING marks what you aim at (enemy, loot, vehicle or a spot) for your squad · CHAT quick messages · EMOTE · X / J / B</td></tr>
 <tr><td>Bag · Map</td><td>BAG · tap the minimap · Tab · M</td></tr>
 <tr><td>Driving</td><td>Joystick steers, GAS and BRAKE pedals · W/S gas &amp; brake, A/D steer, H horn, E leave</td></tr>
 <tr><td>Tank</td><td>Drive like a car · aim the turret by looking around · CANNON button / left click fires (3 s reload, big splash damage)</td></tr>
@@ -265,6 +268,15 @@ body.touch #teamP{top:52%;left:calc(max(10px,env(safe-area-inset-left)) + 80px);
 #tBag{width:52px;height:40px;border-radius:10px!important;right:calc(max(14px,env(safe-area-inset-right)) + 72px);bottom:calc(max(18px,env(safe-area-inset-bottom)) + 126px)}
 #tNade{width:52px;height:52px;right:calc(max(14px,env(safe-area-inset-right)) + 226px);bottom:calc(max(18px,env(safe-area-inset-bottom)) + 20px);font-size:11px!important}
 #tNadeS{width:34px;height:34px;right:calc(max(14px,env(safe-area-inset-right)) + 236px);bottom:calc(max(18px,env(safe-area-inset-bottom)) + 80px);font-size:16px!important}
+#tCrouch{width:58px;height:44px;border-radius:12px!important;right:calc(max(14px,env(safe-area-inset-right)) + 4px);bottom:calc(max(18px,env(safe-area-inset-bottom)) + 182px);font-size:11px!important}
+#tProne{width:58px;height:44px;border-radius:12px!important;right:calc(max(14px,env(safe-area-inset-right)) + 66px);bottom:calc(max(18px,env(safe-area-inset-bottom)) + 182px);font-size:11px!important}
+#tPing{width:46px;height:40px;border-radius:10px!important;left:calc(max(14px,env(safe-area-inset-left)) + 6px);top:calc(38% + 66px);font-size:11px!important;color:#ffd23f}
+#tChat{width:46px;height:40px;border-radius:10px!important;left:calc(max(14px,env(safe-area-inset-left)) + 6px);top:calc(38% + 112px);font-size:11px!important}
+#tEmote{width:52px;height:40px;border-radius:10px!important;right:calc(max(14px,env(safe-area-inset-right)) + 128px);bottom:calc(max(18px,env(safe-area-inset-bottom)) + 182px);font-size:11px!important}
+#qcP{left:50%;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 150px);transform:translateX(-50%);display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:8px;z-index:52}
+#qcP button,#emoteL button{min-height:42px;padding:0 10px;border-radius:9px;background:rgba(255,255,255,.12);font-weight:700;font-size:13px;white-space:nowrap}
+#emoteP{left:50%;top:50%;transform:translate(-50%,-50%);width:min(360px,90vw);z-index:52}#emoteL{display:grid;grid-template-columns:1fr 1fr;gap:6px}#emoteL button{border:2px solid #555}
+.ping{position:absolute;transform:translate(-50%,-100%);text-align:center;font:700 16px 'Russo One';text-shadow:0 1px 3px #000;line-height:1}.ping b{display:block;font:700 11px 'Chakra Petch'}.ping small{display:block;color:#fff;font-weight:600}
 #tView{width:44px;height:44px;right:calc(max(14px,env(safe-area-inset-right)) + 4px);top:calc(max(8px,env(safe-area-inset-top)) + clamp(140px,21vw,210px));font-size:12px!important}
 #tAct{min-width:120px;height:48px;padding:0 14px;border-radius:12px!important;right:calc(max(14px,env(safe-area-inset-right)) + 150px);top:40%;background:rgba(255,122,26,.78)!important;color:#120800;font-size:15px!important;border-color:#ffd2b0!important}
 #tGas{width:84px;height:110px;border-radius:14px!important;right:calc(max(18px,env(safe-area-inset-right)) + 10px);bottom:calc(max(18px,env(safe-area-inset-bottom)) + 14px);background:rgba(40,160,70,.5)!important}
@@ -279,7 +291,7 @@ body.touch #teamP{top:52%;left:calc(max(10px,env(safe-area-inset-left)) + 80px);
   <div id="joyHint"></div><div id="joy"><i></i></div>
   <div class="tb" id="tFire">FIRE</div><div class="tb" id="tFire2">FIRE</div>
   <div class="tb" id="tAim">AIM</div><div class="tb" id="tJump">JUMP</div>
-  <div class="tb" id="tRel">↻</div><div class="tb" id="tHeal">✚</div><div class="tb" id="tBag">BAG</div><div class="tb" id="tView">3rd</div><div class="tb" id="tNade">NADE</div><div class="tb" id="tNadeS">⟳</div>
+  <div class="tb" id="tRel">↻</div><div class="tb" id="tHeal">✚</div><div class="tb" id="tBag">BAG</div><div class="tb" id="tView">3rd</div><div class="tb" id="tNade">NADE</div><div class="tb" id="tNadeS">⟳</div><div class="tb" id="tCrouch">CROUCH</div><div class="tb" id="tProne">PRONE</div><div class="tb" id="tPing">PING</div><div class="tb" id="tChat">CHAT</div><div class="tb" id="tEmote">EMOTE</div>
   <div class="tb hide" id="tAct">OPEN</div>
   <div class="tb hide" id="tGas">GAS</div><div class="tb hide" id="tBrake">BRAKE</div><div class="tb hide" id="tHorn">HORN</div>
   <div class="tb hide" id="tChute">JUMP!</div>
@@ -333,6 +345,18 @@ body.touch #teamP{top:52%;left:calc(max(10px,env(safe-area-inset-left)) + 80px);
 #acctP.hide{display:none}#acctForm{width:min(380px,94vw)}
 .af{display:block;font-weight:600;font-size:14px;margin-top:8px}.af .tin{width:100%;margin-top:4px}.af.hide{display:none}
 .achip{margin-top:10px;font-size:13px;color:var(--dim)}.achip b{color:var(--ink)}.achip button{color:var(--acc);font-weight:700;text-decoration:underline;padding:4px}
+#hubP{inset:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));z-index:72;display:flex;flex-direction:column;overflow:hidden}#hubP.hide{display:none}
+#hubL{flex:1;overflow:auto;touch-action:pan-y;min-height:0}
+.rkb{font:13px 'Russo One';padding:2px 8px;border:1px solid;border-radius:6px}
+.shopg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.shi{border:2px solid #555;border-radius:12px;background:rgba(255,255,255,.06);padding:10px;text-align:left;display:flex;flex-direction:column;gap:3px;min-height:120px}.shi.feat{background:linear-gradient(160deg,rgba(255,122,26,.25),rgba(255,255,255,.04))}
+.shi b{font-size:15px}.shi small{font-size:12px;font-weight:700}.shi span{margin-top:auto;font:16px 'Russo One';color:#ffd23f}.shi s{color:var(--dim);font-size:12px}.shi .sw{display:block;height:16px;border-radius:5px}
+.tag2{font-style:normal;font-size:10px;font-weight:700;color:#120800;background:var(--acc);border-radius:5px;padding:1px 6px;align-self:flex-start}.tag2.off{background:#46d369}
+.passr{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;touch-action:pan-x}
+.pt{flex:none;width:112px;min-height:86px;border:2px solid rgba(255,255,255,.15);border-radius:10px;padding:6px;background:rgba(255,255,255,.05);display:flex;flex-direction:column;gap:2px;position:relative}.pt small{color:var(--dim);font-size:11px}.pt b{font-size:13px}.pt.sp{background:rgba(180,92,255,.14)}.pt.got{opacity:.6}.pt span{position:absolute;top:4px;right:6px;color:#46d369;font-weight:700}
+.achg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px}
+.ach{display:flex;align-items:center;gap:8px;padding:8px;border-radius:10px;background:rgba(255,255,255,.05)}.ach>i{font-style:normal;font-size:22px;color:#777}.ach.got>i{color:#ffd23f}.ach div{flex:1}.ach b{display:block;font-size:14px}.ach small{color:var(--dim);font-size:12px}.ach span{font:14px 'Russo One';color:#ffd23f;white-space:nowrap}.ach.got{background:rgba(255,210,63,.1)}
+.lbt{display:flex;flex-direction:column;gap:4px}.lbr{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:8px;background:rgba(255,255,255,.05)}.lbr span{font:15px 'Russo One';width:36px;color:var(--acc)}.lbr b{flex:1}.lbr small{color:var(--dim);font-size:12px}.lbr.me{outline:2px solid var(--acc)}
 #tutP{left:50%;top:max(80px,calc(env(safe-area-inset-top) + 74px));transform:translateX(-50%);width:min(460px,64vw);padding:12px 14px;z-index:30}
 #tutP .tn{font-size:12px;font-weight:700;color:var(--acc)}
 #tutP p{margin:4px 0 8px;font-weight:600;font-size:15px}
@@ -354,7 +378,7 @@ body.touch #teamP{top:52%;left:calc(max(10px,env(safe-area-inset-left)) + 80px);
   <div class="lkg">
     <div class="lkv"><canvas id="lkCv"></canvas><small>Drag to spin · skins are looks only</small></div>
     <div class="lkr">
-      <div class="tabs" id="lkTabs"><button data-t="o" class="on">Outfit</button><button data-t="h">Hat</button><button data-t="g">Gun skins</button><button data-t="c">Parachute</button><button data-t="b">Body</button></div>
+      <div class="tabs" id="lkTabs"><button data-t="o" class="on">Outfit</button><button data-t="h">Hat</button><button data-t="g">Guns</button><button data-t="c">Chute</button><button data-t="e">Emotes</button><button data-t="b">Body</button></div>
       <div class="seg hide" id="lkGun" style="margin-bottom:8px;flex-wrap:wrap"></div>
       <div id="lkL" class="lkl"></div>
       <p class="lkhow">Each match costs 5 coins to enter (free if you have less than 5). Earn coins back: 5 for playing, 10 per kill, 50 for top 3, 20 for top 10, and the winner gets 100 + the whole prize pool (5 × players).</p>
@@ -374,6 +398,14 @@ body.touch #teamP{top:52%;left:calc(max(10px,env(safe-area-inset-left)) + 80px);
     <button class="sec" id="acctGuest" type="button" style="width:100%;margin-top:10px">Play as guest</button>
     <p style="font-size:12px;color:var(--dim);margin:10px 0 0;text-align:center">Your coins, level, skins, stats, daily challenges and friends are saved in your account, so you can log in on any device.</p>
   </form>
+</div>
+<div id="pings" style="position:fixed;inset:0;z-index:19;pointer-events:none"></div>
+<div id="qcP" class="panel hide"><button data-qc="0">Enemy here!</button><button data-qc="1">Need help!</button><button data-qc="2">Follow me!</button><button data-qc="3">Loot here!</button><button data-qc="4">Wait for me!</button><button data-qc="5">Good game!</button></div>
+<div id="emoteP" class="panel hide"><div class="ph" style="margin-bottom:6px"><h3>Emotes</h3><button onclick="this.closest('.panel').classList.add('hide')">✕</button></div><div id="emoteL"></div></div>
+<div id="hubP" class="panel hide">
+  <div class="ph"><h3>Hub</h3><span class="cbal"><i class="coin"></i><b id="hubC">0</b></span><button id="hubX">✕ Close</button></div>
+  <div class="tabs" id="hubTabs"><button data-t="shop" class="on">Daily shop</button><button data-t="pass">Season pass</button><button data-t="ach">Badges</button><button data-t="lb">Leaderboard</button></div>
+  <div id="hubL"></div>
 </div>
 <div id="flashO"></div>
 <div id="showBan" class="hide"></div>
@@ -1551,7 +1583,7 @@ class Char {
     this.p = new THREE.Vector3(); this.vel = new THREE.Vector3(); this.vy = 0; this.yaw = 0; this.pitch = 0;
     this.hp = 100; this.alive = true; this.boost = 0;
     this.w = [null, null]; this.cur = 0; this.vest = null; this.helmet = null; this.pack = null; this.outfit = null;
-    this.ammo = { light: 0, rifle: 0, shell: 0, sniper: 0 }; this.meds = { bandage: 0, drink: 0, firstaid: 0, medkit: 0 }; this.gren = { frag: 0, smoke: 0, flash: 0 }; this.gsel = 'frag'; this.knocked = false; this.khp = 0; this.atts = []; this.rev = null; this.dance = false; this.streak = 0; this.lastKillT = -99;
+    this.ammo = { light: 0, rifle: 0, shell: 0, sniper: 0 }; this.meds = { bandage: 0, drink: 0, firstaid: 0, medkit: 0 }; this.gren = { frag: 0, smoke: 0, flash: 0 }; this.gsel = 'frag'; this.knocked = false; this.khp = 0; this.atts = []; this.rev = null; this.dance = false; this.stance = 'stand'; this.slide = 0; this.emote = null; this.streak = 0; this.lastKillT = -99;
     this.kills = 0; this.dmg = 0; this.state = 'plane'; this.ground = false; this.reload = 0; this.cd = 0; this.heal = null;
     this.walk = 0; this.stepT = 0; this.veh = null; this.deadT = 0; this.jumpAt = 1; this.place = 0; this.shots = []; this.sig = '';
     this.look = o.look || randLook(); this.hatKey = null; this.lookKey = '';
@@ -1585,8 +1617,8 @@ class Char {
     if (parts[1]) { const b = parts[1].split(','); this.look = { o: b[0], h: b[1], c: b[2], g: { any: b[3] }, skin: +b[4] || 0, hair: +b[5] || 0 }; } const n = i => +a[i]; this.w = [a[0] ? { t: 'weapon', k: a[0], r: n(1), mag: 99 } : null, null]; this.cur = 0; this.vest = n(2) >= 0 ? mkGear('vest', n(2)) : null; this.helmet = n(3) >= 0 ? mkGear('helmet', n(3)) : null; this.pack = n(4) >= 0 ? { t: 'pack', r: n(4) } : null; this.outfit = n(5) >= 0 ? { t: 'outfit', r: n(5) } : null; this.applyLook(); }
   remove() { if (this.m.root.parent) this.m.root.parent.remove(this.m.root); }
 }
-const eyeOf = (c, o) => o.set(c.p.x, c.p.y + 1.62, c.p.z);
-const chestOf = (c, o) => o.set(c.p.x, c.p.y + 1.25, c.p.z);
+const eyeOf = (c, o) => o.set(c.p.x, c.p.y + (c.stance ? stEye(c) : 1.62), c.p.z);
+const chestOf = (c, o) => o.set(c.p.x, c.p.y + (c.stance ? stChest(c) : 1.25), c.p.z);
 const totalMeds = c => c.meds.bandage + c.meds.drink + c.meds.firstaid + c.meds.medkit;
 const isLocal = c => c.isP || c.dummy || (c.bot && amHost());
 
@@ -1758,6 +1790,7 @@ function setupMatch(seed, humans, max, mode, diff, squad) {
     const mil = TOWNS.find(t => t.mil), bt = TOWNS[0], dk = TOWNS.find(t => t.n === 'Klang Docks');
     for (const [T, kind, n] of [[mil, 'tank', 2], [mil, 'heli', 1], [bt, 'heli', 1], [dk, 'heli', 1]]) for (let i = 0; i < n; i++) { const sp = freeSpot(T, kind === 'tank' ? 3.2 : 4.5); if (sp) VH.push(new Veh(VH.length, kind, clamp(rollR(2), 1, 4), sp.x, sp.z, R() * 6.28)); }
   }
+  { const r1_ = R(), r2_ = R(); G.tod = mode === 'tut' ? 'day' : r1_ < .45 ? 'day' : r1_ < .72 ? 'sunset' : 'night'; G.wx = mode === 'tut' ? 'clear' : r2_ < .55 ? 'clear' : r2_ < .8 ? 'rain' : 'fog'; }
   const a = R() * Math.PI * 2, cx = (R() - .5) * 500, cz = (R() - .5) * 500;
   G.pa.set(cx - Math.sin(a) * 1150, 330, cz - Math.cos(a) * 1150); G.pb.set(cx + Math.sin(a) * 1150, 330, cz + Math.cos(a) * 1150); G.pdur = 2300 / 78;
   G.ZL = [{ cx: 0, cz: 0, r: 950 }]; let prev = G.ZL[0];
@@ -1778,6 +1811,7 @@ function setupMatch(seed, humans, max, mode, diff, squad) {
   if (G.squad && ME) { const tm = CH.filter(c => c.team === ME.team && c.bot), lead = tm[0]; for (const b of tm) { b.jumpAt = .2 + R() * .05; b.ai.land = null; b.ai.follow = true; } }
   RNG = Math.random;
   for (const c of CH) { c.state = 'plane'; c.m.root.visible = false; }
+  setAtmosphere(G.tod, G.wx);
   G.T = 0; G.over = false; G.mode = mode; G.max = max; G.diff = diff; G.alive = CH.length; G.kills = 0;
   G.plane = makePlane(); scene.add(G.plane); G.plane.position.copy(G.pa); G.plane.lookAt(G.pb);
   zoneWall.visible = nextRing.visible = mode !== 'tut';
@@ -1838,7 +1872,7 @@ function moveChar(c, mx, mz, speed, dt) {
   c.vy -= 22 * dt; c.p.y += c.vy * dt;
   let gh = groundAt(c.p.x, c.p.z); if (water) gh = Math.max(gh, WL - 1.25);
   if (c.p.y <= gh || (c.ground && c.vy <= 0 && c.p.y - gh < .6)) { c.p.y = gh; c.vy = 0; c.ground = true; } else c.ground = false;
-  collide(c.p, .38, c.p.y + .1, c.p.y + 1.8);
+  collide(c.p, .38, c.p.y + .1, c.p.y + ST_TOP[c.knocked ? 'prone' : (c.stance || 'stand')]);
   c.p.x = clamp(c.p.x, -885, 885); c.p.z = clamp(c.p.z, -885, 885);
   const sp = Math.hypot(c.vel.x, c.vel.z); c.walk += sp * dt * 1.9; c.spd = sp; c.inWater = water;
   if (c.ground && sp > 2.2) { c.stepT -= dt * sp / 5.5; if (c.stepT <= 0) { c.stepT = .4; if (ME) { const d = c.isP ? 0 : c.p.distanceTo(ME.p); if (d < 45) sStep(d, panOf(c.p), water); } } }
@@ -1849,10 +1883,13 @@ function poseChar(c, dt) {
   if (c.state === 'ride') { m.legL.rotation.x = m.legR.rotation.x = -1.4; m.root.rotation.set(0, angDiff(c.veh.yaw, c.yaw), 0); m.up.rotation.x = -c.pitch; m.armsGun.visible = !!c.wep; m.armsIdle.visible = !c.wep; m.ia.rotation.x = m.ib.rotation.x = -1.1; return; }
   m.root.position.copy(c.p); m.root.rotation.y = c.yaw;
   if (c.state === 'dead') { c.deadT += dt; m.root.rotation.x = -Math.min(1, c.deadT * 2.4) * Math.PI / 2; if (c.deadT > 2.2) m.root.visible = false; return; }
+  if (c.emote && emotePose(c, dt)) return;
   if (c.dance) { const t = G.T * 6; m.root.rotation.x = 0; m.root.rotation.y = c.yaw + Math.sin(t * .25) * .8; m.root.position.y = c.p.y + Math.abs(Math.sin(t)) * .25; m.ia.rotation.x = -2.8 + Math.sin(t) * .6; m.ib.rotation.x = -2.8 - Math.sin(t) * .6; m.ia.rotation.z = .3; m.ib.rotation.z = -.3; m.legL.rotation.x = Math.sin(t) * .5; m.legR.rotation.x = -Math.sin(t) * .5; m.armsGun.visible = false; m.armsIdle.visible = true; m.up.rotation.x = 0; return; }
   m.ia.rotation.z = m.ib.rotation.z = 0;
   if (c.knocked) { m.root.rotation.x = -1.3; m.root.position.y = c.p.y + .25; const k2 = Math.min(1, (c.spd || 0) / 1.2); m.legL.rotation.x = Math.sin(c.walk * 2) * .4 * k2; m.legR.rotation.x = -Math.sin(c.walk * 2) * .4 * k2; m.ia.rotation.x = -2.6 + Math.sin(c.walk * 2) * .5 * k2; m.ib.rotation.x = -2.6 - Math.sin(c.walk * 2) * .5 * k2; m.armsGun.visible = false; m.armsIdle.visible = true; m.up.rotation.x = 0; return; }
   m.root.rotation.x = c.state === 'fall' ? 1.05 : 0;
+  if (c.state === 'ground' && c.stance === 'crouch') { m.root.position.y = c.p.y - .42; const k3 = Math.min(1, (c.spd || 0) / 2.5) * .35; m.legL.rotation.x = -1.25 + Math.sin(c.walk * 1.4) * k3; m.legR.rotation.x = .15 - Math.sin(c.walk * 1.4) * k3; m.up.rotation.x = -c.pitch; m.ia.rotation.x = m.ib.rotation.x = -.3; m.armsGun.visible = !!c.wep; m.armsIdle.visible = !c.wep; if (c.reload > 0) m.up.rotation.x = .5; return; }
+  if (c.state === 'ground' && c.stance === 'prone') { m.root.rotation.x = 1.45; m.root.position.y = c.p.y + .18; const k4 = Math.min(1, (c.spd || 0) / 1) * .35; m.legL.rotation.x = Math.sin(c.walk * 2) * k4; m.legR.rotation.x = -Math.sin(c.walk * 2) * k4; m.up.rotation.x = -1.45 - c.pitch; m.ia.rotation.x = -2.6; m.ib.rotation.x = -2.6; m.armsGun.visible = !!c.wep; m.armsIdle.visible = !c.wep; return; }
   const k = Math.min(1, (c.spd || 0) / 4) * .75;
   m.legL.rotation.x = c.state === 'fall' ? .3 : c.state === 'chute' ? .15 : Math.sin(c.walk) * k; m.legR.rotation.x = c.state === 'fall' ? -.1 : c.state === 'chute' ? -.15 : -Math.sin(c.walk) * k;
   if (!c.ground && c.state === 'ground') { m.legL.rotation.x = -.5; m.legR.rotation.x = .3; }
@@ -1873,7 +1910,7 @@ function tickTimers(c, dt) {
   if (c.reload > 0) { c.reload -= dt; if (c.reload <= 0) { c.reload = 0; const it = c.wep; if (it) { const s = wstats(it), n = Math.min(s.mag - it.mag, c.ammo[s.ammo]); it.mag += n; c.ammo[s.ammo] -= n; } } }
   if (c.heal) {
     c.heal.t += dt;
-    if (c.heal.t >= c.heal.T) { const M = MEDS[c.heal.k]; c.meds[c.heal.k]--; const h0 = c.hp; c.hp = Math.max(c.hp, Math.min(M.max, c.hp + M.heal)); if (c.isP) chal('heal', c.hp - h0); if (M.boost) c.boost = Math.min(100, c.boost + M.boost); c.heal = null; if (c.isP) { sPick(); TUT.ev('healed'); } }
+    if (c.heal.t >= c.heal.T) { const M = MEDS[c.heal.k]; c.meds[c.heal.k]--; const h0 = c.hp; c.hp = Math.max(c.hp, Math.min(M.max, c.hp + M.heal)); if (c.isP) { chal('heal', c.hp - h0); G.healed = true; } if (M.boost) c.boost = Math.min(100, c.boost + M.boost); c.heal = null; if (c.isP) { sPick(); TUT.ev('healed'); } }
   }
   if (c.boost > 0) { c.boost = Math.max(0, c.boost - dt * 1.2); if (c.hp < 100) c.hp = Math.min(100, c.hp + dt * .9); }
 }
@@ -1897,7 +1934,7 @@ function rayChars(o, d, maxT, ex) {
     if (c === ex || !c.alive || c.state === 'plane' || (G.squad && mates(c, ex))) continue;
     const px = c.p.x - o.x, py = c.p.y + 1 - o.y, pz = c.p.z - o.z, s = px * d.x + py * d.y + pz * d.z;
     if (s < 0 || s > bt + 1.5) continue; if (px * px + py * py + pz * pz - s * s > 4) continue;
-    for (const [hy, r, hd] of (c.state === 'drive' ? SPH_SIT : SPH_STAND)) { const t = raySphere(o, d, c.p.x, c.p.y + hy, c.p.z, r); if (t < bt) { bt = t; best = { c, t, head: !!hd }; } }
+    for (const [ox, hy, oz, r, hd] of charSpheres(c)) { const t = raySphere(o, d, c.p.x + ox, c.p.y + hy, c.p.z + oz, r); if (t < bt) { bt = t; best = { c, t, head: !!hd }; } }
   }
   return best;
 }
@@ -1920,6 +1957,7 @@ function fireWeapon(c, o, dir) {
   const it = c.wep, s = wstats(it); it.mag--; c.cd = 60 / s.rpm;
   const mz = muzzleOf(c, _gp.set(0, 0, 0)).clone();
   let spread = s.spread;
+  spread *= stanceSpread(c); c.emote = null;
   if (c.isP) { spread *= (PL.aim ? .45 : s.hip) * ((c.spd || 0) > 1 ? 1.7 : 1) * (c.ground ? 1 : 2.5); spread += PL.bloom; PL.bloom = Math.min(PL.bloom + s.recoil * .45, .05); }
   else spread += c.ai.err || 0;
   for (let k = 0; k < s.pellets; k++) {
@@ -1936,6 +1974,7 @@ function fireWeapon(c, o, dir) {
   }
   recShot(mz, _end); if (c.isP || (ME && c.p.distanceTo(ME.p) < 80)) PL.lastFight = G.T;
   glow(mz, '#ffc46b', it.k === 'shotgun' ? .9 : .55, .05);
+  if (c.isP) { if (it.k === 'pistol') G.usedPistol = true; else G.usedOther = true; }
   if (c.isP) { VM.kick = Math.min(.12, VM.kick + (it.k === 'shotgun' || it.k === 'sniper' ? .07 : .025)); sShot(it.k, s.quiet ? 18 : 0, 0, true); muzzleLight.position.copy(mz); muzzleLight.intensity = 8; muzzleLight.distance = 14; PL.recov += s.recoil * .9; PL.camPitch += s.recoil * .9; PL.camYaw += (R() - .5) * s.recoil * .5; shake(s.recoil * 6); }
   else if (ME) { const d = c.p.distanceTo(ME.p); sShot(it.k, s.quiet ? d * 2.5 + 30 : d, panOf(c.p)); if (d < 120) { muzzleLight.position.copy(mz); muzzleLight.intensity = Math.max(muzzleLight.intensity, 5); } }
 }
@@ -2055,6 +2094,7 @@ function botFindTarget(b, D) {
     if (c === b || !c.alive || c.dummy || (G.squad && mates(c, b)) || !(c.state === 'ground' || c.state === 'drive' || c.state === 'chute')) continue;
     const dx = c.p.x - b.p.x, dz = c.p.z - b.p.z, d = Math.hypot(dx, dz); if (d > bd) continue;
     if (d > 18 && c !== b.ai.hurtBy && Math.abs(angDiff(b.yaw, Math.atan2(dx, dz))) > 1.6) continue;
+    if (d > bd * ATM.vis * (c.stance === 'prone' ? .45 : c.stance === 'crouch' ? .8 : 1) && c !== b.ai.hurtBy) continue;
     chestOf(c, _v2); _v3.subVectors(_v2, _v1); const L = _v3.length(); _v3.divideScalar(L);
     if (rayWorld(_v1, _v3, L, true) < L - .8 || (SMOKES.length && smokeBlocks(_v1, _v2))) continue;
     best = c; bd = d;
@@ -2069,6 +2109,7 @@ function botGoal(b, z) {
   const A = b.ai;
   const urgent = (Math.hypot(b.p.x - z.next.cx, b.p.z - z.next.cz) > z.next.r * .9 && (z.stage === 'shrink' || z.left < 40)) || Math.hypot(b.p.x - z.cx, b.p.z - z.cz) > z.r - 10;
   if (urgent) { const an = R() * 6.28, d = R() * z.next.r * .6; return { type: 'zone', wp: [{ x: z.next.cx + Math.cos(an) * d, z: z.next.cz + Math.sin(an) * d }] }; }
+  if (A.ping && G.T - A.ping.t < 12 && Math.hypot(A.ping.p.x - b.p.x, A.ping.p.z - b.p.z) > 6) return { type: 'move', wp: [{ x: A.ping.p.x + rand(-4, 4), z: A.ping.p.z + rand(-4, 4) }] };
   if (A.follow && ME && ME.alive && ME.state !== 'plane') {
     const dm = Math.hypot(ME.p.x - b.p.x, ME.p.z - b.p.z);
     if (dm > 30 && b.wep) return { type: 'move', wp: [{ x: ME.p.x + rand(-8, 8), z: ME.p.z + rand(-8, 8) }] };
@@ -2129,12 +2170,13 @@ function botUpdate(b, dt) {
       }
     }
   }
+  if (!T) b.stance = 'stand';
   let mvx = 0, mvz = 0, speed = 5.4, faced = false;
   const dzc = Math.hypot(b.p.x - z.cx, b.p.z - z.cz) || 1, out = dzc > z.r - 6;
   if (b.heal) { if (T) b.heal = null; else { moveChar(b, 0, 0, 0, dt); return; } }
   if (T && gun) {
     const dx = T.p.x - b.p.x, dz = T.p.z - b.p.z, d = Math.hypot(dx, dz) || 1, tx = dx / d, tz = dz / d, s = wstats(b.wep);
-    A.st = (A.st || 0) - dt; if (A.st <= 0) { A.st = .7 + R() * 1.3; A.sd = R() < .5 ? -1 : 1; A.hop = R() < .12; }
+    A.st = (A.st || 0) - dt; if (A.st <= 0) { A.st = .7 + R() * 1.3; A.sd = R() < .5 ? -1 : 1; A.hop = R() < .12; b.stance = R() < .3 ? 'crouch' : 'stand'; if (!A.called) { A.called = 1; botChat(b, 'Enemy here!'); } }
     mvx = -tz * A.sd * .8; mvz = tx * A.sd * .8;
     if (d > s.ideal * 1.4) { mvx += tx; mvz += tz; } else if (d < s.ideal * .5) { mvx -= tx * .8; mvz -= tz * .8; }
     if (out) { mvx += (z.cx - b.p.x) / dzc * 1.5; mvz += (z.cz - b.p.z) / dzc * 1.5; }
@@ -2262,12 +2304,13 @@ function playerUpdate(dt) {
   reviveTick(c, dt);
   if (c.knocked) { moveChar(c, mx, mz, 1.2 * il, dt); c.yaw = PL.camYaw; c.pitch = 0; PL.fire = false; PL.aim = false; return; }
   if (c.rev && il > .3) c.rev = null;
-  const sprint = (PL.keys.ShiftLeft || PL.keys.ShiftRight || Math.hypot(PL.mx, PL.my) > .94) && iy > .3 && !PL.aim;
-  let sp = PL.aim ? 2.9 : sprint ? 7.6 : 5.4; if (c.heal) sp = Math.min(sp, 2.2); if (c.boost > 0) sp *= 1.06;
-  moveChar(c, mx, mz, sp * il, dt);
+  const sprint = (PL.keys.ShiftLeft || PL.keys.ShiftRight || Math.hypot(PL.mx, PL.my) > .94) && iy > .3 && !PL.aim && c.stance === 'stand';
+  let sp = PL.aim ? 2.9 : sprint ? 7.6 : 5.4; if (c.heal) sp = Math.min(sp, 2.2); if (c.boost > 0) sp *= 1.06; sp = stanceSpeed(c, sp);
+  if (c.slide > 0) { c.slide -= dt; const k = 10 * Math.max(0, c.slide / .9); moveChar(c, Math.sin(c.slideDir), Math.cos(c.slideDir), Math.max(k, 2.9), dt); }
+  else moveChar(c, mx, mz, sp * il, dt);
   if (il > .1 && G.mode === 'tut') TUT.ev('move');
   c.yaw = PL.camYaw; c.pitch = PL.camPitch;
-  if (PL.jump) { PL.jump = false; if (c.ground) { c.vy = 6.4; c.ground = false; TUT.ev('jump'); } }
+  if (PL.jump) { PL.jump = false; if (c.stance !== 'stand') c.stance = c.stance === 'prone' ? 'crouch' : 'stand'; else if (c.ground) { c.vy = 6.4; c.ground = false; TUT.ev('jump'); } }
   playerShoot(c);
   if (c.ground && c.spd > .5) PL.walked = (PL.walked || 0) + c.spd * dt;
   PL.bloom = Math.max(0, PL.bloom - dt * .07);
@@ -2330,7 +2373,7 @@ function fireCannon(c, v) {
   const dir = aim.clone().sub(mz).normalize(), res = hitScan(mz, dir, 450, c), end = mz.clone().addScaledVector(dir, Math.min(res.t, 450));
   tracer(mz, end); glow(mz, '#ffb347', 2.2, .12); smoke(mz, '#666', 1.5, 1.2, 0, .6, 0, 2);
   sShot('cannon', 0, 0, true); shake(.8);
-  blast(end, c, 8, 150, 600, v);
+  blast(end, c, 8, 150, 600, v, 'cannon');
   c.shots.push(['cannon', +mz.x.toFixed(1), +mz.y.toFixed(1), +mz.z.toFixed(1), +end.x.toFixed(1), +end.y.toFixed(1), +end.z.toFixed(1)]);
 }
 function cannonBlast(att, p, own) {
@@ -2390,13 +2433,13 @@ function updateCamera(dt) {
     pivot.set(v.p.x, v.p.y + (v.kind === 'heli' ? 2.6 : v.kind === 'tank' ? 3 : 2.1), v.p.z); dist = v.kind === 'bike' ? 5 : v.kind === 'heli' ? 13 : v.kind === 'tank' ? 10 : 7.5; side = 0; up = v.kind === 'heli' ? 2 : .6; fov = 70 + Math.min(14, Math.abs(v.spd) * .3);
   } else if (c.state === 'dead') { const sp = G.squad ? CH.find(o => o.alive && o.team === c.team && o.state !== 'plane') : null; const f = sp || c; pivot.set(f.p.x, f.p.y + 1.5, f.p.z); dist = sp ? 5 : 7; side = 0; up = 1.5; if (sp) PL.camYaw += angDiff(PL.camYaw, sp.yaw) * Math.min(1, dt * 2); else PL.camYaw += dt * .25; }
   else {
-    pivot.set(c.p.x, c.p.y + 1.62, c.p.z);
+    pivot.set(c.p.x, c.p.y + (c.state === 'ground' ? stEye(c) : 1.62), c.p.z);
     if (c.state === 'fall' || c.state === 'chute') { dist = c.state === 'fall' ? 6 : 9; side = 0; up = 1.2; }
     else if (PL.aim && c.wep) { const z = wstats(c.wep).zoom; if (z >= 2.2) { scope = true; fov = 70 / z; } else { fpp = true; ads = true; fov = 70 / z; } }
-    else if (SET.fpp) { fpp = true; fov = 75; }
+    else if (SET.fpp && !c.emote) { fpp = true; fov = 75; }
   }
   if (scope) camera.position.set(c.p.x, c.p.y + 1.78, c.p.z).addScaledVector(fwd, .3);
-  else if (fpp) camera.position.set(c.p.x, c.p.y + 1.68, c.p.z).addScaledVector(fwd, .12);
+  else if (fpp) camera.position.set(c.p.x, c.p.y + (c.state === 'ground' ? stEye(c) + .06 : 1.68), c.p.z).addScaledVector(fwd, c.stance === 'prone' ? .45 : .12);
   else {
     _cp.copy(pivot).addScaledVector(right, side); _cp.y += up;
     const des = _v2.copy(_cp).addScaledVector(fwd, -dist);
@@ -2420,7 +2463,7 @@ function feedLine(html, me) { const f = $('feed'), d = document.createElement('d
 function feedMsg(t) { feedLine(esc(t), false); }
 function feed(att, wk, v) {
   const me = att === ME || v === ME;
-  const wn = wk === 'zone' ? 'the zone' : wk === 'vehicle' ? 'Vehicle' : wk === 'cannon' ? 'Tank Cannon' : wk === 'boom' ? 'Explosion' : WEAP[wk] ? WEAP[wk].name : '';
+  const wn = wk === 'zone' ? 'the zone' : wk === 'vehicle' ? 'Vehicle' : wk === 'cannon' ? 'Tank Cannon' : wk === 'barrel' ? 'Gas Barrel' : wk === 'frag' ? 'Frag Grenade' : wk === 'rocket' ? 'Rocket' : wk === 'boom' ? 'Explosion' : WEAP[wk] ? WEAP[wk].name : '';
   if (att && att !== v) feedLine(`${esc(att.name)} <span style="color:var(--dim)">[${esc(wn)}]</span> ${esc(v.name)}`, me);
   else feedLine(`${esc(v.name)} ${wk === 'zone' ? 'was caught by the zone' : 'was eliminated'}`, me);
   if (att === ME && v !== ME) msg(`You eliminated ${v.name}`, '#ff9a4d', 2);
@@ -2494,6 +2537,7 @@ function drawMap(cv, full) {
   for (const b of CR) if (b.drop && b.items.length) { g.fillStyle = '#ff4646'; g.fillRect(X(b.x) - 5, Z(b.z) - 5, 10, 10); g.strokeStyle = '#fff'; g.strokeRect(X(b.x) - 5, Z(b.z) - 5, 10, 10); }
   if (G.squad && me) for (const c of CH) if (c !== me && c.alive && c.team === me.team && c.state !== 'plane') { const x = X(c.p.x), y = Z(c.p.z); g.fillStyle = teamCol(c.team); g.strokeStyle = '#000'; g.lineWidth = 1.5; g.beginPath(); g.arc(x, y, 5, 0, 6.29); g.fill(); g.stroke(); g.fillStyle = '#fff'; g.font = '700 ' + (full ? 12 : 9) + 'px "Chakra Petch"'; g.fillText(full ? c.name : c.name.slice(0, 1), x + 7, y + 4); }
   for (const c of CH) if (c.remote && c.alive && c.state !== 'plane' && isFriend(c.name) && !(G.squad && me && c.team === me.team)) { g.fillStyle = '#46d369'; g.beginPath(); g.arc(X(c.p.x), Z(c.p.z), 4.5, 0, 6.29); g.fill(); if (full) { g.font = '700 12px "Chakra Petch"'; g.fillText(c.name, X(c.p.x) + 7, Z(c.p.z) + 4); } }
+  for (const q of PINGS) if (me && (q.by === me || mates(q.by, me))) { g.fillStyle = PINGT[q.k].c; g.beginPath(); g.moveTo(X(q.p.x), Z(q.p.z) - 7); g.lineTo(X(q.p.x) + 5, Z(q.p.z)); g.lineTo(X(q.p.x), Z(q.p.z) + 7); g.lineTo(X(q.p.x) - 5, Z(q.p.z)); g.fill(); }
   if (G.flag) { g.fillStyle = '#ffd23f'; g.beginPath(); g.arc(X(G.flag.position.x), Z(G.flag.position.z), 5, 0, 6.29); g.fill(); }
   if (me && me.state !== 'dead') {
     const x = X(me.p.x), y = Z(me.p.z), a = me.state === 'drive' ? me.veh.yaw : PL.camYaw;
@@ -2543,7 +2587,8 @@ function updateHUD() {
     const st = c.alive ? c.state : 'dead', onFoot = st === 'ground' && !c.knocked, drv = st === 'drive', ride = st === 'ride';
     const tank = drv && c.veh && c.veh.kind === 'tank', heli = drv && c.veh && c.veh.kind === 'heli';
     for (const id of ['tFire2', 'tAim', 'tRel']) $(id).classList.toggle('hide', !(onFoot || ride));
-    for (const id of ['tJump', 'tHeal', 'tBag', 'tNade', 'tNadeS']) $(id).classList.toggle('hide', !onFoot);
+    for (const id of ['tJump', 'tHeal', 'tBag', 'tNade', 'tNadeS', 'tCrouch', 'tProne', 'tEmote']) $(id).classList.toggle('hide', !onFoot);
+    $('tCrouch').classList.toggle('on', c.stance === 'crouch'); $('tProne').classList.toggle('on', c.stance === 'prone');
     const gn = c.gren[c.gsel] ? c.gsel : Object.keys(c.gren).find(k => c.gren[k] > 0); setT('tNade', gn ? `${GREN[gn].ic} ${c.gren[gn]}` : 'NADE 0');
     $('tFire').classList.toggle('hide', !(onFoot || drv || ride)); setT('tFire', drv && c.veh ? VW[c.veh.kind].n : 'FIRE');
     $('tFire').style.bottom = drv ? 'calc(max(18px,env(safe-area-inset-bottom)) + 150px)' : '';
@@ -2637,6 +2682,13 @@ tbtn('tBrake', () => { PL.brake = 1; }, () => { PL.brake = 0; });
 tbtn('tHorn', () => { PL.horn = true; });
 tbtn('tView', () => toggleView());
 tbtn('tNade', () => nadeButton());
+tbtn('tCrouch', () => ME && setStance(ME, 'crouch'));
+tbtn('tProne', () => ME && setStance(ME, 'prone'));
+tbtn('tPing', () => doPing());
+tbtn('tChat', () => $('qcP').classList.toggle('hide'));
+tbtn('tEmote', () => { renderEmoteWheel(); $('emoteP').classList.toggle('hide'); });
+$('qcP').addEventListener('click', e => { const b = e.target.closest('[data-qc]'); if (b) quickChat(+b.dataset.qc); });
+$('emoteL').addEventListener('click', e => { const b = e.target.closest('[data-em]'); if (b && ME) { startEmote(ME, b.dataset.em); netSend('emo', { by: ME.nid, k: b.dataset.em }); } });
 tbtn('tNadeS', () => nadeCycle());
 function toggleView() { SET.fpp = !SET.fpp; saveSet(); msg(SET.fpp ? 'First-person view' : 'Third-person view', '#fff', 1.2); refreshMenu(); }
 tbtn('tChute', () => { if (!ME) return; if (ME.state === 'plane') jumpOut(ME); else if (ME.state === 'fall') openChute(ME); });
@@ -2658,6 +2710,12 @@ addEventListener('keydown', e => {
   if (e.code === 'KeyH') PL.horn = true;
   if (e.code === 'KeyV') toggleView();
   if (e.code === 'KeyG') nadeButton();
+  if (e.code === 'KeyC' && ME && ME.state === 'ground') setStance(ME, 'crouch');
+  if (e.code === 'KeyZ' && ME) setStance(ME, 'prone');
+  if (e.code === 'KeyX') doPing();
+  if (e.code === 'KeyJ') $('qcP').classList.toggle('hide');
+  if (e.code === 'KeyB') { renderEmoteWheel(); $('emoteP').classList.toggle('hide'); }
+  if (/^Digit[3-8]$/.test(e.code) && !$('qcP').classList.contains('hide')) quickChat(+e.code.slice(5) - 3);
   if (e.code === 'KeyT') nadeCycle();
   if (e.code === 'Escape') pause($('pauseP').classList.contains('hide'));
 });
@@ -2675,7 +2733,7 @@ canvas.addEventListener('wheel', e => { if (G.phase === 'play' && ME) switchWeap
 
 // ================= online (Supabase Realtime) =================
 const SB_URL = 'https://ncnmwogozluiqhhttspq.supabase.co', SB_KEY = 'sb_publishable_wD6k_02ketLAsk17b-uxzw_UbQtYEq9';
-const SERVERS = [{ id: 'as1', n: 'Asia 1 · Solo', max: 13 }, { id: 'as2', n: 'Asia 2 · Squads', max: 16, sq: 1 }, { id: 'as3', n: 'Asia 3 · Big Squads', max: 32, sq: 1 }, { id: 'eu1', n: 'Europe 1 · Squads', max: 16, sq: 1 }, { id: 'us1', n: 'America 1 · Solo', max: 20 }, { id: 'mini', n: 'Mini · Squads', max: 8, sq: 1 }];
+const SERVERS = [{ id: 'as1', n: 'Asia 1 · Solo', max: 13 }, { id: 'as2', n: 'Asia 2 · Squads', max: 16, sq: 1 }, { id: 'as3', n: 'Asia 3 · Big Squads', max: 32, sq: 1 }, { id: 'eu1', n: 'Europe 1 · Squads', max: 16, sq: 1 }, { id: 'us1', n: 'America 1 · Solo', max: 20 }, { id: 'mini', n: 'Mini · Squads', max: 8, sq: 1 }, { id: 'rk1', n: 'Asia Ranked · Squads', max: 16, sq: 1, rk: 1 }, { id: 'rk2', n: 'Asia Ranked · Solo', max: 13, rk: 1 }];
 const NET = { sb: null, status: 'off', lobby: null, room: null, srv: null, members: [], host: false, lp: {}, info: null, cd: null, bcT: 0, pT: 0, bT: 0, friendWas: {} };
 let NAME = (() => { try { return new URLSearchParams(location.search).get('name'); } catch (_) { return null; } })() || store.get('name', ''), FRIENDS = store.get('friends', []);
 const myName = () => NAME || ('Player' + MYID.slice(0, 4).toUpperCase());
@@ -2724,7 +2782,7 @@ function joinServer(sv) {
   NET.srv = sv; NET.joinT = Date.now(); NET.host = false; NET.info = null; NET.cd = null;
   const ch = NET.sb.channel('brs-' + sv.id, { config: { presence: { key: MYID }, broadcast: { self: false } } });
   ch.on('presence', { event: 'sync' }, () => roomSync(ch.presenceState()));
-  for (const ev of ['start', 'p', 'b', 'hit', 'die', 'loot', 'vhit', 'clk', 'end', 'lobby', 'gren', 'brk', 'knock', 'rev', 'rkt']) ch.on('broadcast', { event: ev }, ({ payload }) => onNet(ev, payload));
+  for (const ev of ['start', 'p', 'b', 'hit', 'die', 'loot', 'vhit', 'clk', 'end', 'lobby', 'gren', 'brk', 'knock', 'rev', 'rkt', 'ping', 'qc', 'emo']) ch.on('broadcast', { event: ev }, ({ payload }) => onNet(ev, payload));
   ch.subscribe(st => { if (st === 'SUBSCRIBED') { NET.room = ch; ch.track({ n: myName(), t: NET.joinT }); lobbyTrack(); showRoom(); } });
   $('roomT').textContent = sv.n; $('roomS').textContent = 'Joining…'; $('roomL').innerHTML = ''; $('roomP').classList.remove('hide'); $('menu').classList.add('hide');
 }
@@ -2758,10 +2816,10 @@ function roomTick(dt) {
     if (NET.cd == null) NET.cd = NET.members.length > 1 ? 15 : 8;
     NET.cd -= dt;
     if (NET.bcT <= 0) { NET.bcT = 1; NET.info = { cd: Math.max(0, Math.ceil(NET.cd)), run: 0 }; NET.room.send({ type: 'broadcast', event: 'lobby', payload: NET.info }); renderRoom(); }
-    if (NET.cd <= 0) { NET.cd = null; const p = { seed: (Math.random() * 1e9) | 0, h: NET.members.slice(0, NET.srv.max).map(m => ({ nid: m.nid, name: m.name })), max: NET.srv.max, diff: 1, sq: NET.srv.sq ? 1 : 0 }; NET.room.send({ type: 'broadcast', event: 'start', payload: p }); onStart(p); }
+    if (NET.cd <= 0) { NET.cd = null; const p = { seed: (Math.random() * 1e9) | 0, h: NET.members.slice(0, NET.srv.max).map(m => ({ nid: m.nid, name: m.name })), max: NET.srv.max, diff: 1, sq: NET.srv.sq ? 1 : 0, rk: NET.srv.rk ? 1 : 0 }; NET.room.send({ type: 'broadcast', event: 'start', payload: p }); onStart(p); }
   } else if (NET.bcT <= 0) { NET.bcT = 2; NET.room.send({ type: 'broadcast', event: 'lobby', payload: { run: 1, alive: G.alive } }); NET.room.send({ type: 'broadcast', event: 'clk', payload: { T: +G.T.toFixed(2) } }); }
 }
-function onStart(p) { if (!p.h.find(h => h.nid === MYID)) { NET.info = { run: 1, alive: p.h.length }; renderRoom(); return; } startMatch('online', p.seed, p.h, p.max, p.diff, !!p.sq); }
+function onStart(p) { if (!p.h.find(h => h.nid === MYID)) { NET.info = { run: 1, alive: p.h.length }; renderRoom(); return; } startMatch('online', p.seed, p.h, p.max, p.diff, !!p.sq, !!p.rk); }
 const NIDS = new Map();
 const byNid = id => NIDS.get(id);
 const r1 = v => Math.round(v * 10) / 10, r2 = v => Math.round(v * 100) / 100;
@@ -2786,12 +2844,12 @@ function onNet(ev, d) {
       if (d.v) { const v = VH[d.v[0]]; if (v) { if (c.veh !== v) { if (c.veh) leaveVehicle(c); if (!v.driver) enterVehicle(c, v); } v.tgt = d.v; } }
       else if (d.rv) { const v = VH[d.rv[0]]; if (v && (c.veh !== v || c.seat !== d.rv[1])) { if (c.veh) leaveVehicle(c); rideVehicle(c, v, d.rv[1]); } }
       else { if (c.veh) leaveVehicle(c); applyState(c, d.st); }
-      c.knocked = !!d.kn;
+      c.knocked = !!d.kn; c.stance = d.sn || 'stand';
       if (d.s) d.s.forEach(remoteShot); break;
     }
     case 'b': {
       if (!playing || amHost()) return;
-      for (const r of d.b) { const c = byNid('b' + r[0]); if (!c || !c.alive) continue; c.tgt = { x: r[1], y: r[2], z: r[3], yaw: r[4], pt: r[5], spd: r[7] }; c.knocked = !!r[12]; if (r[11]) { const v = VH[r[11][0]]; if (v && (c.veh !== v || c.seat !== r[11][1])) { if (c.veh) leaveVehicle(c); rideVehicle(c, v, r[11][1]); } } else if (r[10]) { const v = VH[r[10][0]]; if (v) { if (c.veh !== v) { if (c.veh) leaveVehicle(c); if (!v.driver) enterVehicle(c, v); } v.tgt = r[10]; } } else { if (c.veh) leaveVehicle(c); applyState(c, STC[r[6]]); } c.setSig(r[8]); c.hp = r[9]; }
+      for (const r of d.b) { const c = byNid('b' + r[0]); if (!c || !c.alive) continue; c.tgt = { x: r[1], y: r[2], z: r[3], yaw: r[4], pt: r[5], spd: r[7] }; c.knocked = !!r[12]; c.stance = r[13] ? 'crouch' : 'stand'; if (r[11]) { const v = VH[r[11][0]]; if (v && (c.veh !== v || c.seat !== r[11][1])) { if (c.veh) leaveVehicle(c); rideVehicle(c, v, r[11][1]); } } else if (r[10]) { const v = VH[r[10][0]]; if (v) { if (c.veh !== v) { if (c.veh) leaveVehicle(c); if (!v.driver) enterVehicle(c, v); } v.tgt = r[10]; } } else { if (c.veh) leaveVehicle(c); applyState(c, STC[r[6]]); } c.setSig(r[8]); c.hp = r[9]; }
       if (d.s) d.s.forEach(remoteShot); break;
     }
     case 'hit': { if (!playing) return; const c = byNid(d.t); if (c && isLocal(c)) damageChar(c, d.d, !!d.h, byNid(d.by), d.w); break; }
@@ -2801,6 +2859,9 @@ function onNet(ev, d) {
       c.w = [null, null]; c.vest = c.helmet = c.pack = c.outfit = null; onDeath(c, byNid(d.by), d.w); break;
     }
     case 'loot': { if (!playing) return; const b = CRK.get(d.c); if (b) { b.items = d.it || []; if (d.o && !b.open) openCrate(b, null); if (openBox === b) renderBox(); } break; }
+    case 'ping': { if (!playing) return; const c = byNid(d.by); if (c) addPing(c, d.k, new THREE.Vector3(...d.p), byNid(d.w)); break; }
+    case 'qc': { if (!playing) return; const c = byNid(d.by); if (c) sayTeam(c, QC[d.i] || ''); break; }
+    case 'emo': { if (!playing) return; const c = byNid(d.by); if (c) startEmote(c, d.k); break; }
     case 'rkt': { if (!playing) return; const c = byNid(d.by), v = VH[d.vh]; if (c) spawnRocket(c, v, new THREE.Vector3(...d.p), new THREE.Vector3(...d.v)); break; }
     case 'gren': { if (!playing) return; const c = byNid(d.by); if (c) spawnNade(c, d.k, new THREE.Vector3(...d.p), new THREE.Vector3(...d.v)); break; }
     case 'brk': { if (!playing) return; if (d.t === 'd' && DOORS[d.i]) setDoor(DOORS[d.i], d.o, false); if (d.t === 'w' && WINS[d.i]) shatterWin(WINS[d.i], false); if (d.t === 'b' && BARRELS[d.i]) barrelBoom(BARRELS[d.i], byNid(d.by), false); break; }
@@ -2825,12 +2886,12 @@ function netTick(dt) {
     const d = { i: MYID, x: r1(c.p.x), y: r1(c.p.y), z: r1(c.p.z), yw: r2(c.yaw), pt: r2(c.pitch), st: c.state, sp: r1(c.spd || 0), g: c.gearSig(), hp: Math.round(c.hp) };
     if (c.veh) { const v = c.veh; d.v = [v.id, r1(v.p.x), r1(v.p.y), r1(v.p.z), r2(v.yaw), r2(v.pitch), r2(v.roll), r1(v.spd), Math.round(v.hp), r2(v.ty || 0)]; }
     if (c.shots.length) d.s = c.shots.splice(0, 12);
-    if (c.state === 'ride') d.rv = [c.veh.id, c.seat]; if (c.knocked) d.kn = 1;
+    if (c.state === 'ride') d.rv = [c.veh.id, c.seat]; if (c.knocked) d.kn = 1; if (c.stance !== 'stand') d.sn = c.stance;
     netSend('p', d);
   }
   if (NET.host && NET.bT <= 0) {
     NET.bT = 1 / 5; const b = [], s = [];
-    for (const c of CH) if (c.bot && c.alive) { b.push([+c.nid.slice(1), r1(c.p.x), r1(c.p.y), r1(c.p.z), r2(c.yaw), r2(c.pitch), STC.indexOf(c.state), r1(c.spd || 0), c.gearSig(), Math.round(c.hp), c.veh ? [c.veh.id, r1(c.veh.p.x), r1(c.veh.p.y), r1(c.veh.p.z), r2(c.veh.yaw), r2(c.veh.pitch), r2(c.veh.roll), r1(c.veh.spd), Math.round(c.veh.hp)] : 0, c.state === 'ride' ? [c.veh.id, c.seat] : 0, c.knocked ? 1 : 0]); if (c.shots.length) s.push(...c.shots.splice(0)); }
+    for (const c of CH) if (c.bot && c.alive) { b.push([+c.nid.slice(1), r1(c.p.x), r1(c.p.y), r1(c.p.z), r2(c.yaw), r2(c.pitch), STC.indexOf(c.state), r1(c.spd || 0), c.gearSig(), Math.round(c.hp), c.veh ? [c.veh.id, r1(c.veh.p.x), r1(c.veh.p.y), r1(c.veh.p.z), r2(c.veh.yaw), r2(c.veh.pitch), r2(c.veh.roll), r1(c.veh.spd), Math.round(c.veh.hp)] : 0, c.state === 'ride' ? [c.veh.id, c.seat] : 0, c.knocked ? 1 : 0, c.stance === 'crouch' ? 1 : 0]); if (c.shots.length) s.push(...c.shots.splice(0)); }
     netSend('b', { b, s: s.slice(-24) });
   }
   if (!NET.host) for (const c of CH) if (c.bot) c.shots.length = 0;
@@ -2916,7 +2977,9 @@ function beginPlay() {
   $('feed').innerHTML = ''; PL.fire = PL.aim = false; PL.gas = PL.brake = 0; PL.recov = 0; PL.bloom = 0; for (const k in HUDC) delete HUDC[k]; document.querySelectorAll('.ws').forEach(el => el.dataset.k = '');
   G.phase = 'play'; G.paused = false;
 }
-function startMatch(mode, seed, humans, max, diff, squad) {
+function startMatch(mode, seed, humans, max, diff, squad, ranked) {
+  G.ranked = !!ranked; G.usedPistol = G.usedOther = G.healed = false; G.hsMatch = 0;
+  if (G.ranked) diff = Math.max(diff, tierOf(RANK.pts) >= 2 ? 2 : 1);
   TUT.stop(); beginPlay(); ROCKETS.forEach(r => scene.remove(r.m)); ROCKETS.length = 0; G.seed = seed; G.myPlace = 0; G.fk = null; G.elim = []; G.firstBlood = false; G.show = null; G.winTeam = null; G.surv = 0; REC.f = []; REC.shots = []; NADES.forEach(n => scene.remove(n.m)); NADES.length = 0; SMOKES.length = 0;
   for (const d of DOORS) { d.tgt = d.open = (d.idx * 7 % 3 === 0) ? 1 : 0; d.col.off = !!d.tgt; doorDraw(d); } for (const w of WINS) if (!w.ok) { w.ok = true; _m4.makeScale(w.along ? 1.3 : w.T + .08, 1, w.along ? w.T + .08 : 1.3); _m4.setPosition(w.x, w.y, w.z); winMesh.setMatrixAt(w.idx, _m4); } winMesh.instanceMatrix.needsUpdate = true;
   for (const b of BARRELS) if (!b.ok) { b.ok = true; b.hp = 40; b.col.off = false; _m4.makeTranslation(b.x, b.y, b.z); barMesh.setMatrixAt(b.idx, _m4); } barMesh.instanceMatrix.needsUpdate = true;
@@ -2927,10 +2990,10 @@ function startMatch(mode, seed, humans, max, diff, squad) {
   STATS.games++; store.set('stats', STATS); G.statSaved = false;
   G.paid = LOCK.coins >= ENTRY; if (G.paid) { LOCK.coins -= ENTRY; saveLock(); }
   G.pool = ENTRY * max;
-  msg((mode === 'online' ? `${NET.srv ? NET.srv.n : 'Online'} — ${humans.length} player${humans.length > 1 ? 's' : ''} + ${Math.max(0, max - humans.length)} bots` : `${G.squad ? 'Squads' : 'Solo'} match — ${max} players${G.squad ? ` · ${Math.ceil(max / 4)} teams of 4` : ''}`) + (G.paid ? ` · paid ${ENTRY} coins · winner gets ${G.pool}` : ' · free match (not enough coins)'), '#fff', 3.5);
+  msg((mode === 'online' ? `${NET.srv ? NET.srv.n : 'Online'} — ${humans.length} player${humans.length > 1 ? 's' : ''} + ${Math.max(0, max - humans.length)} bots` : `${G.squad ? 'Squads' : 'Solo'} match — ${max} players${G.squad ? ` · ${Math.ceil(max / 4)} teams of 4` : ''}`) + (G.ranked ? ' · RANKED' : '') + (G.paid ? ` · paid ${ENTRY} coins · winner gets ${G.pool}` : ' · free match (not enough coins)'), '#fff', 3.5);
   lobbyTrack(); showRoom();
 }
-function startSolo() { if (NET.room) leaveServer(); startMatch('solo', (Math.random() * 1e9) | 0, [{ nid: MYID, name: myName() }], SET.players, SET.diff, SET.mode === 'squad'); }
+function startSolo() { if (NET.room) leaveServer(); startMatch('solo', (Math.random() * 1e9) | 0, [{ nid: MYID, name: myName() }], SET.players, SET.diff, SET.mode === 'squad', !!SET.ranked); }
 function showResult(win, final) {
   if (!ME || G.mode === 'tut' || G.show) return;
   if (!final && !$('resP').classList.contains('hide')) return;
@@ -2941,8 +3004,8 @@ function showResult(win, final) {
   $('resK').textContent = ME.kills; $('resD').textContent = Math.round(ME.dmg); $('resS').textContent = fmtT(G.T);
   $('again').textContent = G.mode === 'online' ? 'Back to server lobby' : 'Play again';
   $('resP').classList.remove('hide');
-  if (!G.statSaved) { G.statSaved = true; STATS.kills += ME.kills; if (win) STATS.wins++; store.set('stats', STATS); G.coinTxt = awardCoins(win, place); G.xpGot = awardXP(win, place); if (place <= 10) chal('top10', 1); if (win) chal('win', 1); acctSave(); }
-  $('resCoin').innerHTML = '<i class="coin"></i>' + esc(G.coinTxt || '') + `<br><span style="color:#9fd3ff">+${G.xpGot || 0} XP · Level ${PROG.lvl}</span>`;
+  if (!G.statSaved) { G.statSaved = true; STATS.kills += ME.kills; if (win) STATS.wins++; store.set('stats', STATS); G.coinTxt = awardCoins(win, place); G.xpGot = awardXP(win, place); if (place <= 10) chal('top10', 1); if (win) chal('win', 1); G.rkTxt = G.ranked ? rankResult(win, place) : ''; achMatchEnd(win); acctSave(); }
+  $('resCoin').innerHTML = '<i class="coin"></i>' + esc(G.coinTxt || '') + `<br><span style="color:#9fd3ff">+${G.xpGot || 0} XP · Level ${PROG.lvl} · Pass tier ${passTier()}</span>` + (G.rkTxt ? `<br><span style="color:${TIERS[tierOf(RANK.pts)].c}">Ranked: ${esc(G.rkTxt)}</span>` : '');
   $('podium').innerHTML = G.over ? podiumHTML() : '<p style="color:var(--dim);font-size:13px;margin:4px 0">The match is still going — stay to see the final kill, the winner and the MVP.</p>';
   $('again').textContent = G.mode === 'online' ? 'Back to server lobby' : G.over ? 'Play again' : 'Play again';
   $('watch').classList.toggle('hide', G.over || G.mode === 'online');
@@ -2955,6 +3018,7 @@ $('again').onclick = () => {
 $('toMenu').onclick = () => { sUI(); leaveServer(); toMenu(); };
 function hideHud() { $('hud').classList.add('hide'); $('touch').classList.add('hide'); $('actK').classList.add('hide'); $('tags').innerHTML = ''; document.body.classList.remove('ingame'); TUT.stop(); engineStop(); setLoop('wind', 0); setLoop('plane', 0); }
 function toMenu() {
+  setAtmosphere('day', 'clear'); PINGS.length = 0;
   hideHud(); for (const id of ['resP', 'pauseP', 'roomP']) $(id).classList.add('hide');
   if (G.phase === 'play' || G.phase === 'spec' || G.phase === 'lobby') clearMatch();
   G.phase = 'menu'; G.mode = null; $('menu').classList.remove('hide'); refreshMenu(); lobbyTrack();
@@ -2980,7 +3044,7 @@ function refreshMenu() {
   document.querySelectorAll('#sMode button').forEach(b => b.classList.toggle('on', b.dataset.v === (SET.mode || 'squad')));
   document.querySelectorAll('#sGfx button').forEach(b => b.classList.toggle('on', +b.dataset.v === SET.gfx));
   $('sSens').value = SET.sens; $('sVol').value = SET.vol;
-  $('stC').innerHTML = '<i class="coin"></i>' + LOCK.coins; $('lvl').innerHTML = lvlHTML(); renderDaily(); $('sMus').value = SET.music ?? .45;
+  $('stC').innerHTML = '<i class="coin"></i>' + LOCK.coins; $('rankM').innerHTML = rankBadge(); document.querySelectorAll('#sRank button').forEach(b => b.classList.toggle('on', (b.dataset.v === '1') === !!SET.ranked)); $('lvl').innerHTML = lvlHTML(); renderDaily(); $('sMus').value = SET.music ?? .45;
   $('bPlay').innerHTML = LOCK.coins >= ENTRY ? `▶ PLAY · <i class="coin"></i>${ENTRY}` : '▶ PLAY · FREE'; $('stW').textContent = STATS.wins; $('stK').textContent = STATS.kills; $('stG').textContent = STATS.games;
   $('bTut').classList.toggle('pulse', !STATS.tut); $('nameIn').value = myName();
   $('rarLegend').innerHTML = RAR.map(r => `<span class="rc" style="color:${r.c}">${r.n}</span>`).join('');
@@ -3006,6 +3070,7 @@ function updateTeam() {
   el.innerHTML = L.map(c => `<div class="tm ${c.alive ? '' : 'dead'}"><b style="color:${teamCol(c.team)}">${esc(c.name)}${c === ME ? ' (you)' : ''}</b><i><u style="width:${c.alive ? Math.max(0, c.hp) : 0}%"></u></i></div>`).join('');
 }
 $('sView').onclick = e => { const b = e.target.closest('button'); if (!b) return; SET.fpp = b.dataset.v === '1'; saveSet(); refreshMenu(); };
+$('sRank').onclick = e => { const b = e.target.closest('button'); if (!b) return; SET.ranked = b.dataset.v === '1'; saveSet(); refreshMenu(); };
 $('sMode').onclick = e => { const b = e.target.closest('button'); if (!b) return; SET.mode = b.dataset.v; saveSet(); refreshMenu(); };
 // ================= main loop =================
 let last = performance.now(), hudT = 0, zoneTick = 0, lastStage = '', lastIdx = -1, fpsN = 0;
@@ -3044,7 +3109,7 @@ function step(dt) {
     if (lastIdx !== z.idx) { lastIdx = z.idx; setRing(z.next.cx, z.next.cz, z.next.r); }
     const sk = z.idx + z.stage; if (sk !== lastStage) { if (lastStage && z.stage === 'shrink') { msg('The zone is shrinking — get inside the white circle!', '#8fc6ff', 3); sAlert(); } if (lastStage && z.stage === 'wait' && z.idx > 0) msg('Zone stopped. Next circle marked on your map', '#cfe6ff', 2.5); lastStage = sk; }
   }
-  updateNades(dt); updateDoors(dt); knockTick(dt); squadRide(dt); recTick(dt); timeUp();
+  updatePings(dt); updateNades(dt); updateDoors(dt); knockTick(dt); squadRide(dt); recTick(dt); timeUp();
   if (ME && ME.alive && G.mode !== 'tut') { G.surv = (G.surv || 0) + dt; if (G.surv >= 5) { G.surv -= 5; chal('survive', 5); } }
   PL.act = findAction();
   if (openBox && (!ME || !ME.alive || Math.hypot(openBox.x - ME.p.x, openBox.z - ME.p.z) > 3.2)) closeBox();
@@ -3058,7 +3123,7 @@ function loop(now) {
   if (G.show) showTick(dt);
   else if ((G.phase === 'play' || G.phase === 'spec' || G.phase === 'lobby') && !G.paused && CH.length) step(dt);
   if (G.show) showCamera(dt); else updateCamera(dt);
-  updateFX(dt); musUpdate();
+  updateFX(dt); musUpdate(); atmTick(dt); drawPings();
   const f = ME && G.phase === 'play' ? ME.p : camera.position;
   sun.target.position.set(Math.round(f.x), Math.round(f.y), Math.round(f.z)); sun.position.copy(sun.target.position).addScaledVector(sunDir, 300);
   sky.position.copy(camera.position); zoneMat.uniforms.t.value = now / 1000;
@@ -3131,6 +3196,7 @@ function lkRender() {
   const cv = $('lkCv'), W = cv.clientWidth, H = cv.clientHeight; if (!W || !H) return;
   if (cv.width !== Math.round(W * lkR.getPixelRatio()) || cv.height !== Math.round(H * lkR.getPixelRatio())) { lkR.setSize(W, H, false); lkCam.aspect = W / H; lkCam.updateProjectionMatrix(); }
   if (!LK.drag) lkYaw += .006;
+  if (LK.tab === 'e') { LK.em = LK.em || { k: LOCK.eq.e || 'dance', t: 0, long: true }; if (LK.em.t > (EMDUR[LK.em.k] || 3) + .6) LK.em.t = 0; emotePose({ m: lkChar, p: new THREE.Vector3(), yaw: lkYaw, spd: 0, emote: LK.em, walk: 0 }, 1 / 60); }
   if (LK.tab === 'g') { lkChar.root.rotation.y = -Math.PI / 2 + Math.sin(lkYaw * 2) * .35; lkCam.position.set(-.75, 1.55, 1.95); lkCam.lookAt(-.75, 1.38, 0); }
   else lkChar.root.rotation.y = lkYaw;
   if (LK.tab === 'g') { }
@@ -3144,11 +3210,12 @@ function lkItems() {
   if (t === 'o') return OSKINS.map(s => Object.assign({ key: 'o:' + s.id, slot: 'o' }, s));
   if (t === 'h') return HATS.map(s => Object.assign({ key: 'h:' + s.id, slot: 'h' }, s));
   if (t === 'c') return CHUTES.map(s => Object.assign({ key: 'c:' + s.id, slot: 'c' }, s));
+  if (t === 'e') return EMOTES.map(s => Object.assign({ key: 'e:' + s.id, slot: 'e' }, s));
   if (t === 'g') return GSKINS.map(s => Object.assign({ key: 'g:' + LK.gun + ':' + s.id, slot: 'g' }, s));
   return [];
 }
-const lkOwned = it => !it.id || LOCK.own.includes(it.key);
-const lkEq = it => it.slot === 'g' ? (LOCK.eq.g[LK.gun] || '') === it.id : (LOCK.eq[it.slot] || '') === it.id;
+const lkOwned = it => !it.id || (!it.p && !it.lv && !it.shop && !it.pass) || LOCK.own.includes(it.key);
+const lkEq = it => it.slot === 'g' ? (LOCK.eq.g[LK.gun] || '') === it.id : it.slot === 'e' ? (LOCK.eq.e || 'dance') === it.id : (LOCK.eq[it.slot] || '') === it.id;
 function renderLocker() {
   $('lkC').textContent = LOCK.coins;
   document.querySelectorAll('#lkTabs button').forEach(b => b.classList.toggle('on', b.dataset.t === LK.tab));
@@ -3161,7 +3228,7 @@ function renderLocker() {
   }
   $('lkL').innerHTML = lkItems().map(it => {
     const own = lkOwned(it), eq = lkEq(it), rc = RAR[it.r].c, conf = LK.conf === it.key;
-    const label = eq ? 'Equipped' : own ? 'Tap to equip' : conf ? 'Tap again to buy' : `<i class="coin"></i>${it.p}`;
+    const label = eq ? (it.slot === 'e' ? 'Victory emote' : 'Equipped') : own ? (it.slot === 'e' ? 'Tap to set as victory emote' : 'Tap to equip') : it.lv ? `Reach level ${it.lv}` : it.shop ? 'Daily shop only' : it.pass ? `Season pass tier ${it.pass}` : conf ? 'Tap again to buy' : `<i class="coin"></i>${it.p}`;
     return `<button class="lki ${eq ? 'eq' : ''} ${own ? '' : 'lock'} ${!own && LOCK.coins < it.p ? 'cant' : ''} ${conf ? 'conf' : ''}" data-k="${esc(it.key)}" style="border-color:${rc}"><b>${esc(it.n)}</b><em style="color:${rc}">${RAR[it.r].n.toUpperCase()}</em>${it.c ? `<div class="sw" style="background:${it.c}"></div>` : ''}<span>${label}</span></button>`;
   }).join('');
 }
@@ -3177,7 +3244,9 @@ $('lkL').onclick = e => {
   if (hr) { LOCK.hair = +hr.dataset.hair; saveLock(); sUI(); renderLocker(); lkBuild(); return; }
   const b = e.target.closest('[data-k]'); if (!b) return;
   const it = lkItems().find(x => x.key === b.dataset.k); if (!it) return;
+  if (it.slot === 'e') LK.em = { k: it.id, t: 0, long: true };
   if (lkOwned(it)) { if (it.slot === 'g') LOCK.eq.g[LK.gun] = it.id; else LOCK.eq[it.slot] = it.id; LK.conf = null; saveLock(); sGear(); }
+  else if (it.lv || it.shop || it.pass) { toast(it.lv ? `Reach level ${it.lv} to unlock this` : it.shop ? 'This one is only sold in the Daily shop (Hub)' : `Unlock it on Season pass tier ${it.pass}`); }
   else if (LOCK.coins < it.p) { toast(`You need ${it.p - LOCK.coins} more coins — play matches to earn them`); LK.conf = null; }
   else if (LK.conf !== it.key) { LK.conf = it.key; sUI(); }
   else { LOCK.coins -= it.p; LOCK.own.push(it.key); if (it.slot === 'g') LOCK.eq.g[LK.gun] = it.id; else LOCK.eq[it.slot] = it.id; LK.conf = null; saveLock(); sWin(); toast(`Unlocked ${it.n}!`); }
@@ -3317,16 +3386,16 @@ function hitBreakable(b, p, dmg, att) {
 function barrelHit(b, dmg, att) { if (!b.ok) return; b.hp -= dmg; if (b.hp <= 0) barrelBoom(b, att, true); }
 function barrelBoom(b, att, net) {
   if (!b.ok) return; b.ok = false; b.col.off = true; barMesh.setMatrixAt(b.idx, ZERO4); barMesh.instanceMatrix.needsUpdate = true;
-  const p = new THREE.Vector3(b.x, b.y + .6, b.z); blast(p, att, 7, 120, 450);
+  const p = new THREE.Vector3(b.x, b.y + .6, b.z); blast(p, att, 7, 120, 450, null, 'barrel');
   if (net) netSend('brk', { t: 'b', i: b.idx, by: att ? att.nid : '' });
   for (const o of BARRELS) if (o.ok && Math.hypot(o.x - b.x, o.z - b.z) < 5) setTimeout(() => barrelBoom(o, att, true), 250);
 }
 // generic explosion: FX, sound, damage to people, vehicles, barrels and windows
-function blast(p, att, R, dmgP, dmgV, skipV) {
+function blast(p, att, R, dmgP, dmgV, skipV, wk = 'boom') {
   explosionFX(p); const d0 = ME ? ME.p.distanceTo(p) : 999; sExplode(d0, panOf(p)); if (d0 < 25) shake(1 - d0 / 25);
   for (const w of WINS) if (w.ok && Math.abs(w.x - p.x) < R && Math.abs(w.z - p.z) < R && Math.abs(w.y - p.y) < 4) shatterWin(w, false);
   if (!att || !isLocalAtt(att)) return;
-  for (const o of CH) if (o.alive && o.state !== 'plane') { const d = o.p.distanceTo(p); if (d < R) { const dm = dmgP * (1 - d / (R + 1)); if (o === att) { if (isLocal(o)) damageChar(o, dm * .6, false, att, 'boom'); } else applyHit(att, o, dm, false, 'boom', o.p.clone().setY(o.p.y + 1)); } }
+  for (const o of CH) if (o.alive && o.state !== 'plane') { const d = o.p.distanceTo(p); if (d < R) { const dm = dmgP * (1 - d / (R + 1)); if (o === att) { if (isLocal(o)) damageChar(o, dm * .6, false, att, wk); } else applyHit(att, o, dm, false, wk, o.p.clone().setY(o.p.y + 1)); } }
   for (const v of VH) if (v !== skipV && !v.dead) { const d = v.p.distanceTo(p); if (d < R) vehHit(v, dmgV * (1 - d / (R + 1)), att); }
   for (const b of BARRELS) if (b.ok && Math.hypot(b.x - p.x, b.z - p.z) < R * .7) setTimeout(() => barrelBoom(b, att, true), 200);
 }
@@ -3362,7 +3431,7 @@ function updateNades(dt) {
   for (let i = SMOKES.length - 1; i >= 0; i--) { const s = SMOKES[i]; s.t -= dt; if (s.t <= 0) { SMOKES.splice(i, 1); continue; } if (Math.random() < dt * 14) smoke(_v1.set(s.p.x + rand(-4, 4), s.p.y + rand(0, 2.5), s.p.z + rand(-4, 4)), '#c9ccd1', rand(4, 6), 4, rand(-.3, .3), .25, rand(-.3, .3), .8); }
 }
 function nadeBoom(n) {
-  if (n.k === 'frag') { blast(n.p, n.by, 7.5, 115, 350); return; }
+  if (n.k === 'frag') { blast(n.p, n.by, 7.5, 115, 350, null, 'frag'); return; }
   if (n.k === 'smoke') { SMOKES.push({ p: n.p.clone(), r: 6.5, t: 20 }); for (let i = 0; i < 26; i++) smoke(_v1.set(n.p.x + rand(-3, 3), n.p.y + rand(0, 2), n.p.z + rand(-3, 3)), '#d0d3d8', rand(4, 7), 5, rand(-1, 1), .4, rand(-1, 1), 1); if (ME) sSmoke(ME.p.distanceTo(n.p)); return; }
   // flashbang
   glow(n.p, '#ffffff', 14, .5); muzzleLight.position.copy(n.p); muzzleLight.intensity = 80; muzzleLight.distance = 40;
@@ -3392,7 +3461,8 @@ function tryKnock(c, att, wk) {
   if (c.veh) { if (c.state === 'drive') leaveVehicle(c); else unride(c); }
   c.knocked = true; c.khp = 100; c.hp = 1; c.knockBy = att; c.knockW = wk; c.heal = null; c.reload = 0;
   feedLine(`${esc(att ? att.name : 'The zone')} <span style="color:#ff9b9b">knocked</span> ${esc(c.name)}`, c === ME || att === ME);
-  if (c.isP) { msg('You are knocked down! Crawl to cover — a teammate can revive you', '#ff9b9b', 3.5); PL.aim = false; }
+  if (c.isP) { msg('You are knocked down! Crawl to cover — a teammate can revive you', '#ff9b9b', 3.5); PL.aim = false; } else if (c.bot) botChat(c, 'Need help!');
+  c.stance = 'stand'; c.emote = null;
   netSend('knock', { t: c.nid, by: att ? att.nid : '' });
   return true;
 }
@@ -3435,7 +3505,7 @@ function botTankFire(b, v, T) {
   const dir = new THREE.Vector3(T.p.x + rand(-3, 3), T.p.y + 1, T.p.z + rand(-3, 3)).sub(mz).normalize();
   const res = hitScan(mz, dir, 300, b), end = mz.clone().addScaledVector(dir, Math.min(res.t, 300));
   tracer(mz, end); glow(mz, '#ffb347', 2.2, .12); if (ME) sShot('cannon', mz.distanceTo(ME.p), panOf(mz));
-  blast(end, b, 8, 150, 600, v);
+  blast(end, b, 8, 150, 600, v, 'cannon');
   b.shots.push(['cannon', r1(mz.x), r1(mz.y), r1(mz.z), r1(end.x), r1(end.y), r1(end.z)]);
 }
 function botFly(b, dt) {
@@ -3486,7 +3556,7 @@ function awardXP(win, place) {
   const c = ME; const xp = 50 + c.kills * 30 + (win ? 150 : place <= 3 ? 60 : place <= 10 ? 20 : 0) + Math.floor(c.dmg / 5) + Math.floor(Math.min(G.T, MATCH_LEN) / 60) * 10;
   PROG.xp += xp; const ups = [];
   while (PROG.xp >= xpNeed(PROG.lvl)) { PROG.xp -= xpNeed(PROG.lvl); PROG.lvl++; const coins = 50 + PROG.lvl * 10; LOCK.coins += coins; let txt = `Level ${PROG.lvl}! +${coins} coins`; for (const k of LV_UNLOCK[PROG.lvl] || []) if (!LOCK.own.includes(k)) { LOCK.own.push(k); txt = `Level ${PROG.lvl}! +${coins} coins + new Locker reward`; } ups.push(txt); }
-  store.set('prog', PROG); saveLock();
+  store.set('prog', PROG); passAdd(xp); saveLock();
   ups.forEach((t, i) => setTimeout(() => { toast(t); sWin(); }, 1200 + i * 3000));
   return xp;
 }
@@ -3504,7 +3574,7 @@ const CH_POOL = [
   { id: 'kar', t: 'Get 4 kills with an Assault Rifle', ev: 'kill', w: ['ar'], n: 4, c: 70 },
   { id: 'ksg', t: 'Get 2 kills with a Shotgun', ev: 'kill', w: ['shotgun'], n: 2, c: 70 },
   { id: 'ksr', t: 'Get a kill with a Sniper Rifle', ev: 'kill', w: ['sniper'], n: 1, c: 80 },
-  { id: 'kboom', t: 'Get a kill with an explosion or vehicle', ev: 'kill', w: ['boom', 'vehicle', 'cannon'], n: 1, c: 90 },
+  { id: 'kboom', t: 'Get a kill with an explosion or vehicle', ev: 'kill', w: ['boom', 'vehicle', 'cannon', 'barrel', 'frag', 'rocket'], n: 1, c: 90 },
   { id: 'hs', t: 'Hit 10 headshots', ev: 'head', n: 10, c: 60 },
   { id: 'dmg', t: 'Deal 1,000 damage', ev: 'damage', n: 1000, c: 70 },
   { id: 'box', t: 'Open 15 loot boxes', ev: 'box', n: 15, c: 40 },
@@ -3625,12 +3695,12 @@ function startDance() {
   if (!w) { endShow(); return; }
   for (const c of CH) { if (c.veh && c !== w) continue; }
   if (w.veh) leaveVehicle(w);
-  w.state = 'ground'; w.alive = true; w.knocked = false; w.dance = true; w.m.root.visible = true; w.m.root.rotation.set(0, 0, 0);
+  w.state = 'ground'; w.alive = true; w.knocked = false; w.stance = 'stand'; w.emote = { k: w === ME ? (LOCK.eq.e || 'dance') : 'dance', t: 0, long: true }; w.m.root.visible = true; w.m.root.rotation.set(0, 0, 0);
   banner(`${G.squad ? 'WINNING SQUAD' : 'WINNER'} — ${w.name}`);
   sWin();
 }
 function endShow() {
-  const S = G.show; if (S && S.w) S.w.dance = false;
+  const S = G.show; if (S && S.w) { S.w.dance = false; S.w.emote = null; }
   G.show = null; $('showBan').classList.add('hide');
   showResult(ME && G.winTeam === ME.team, true);
 }
@@ -3655,7 +3725,7 @@ function showTick(dt) {
     for (const s of REC.shots) if (s.t > S.last && s.t <= S.t) { tracer(s.o, s.e); glow(s.o, '#ffc46b', .55, .05); if (ME) sShot('ar', s.o.distanceTo(camera.position) * .5, 0); }
     if (S.t >= fk.t + 1.3) startDance();
   } else if (S.stage === 'dance') {
-    S.T += dt; G.T += dt * 0; poseChar(S.w, dt);
+    S.T += dt; S.w.spd = 0; poseChar(S.w, dt);
     if (Math.random() < dt * 20) glow(_v1.set(S.w.p.x + rand(-2, 2), S.w.p.y + rand(1.5, 3.5), S.w.p.z + rand(-2, 2)), pick(['#ffd23f', '#ff4d4d', '#46d369', '#3d9bff', '#b45cff']), .5, .9, -1.2);
     if (S.T > 4.5) endShow();
   }
@@ -3683,9 +3753,7 @@ function podiumHTML() {
   return `<div class="pod">${slot(order[1], 2)}${slot(order[0], 1)}${slot(order[2], 3)}</div>` + (mvp ? `<div class="mvp"><span>MVP</span><b>${esc(mvp.name)}${mvp === ME ? ' (you)' : ''}</b><small>${mvp.kills} kills · ${Math.round(mvp.dmg)} damage</small></div>` : '');
 }
 
-// first menu draw (after every module part has loaded)
-refreshMenu();
-Object.assign(window.BR, { NADES, REC, showTick, throwNade, rideVehicle });
+
 
 
 // ================= accounts: log in / sign up, progress saved online =================
@@ -3698,13 +3766,16 @@ async function rpc(fn, args) {
   if (r.error) throw new Error(r.error.message || 'Server error');
   return r.data || {};
 }
-function collectData() { return { v: 1, lock: LOCK, prog: PROG, stats: STATS, daily: DAILY, friends: FRIENDS, set: { fpp: SET.fpp, sens: SET.sens, vol: SET.vol, music: SET.music, gfx: SET.gfx, mode: SET.mode, players: SET.players, diff: SET.diff } }; }
+function collectData() { return { v: 1, lock: LOCK, prog: PROG, stats: STATS, daily: DAILY, friends: FRIENDS, rank: RANK, ach: ACH, pass: PASS, set: { fpp: SET.fpp, sens: SET.sens, vol: SET.vol, music: SET.music, gfx: SET.gfx, mode: SET.mode, players: SET.players, diff: SET.diff, ranked: SET.ranked } }; }
 function hasProgress(d) { return d && d.lock && (d.prog || d.stats); }
 function applyData(d) {
   if (d.lock) { Object.assign(LOCK, d.lock); if (!LOCK.eq.g) LOCK.eq.g = {}; store.set('locker', LOCK); }
   if (d.prog) { Object.assign(PROG, d.prog); store.set('prog', PROG); }
   if (d.stats) { Object.assign(STATS, d.stats); store.set('stats', STATS); }
   if (d.daily) { DAILY = d.daily; store.set('daily', DAILY); }
+  if (d.rank) { Object.assign(RANK, d.rank); store.set('rank', RANK); }
+  if (d.ach) { Object.assign(ACH, d.ach); store.set('ach', ACH); }
+  if (d.pass) { Object.assign(PASS, d.pass); store.set('pass', PASS); }
   if (d.friends) { FRIENDS.splice(0, FRIENDS.length, ...d.friends); store.set('friends', FRIENDS); }
   if (d.set) { Object.assign(SET, d.set); store.set('set', SET); applyGfx(); setVol(SET.vol); setMusVol(SET.music ?? .45); }
 }
@@ -3795,7 +3866,7 @@ function vehShoot(c, v, target) {
     else if (res.v) vehHit(res.v, W.dmg * .8, c);
     else if (res.world) { smoke(end, '#b8a98a', .35, .5, 0, .4, 0, 1.2); if (res.box) hitBreakable(res.box, end, W.dmg, c); }
     c.shots.push([W.snd, r1(o.x), r1(o.y), r1(o.z), r1(end.x), r1(end.y), r1(end.z)]);
-    if (c.isP) { sShot(W.snd, 0, 0, true); shake(.06); PL.lastFight = G.T; } else if (ME) sShot(W.snd, o.distanceTo(ME.p), panOf(o));
+    if (c.isP) { G.usedOther = true; sShot(W.snd, 0, 0, true); shake(.06); PL.lastFight = G.T; } else if (ME) sShot(W.snd, o.distanceTo(ME.p), panOf(o));
     recShot(o, end);
   } else if (W.rk) {
     v.wcd = W.cd;
@@ -3817,7 +3888,7 @@ function updateRockets(dt) {
     let hit = rayWorld(r.p, dir, step, false), at = null;
     const hc = rayChars(r.p, dir, Math.min(hit, step), r.by), hv = rayVeh(r.p, dir, hc ? hc.t : Math.min(hit, step), r.veh);
     const t = hv ? hv.t : hc ? hc.t : hit < step ? hit : null;
-    if (t != null || r.t <= 0) { at = r.p.clone().addScaledVector(dir, t != null ? t : 0); scene.remove(r.m); ROCKETS.splice(i, 1); blast(at, r.by, 6.5, 110, 480, null); continue; }
+    if (t != null || r.t <= 0) { at = r.p.clone().addScaledVector(dir, t != null ? t : 0); scene.remove(r.m); ROCKETS.splice(i, 1); blast(at, r.by, 6.5, 110, 480, null, 'rocket'); continue; }
     r.p.addScaledVector(dir, step); r.v.y -= 2 * dt; r.m.position.copy(r.p);
     glow(r.p, '#ffb347', .7, .08); if (Math.random() < .7) smoke(r.p, '#bbb', .5, 1, 0, .3, 0, 2);
   }
@@ -3832,6 +3903,327 @@ function botVehFire(b, v, T) {
   vehShoot(b, v, new THREE.Vector3(T.p.x + rand(-err, err), T.p.y + 1.2, T.p.z + rand(-err, err)));
   return true;
 }
+
+
+// ================= v8: stance, pings & quick chat, time of day & weather, emotes =================
+
+// ---------- crouch / prone / slide ----------
+const ST_EYE = { stand: 1.62, crouch: 1.12, prone: .42 }, ST_CHEST = { stand: 1.25, crouch: .85, prone: .3 }, ST_TOP = { stand: 1.8, crouch: 1.3, prone: .55 };
+const stEye = c => ST_EYE[c.stance || 'stand'], stChest = c => ST_CHEST[c.stance || 'stand'];
+function setStance(c, s) {
+  if (c.state !== 'ground' || c.knocked) return;
+  if (s === 'crouch' && c.stance !== 'crouch' && c.isP && (c.spd || 0) > 6.5 && c.ground) { c.slide = .9; c.slideDir = Math.atan2(c.vel.x, c.vel.z); sSlide(); }
+  c.stance = c.stance === s ? 'stand' : s;
+  if (c.isP) { PL.stanceT = performance.now(); }
+}
+function stanceSpeed(c, sp) { return c.stance === 'prone' ? Math.min(sp, 1.15) : c.stance === 'crouch' ? Math.min(sp, 2.9) : sp; }
+function stanceSpread(c) { return c.stance === 'prone' ? .5 : c.stance === 'crouch' ? .72 : 1; }
+// hit spheres for each stance (prone ones lie along the body)
+function charSpheres(c) {
+  if (c.state === 'drive' || c.state === 'ride') return SPH_SIT.map(s => [0, s[0], 0, s[1], s[2]]);
+  const st = c.stance || 'stand';
+  if (st === 'crouch') return [[0, 1.33, 0, .2, 1], [0, .92, 0, .34, 0], [0, .48, 0, .3, 0]];
+  if (st === 'prone' || c.knocked) { const fx = Math.sin(c.yaw), fz = Math.cos(c.yaw), s = c.knocked ? -1 : 1; return [[fx * .85 * s, .3, fz * .85 * s, .2, 1], [fx * .3 * s, .3, fz * .3 * s, .3, 0], [-fx * .35 * s, .25, -fz * .35 * s, .28, 0], [-fx * .9 * s, .2, -fz * .9 * s, .24, 0]]; }
+  return SPH_STAND.map(s => [0, s[0], 0, s[1], s[2]]);
+}
+function sSlide() { if (!AU.C) return; nz(AU.master, AU.C.currentTime, .6, 'bandpass', 700, .7, .4, .6, .03); }
+
+// ---------- pings & quick chat ----------
+const PINGS = [];
+const PINGT = { enemy: { t: 'ENEMY', c: '#ff4d4d', life: 8 }, loot: { t: 'LOOT', c: '#ffd23f', life: 14 }, veh: { t: 'VEHICLE', c: '#7dd3ff', life: 14 }, go: { t: 'GO HERE', c: '#46d369', life: 14 }, help: { t: 'HELP!', c: '#ff9a3d', life: 10 } };
+function doPing() {
+  const c = ME; if (!c || !c.alive) return;
+  const d = new THREE.Vector3(); camera.getWorldDirection(d);
+  const o = camera.position.clone(), tw = rayWorld(o, d, 600, false), hc = rayChars(o, d, tw, c);
+  let k = 'go', p = o.clone().addScaledVector(d, Math.min(tw, 600)), who = null;
+  if (hc && !(G.squad && mates(hc.c, c))) { k = 'enemy'; p = hc.c.p.clone().setY(hc.c.p.y + 1); who = hc.c; }
+  else {
+    const cr = CR.find(b => !b.gone && b.items.length && Math.hypot(b.x - p.x, b.z - p.z) < 3);
+    const v = VH.find(v => !v.dead && Math.hypot(v.p.x - p.x, v.p.z - p.z) < 4);
+    if (cr) { k = 'loot'; p.set(cr.x, cr.y + 1, cr.z); } else if (v) { k = 'veh'; p.set(v.p.x, v.p.y + 2, v.p.z); }
+  }
+  addPing(c, k, p, who); netSend('ping', { by: c.nid, k, p: [r1(p.x), r1(p.y), r1(p.z)], w: who ? who.nid : '' });
+}
+function addPing(by, k, p, who) {
+  for (let i = PINGS.length - 1; i >= 0; i--) if (PINGS[i].by === by) PINGS.splice(i, 1);
+  PINGS.push({ by, k, p: p.clone(), who, t: PINGT[k].life });
+  if (ME && (by === ME || mates(by, ME))) {
+    if (AU.C) { const t = AU.C.currentTime; tone(AU.master, t, 'sine', k === 'enemy' ? 1100 : 880, 0, .12, .12); tone(AU.master, t + .1, 'sine', k === 'enemy' ? 1400 : 1175, 0, .1, .14); }
+    if (by !== ME) feedLine(`<span style="color:${PINGT[k].c}">◆</span> ${esc(by.name)} pinged ${PINGT[k].t.toLowerCase()}`, false);
+    // bot teammates react to your pings
+    if (by === ME) for (const b of CH) if (b.bot && b.alive && b.team === ME.team && b !== ME) { b.ai.ping = { p: p.clone(), t: G.T, k }; if (k === 'enemy' && who) { b.ai.hurtBy = who; b.ai.see = 0; } }
+  }
+}
+function updatePings(dt) { for (let i = PINGS.length - 1; i >= 0; i--) { const q = PINGS[i]; q.t -= dt; if (q.who && q.who.alive) q.p.set(q.who.p.x, q.who.p.y + 1, q.who.p.z); if (q.t <= 0) PINGS.splice(i, 1); } }
+function drawPings() {
+  const box = $('pings'); if (!box) return;
+  const show = G.phase === 'play' && ME ? PINGS.filter(q => q.by === ME || mates(q.by, ME)) : [];
+  while (box.childElementCount < show.length) { const d = document.createElement('div'); d.className = 'ping'; box.appendChild(d); }
+  [...box.children].forEach((el, i) => {
+    const q = show[i]; if (!q) { el.style.display = 'none'; return; }
+    const s = _v3.copy(q.p).project(camera); let x = (s.x + 1) / 2 * innerWidth, y = (1 - s.y) / 2 * innerHeight;
+    if (s.z > 1) { x = innerWidth - x; y = innerHeight - 30; }
+    x = clamp(x, 30, innerWidth - 30); y = clamp(y, 40, innerHeight - 40);
+    const P = PINGT[q.k], dist = Math.round(camera.position.distanceTo(q.p));
+    el.style.display = ''; el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.color = P.c;
+    const txt = `${P.t}<small>${dist} m</small>`; if (el.dataset.t !== txt) { el.dataset.t = txt; el.innerHTML = '◆<b>' + txt + '</b>'; }
+  });
+}
+const QC = ['Enemy here!', 'Need help!', 'Follow me!', 'Loot here!', 'Wait for me!', 'Good game!'];
+function quickChat(i) {
+  const c = ME; if (!c) return; const t = QC[i];
+  sayTeam(c, t); netSend('qc', { by: c.nid, i });
+  if (t === 'Need help!' || t === 'Follow me!' || t === 'Wait for me!') addPing(c, 'help', c.p.clone().setY(c.p.y + 1.5), null);
+  if (t === 'Enemy here!') doPing();
+  for (const b of CH) if (b.bot && b.alive && b.team === c.team && b !== c) { if (t === 'Need help!' || t === 'Follow me!') b.ai.ping = { p: c.p.clone(), t: G.T, k: 'help' }; }
+  $('qcP').classList.add('hide');
+}
+function sayTeam(by, t) { if (!ME || !(by === ME || mates(by, ME) || !G.squad)) return; feedLine(`<span style="color:${G.squad ? teamCol(by.team) : '#fff'}">${esc(by.name)}:</span> ${esc(t)}`, by === ME); if (AU.C) tone(AU.master, AU.C.currentTime, 'triangle', 660, 0, .08, .1); }
+// bots shout too sometimes
+function botChat(b, t) { if (G.squad && ME && mates(b, ME) && (b.ai.chatT || 0) < G.T) { b.ai.chatT = G.T + 25; sayTeam(b, t); } }
+
+// ---------- time of day & weather ----------
+const ATM = { tod: 'day', wx: 'clear', fogMul: 1, vis: 1, thunderT: 0 };
+const stars = (() => { const n = 1600, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const u = Math.random() * 2 - 1, t = Math.random() * 6.283, r = 3600, s = Math.sqrt(1 - u * u); a[i * 3] = Math.cos(t) * s * r; a[i * 3 + 1] = Math.abs(u) * r; a[i * 3 + 2] = Math.sin(t) * s * r; } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(a, 3)); const p = new THREE.Points(g, new THREE.PointsMaterial({ color: '#ffffff', size: 2, sizeAttenuation: false, fog: false, transparent: true, opacity: .9 })); p.visible = false; p.frustumCulled = false; p.renderOrder = -9; scene.add(p); return p; })();
+const rain = (() => { const n = 2600, a = new Float32Array(n * 6); for (let i = 0; i < n; i++) { const x = rand(-40, 40), y = rand(0, 40), z = rand(-40, 40); a.set([x, y, z, x + .05, y - .9, z], i * 6); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(a, 3)); const l = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: '#b8c8d8', transparent: true, opacity: .35, fog: false })); l.visible = false; l.frustumCulled = false; scene.add(l); return l; })();
+const flashlight = new THREE.SpotLight('#fff6e0', 0, 75, .42, .5, 1.2); scene.add(flashlight, flashlight.target);
+const DAYSUN = new THREE.Vector3(-.42, .78, .46).normalize();
+function setAtmosphere(tod, wx) {
+  ATM.tod = tod; ATM.wx = wx;
+  const P = { day: { z: '#3b82d4', h: '#cfe2ee', sc: '#fff0d4', si: 2.7, hs: '#d3e8ff', hg: '#58653f', hi: .95, ex: 1.05, d: [-.42, .78, .46] }, sunset: { z: '#2b3f7a', h: '#ffb27a', sc: '#ffae6b', si: 2.1, hs: '#ffd2b0', hg: '#4a3a30', hi: .65, ex: 1.02, d: [-.85, .2, .3] }, night: { z: '#03060f', h: '#141f33', sc: '#9fb8ff', si: .45, hs: '#3a4c78', hg: '#11151c', hi: .22, ex: 1, d: [.3, .7, -.45] } }[tod];
+  const zen = new THREE.Color(P.z), hor = new THREE.Color(P.h);
+  let si = P.si, hi = P.hi; ATM.fogMul = 1; ATM.vis = tod === 'night' ? .55 : 1;
+  if (wx === 'rain') { zen.lerp(new THREE.Color('#4f5b66'), .6); hor.lerp(new THREE.Color('#8c98a2'), .55); si *= .4; hi *= .85; ATM.fogMul = .5; ATM.vis *= .75; }
+  if (wx === 'fog') { zen.lerp(new THREE.Color('#a8b4bf'), .7); hor.lerp(new THREE.Color('#c4ccd2'), .8); si *= .5; ATM.fogMul = .22; ATM.vis *= .5; }
+  ZENITH.copy(zen); HORIZON.copy(hor); scene.fog.color.copy(hor); scene.background.copy(hor);
+  sun.color.set(P.sc); sun.intensity = si; hemi.color.set(P.hs); hemi.groundColor.set(P.hg); hemi.intensity = hi; ATM.hi = hi;
+  sunDir.set(...P.d).normalize(); renderer.toneMappingExposure = P.ex;
+  stars.visible = tod === 'night' && wx !== 'fog'; rain.visible = wx === 'rain';
+  applyGfx();
+  if (wx === 'rain') { loopNoise('rain', 'highpass', 900, .4); setLoop('rain', .16, 900); } else setLoop('rain', 0);
+}
+function atmTick(dt) {
+  stars.position.copy(camera.position);
+  if (rain.visible) {
+    rain.position.set(Math.floor(camera.position.x / 4) * 4, camera.position.y - 20, Math.floor(camera.position.z / 4) * 4);
+    const a = rain.geometry.attributes.position.array; for (let i = 0; i < a.length; i += 6) { a[i + 1] -= dt * 28; a[i + 4] -= dt * 28; if (a[i + 4] < 0) { a[i + 1] += 40; a[i + 4] += 40; } } rain.geometry.attributes.position.needsUpdate = true;
+    if (G.phase === 'play' && (ATM.thunderT -= dt) <= 0) { ATM.thunderT = rand(14, 30); hemi.intensity = 3; setTimeout(() => hemi.intensity = ATM.hi, 120); setTimeout(() => { if (AU.C) { const t = AU.C.currentTime, b = bus(300, rand(-.8, .8), .9); nz(b, t, 3, 'lowpass', 500, .7, 2, 3, .2); tone(b, t, 'sine', 60, 30, 1.2, 2.5, .1); } }, rand(600, 2500)); }
+  }
+  const on = ATM.tod === 'night' && G.phase === 'play' && ME && ME.alive && (ME.state === 'ground' || ME.state === 'ride');
+  flashlight.intensity = on ? 55 : 0;
+  if (on) { flashlight.position.copy(camera.position).add(_v1.set(0, -.3, 0)); const d = new THREE.Vector3(); camera.getWorldDirection(d); flashlight.target.position.copy(camera.position).addScaledVector(d, 10); }
+}
+
+// ---------- emotes ----------
+const EMOTES = [
+  { id: 'wave', n: 'Wave', r: 0, p: 0 }, { id: 'salute', n: 'Salute', r: 0, p: 0 },
+  { id: 'laugh', n: 'Laugh', r: 1, p: 150 }, { id: 'dance', n: 'Bull Dance', r: 2 },
+  { id: 'flex', n: 'Muscle Flex', r: 3, p: 450 }, { id: 'shuffle', n: 'Shuffle', r: 3, p: 500 },
+  { id: 'charge', n: 'Bull Charge', r: 4, p: 900 }, { id: 'spin', n: 'Tornado Spin', r: 5, p: 1600 },
+  { id: 'robot', n: 'Robot', r: 4, p: 800, shop: 1 }, { id: 'bow', n: 'Royal Bow', r: 4, p: 0, pass: 25 },
+];
+const EMDUR = { wave: 2.5, salute: 2, laugh: 3, dance: 4, flex: 3, shuffle: 4, charge: 3, spin: 3, robot: 4, bow: 2.5 };
+const ownedEmotes = () => EMOTES.filter(e => !e.p && !e.pass ? true : LOCK.own.includes('e:' + e.id));
+function startEmote(c, k) { if (!c || c.state !== 'ground' || c.knocked) return; c.emote = { k, t: 0 }; c.stance = 'stand'; c.heal = null; if (c.isP) { $('emoteP').classList.add('hide'); PL.aim = false; } }
+function emotePose(c, dt) {
+  const e = c.emote, m = c.m, t = (e.t += dt), w = t * 6;
+  if (!e.long && (t > EMDUR[e.k] || (c.spd || 0) > 1.2)) { c.emote = null; m.ia.rotation.z = m.ib.rotation.z = 0; return false; }
+  m.root.position.copy(c.p); m.root.rotation.set(0, c.yaw, 0); m.armsGun.visible = false; m.armsIdle.visible = true; m.up.rotation.x = 0;
+  m.legL.rotation.x = m.legR.rotation.x = 0; m.ia.rotation.set(0, 0, 0); m.ib.rotation.set(0, 0, 0); m.head.rotation.set(0, 0, 0);
+  switch (e.k) {
+    case 'wave': m.ia.rotation.x = -2.8; m.ia.rotation.z = Math.sin(w * 1.5) * .45; break;
+    case 'salute': m.ia.rotation.x = -2.3; m.ia.rotation.z = .9; m.root.position.y += 0; break;
+    case 'laugh': m.root.position.y += Math.abs(Math.sin(w * 1.4)) * .06; m.ia.rotation.x = m.ib.rotation.x = -.7; m.head.rotation.x = -.3 + Math.sin(w * 1.4) * .15; break;
+    case 'dance': m.root.rotation.y = c.yaw + Math.sin(w * .25) * .8; m.root.position.y += Math.abs(Math.sin(w)) * .25; m.ia.rotation.x = -2.8 + Math.sin(w) * .6; m.ib.rotation.x = -2.8 - Math.sin(w) * .6; m.legL.rotation.x = Math.sin(w) * .5; m.legR.rotation.x = -Math.sin(w) * .5; break;
+    case 'flex': m.ia.rotation.x = m.ib.rotation.x = -1.6; m.ia.rotation.z = 1.4 + Math.sin(w) * .15; m.ib.rotation.z = -1.4 - Math.sin(w) * .15; m.root.position.y += Math.abs(Math.sin(w * .5)) * .05; break;
+    case 'shuffle': m.legL.rotation.x = Math.sin(w * 2) * .7; m.legR.rotation.x = -Math.sin(w * 2) * .7; m.root.position.x += Math.sin(w) * .25 * Math.cos(c.yaw); m.root.position.z -= Math.sin(w) * .25 * Math.sin(c.yaw); m.ia.rotation.x = -Math.sin(w * 2) * .8; m.ib.rotation.x = Math.sin(w * 2) * .8; break;
+    case 'charge': m.root.rotation.x = .35; m.ia.rotation.x = m.ib.rotation.x = -2.5; m.ia.rotation.z = .5; m.ib.rotation.z = -.5; m.legL.rotation.x = Math.sin(w * 2) > 0 ? -.6 : 0; m.head.rotation.x = .3; if (Math.sin(w * 2) > .95) smoke(_v1.set(c.p.x, c.p.y + .1, c.p.z), '#a08a6a', .6, .8, 0, .3, 0, 1.5); break;
+    case 'spin': m.root.rotation.y = c.yaw + t * 12; m.ia.rotation.z = 1.5; m.ib.rotation.z = -1.5; m.root.position.y += Math.min(.4, t * .3); break;
+    case 'robot': { const s = Math.floor(w) % 4; m.ia.rotation.x = s < 2 ? -1.57 : 0; m.ib.rotation.x = s % 2 ? -1.57 : 0; m.head.rotation.y = s < 2 ? .6 : -.6; break; }
+    case 'bow': m.ia.rotation.x = -.5; m.root.rotation.x = Math.min(.7, t * 1.5) * (t < 1.8 ? 1 : 0); m.ib.rotation.x = -1.4; m.ib.rotation.z = -.6; break;
+  }
+  return true;
+}
+function renderEmoteWheel() { $('emoteL').innerHTML = ownedEmotes().map(e => `<button data-em="${e.id}" style="border-color:${RAR[e.r].c}">${esc(e.n)}</button>`).join('') || '<p>No emotes</p>'; }
+
+
+// ================= v8: ranked, achievements, daily shop, season pass, leaderboard (Hub) =================
+
+// ---------- extra shop-only and pass-only items ----------
+OSKINS.push(
+  { id: 'cyber', n: 'Cyber Samurai', r: 5, p: 1800, shop: 1, shirt: '#1b1b2f', pants: '#0f0f1a', glow: '#00e5ff' },
+  { id: 'storm', n: 'Storm Rider', r: 3, p: 0, pass: 10, shirt: '#2e4a7a', pants: '#1c2333', glow: '#6fb6ff' },
+  { id: 'champ', n: 'Season Champion', r: 5, p: 0, pass: 30, shirt: '#ffd23f', pants: '#8a0f12', glow: '#ff4646' });
+HATS.push({ id: 'halo', n: 'Golden Halo', r: 5, p: 1500, shop: 1 }, { id: 'viking', n: 'Viking Helmet', r: 4, p: 0, pass: 15 });
+GSKINS.push({ id: 'galaxy', n: 'Galaxy', r: 5, p: 1400, shop: 1 }, { id: 'lava', n: 'Lava Flow', r: 4, p: 0, pass: 20 });
+CHUTES.push({ id: 'flame', n: 'Flame', r: 4, p: 700, shop: 1, c: '#ff5a1f' }, { id: 'star', n: 'Starlight', r: 3, p: 0, pass: 5, c: '#7a5cff' });
+{
+  const g0 = gunSkinMat;
+  gunSkinMat = function (id) {
+    if (id !== 'galaxy' && id !== 'lava') return g0(id); if (SKTEX[id]) return SKTEX[id];
+    const t = canvasTex(128, (g, s) => {
+      if (id === 'galaxy') { const gr = g.createLinearGradient(0, 0, s, s); gr.addColorStop(0, '#1a0638'); gr.addColorStop(.5, '#3b1a7a'); gr.addColorStop(1, '#0a2a5a'); g.fillStyle = gr; g.fillRect(0, 0, s, s); for (let i = 0; i < 90; i++) { g.fillStyle = `rgba(255,255,255,${Math.random()})`; g.fillRect(Math.random() * s, Math.random() * s, 1.5, 1.5); } }
+      else { g.fillStyle = '#1a0a05'; g.fillRect(0, 0, s, s); g.strokeStyle = '#ff6a00'; g.lineWidth = 3; for (let i = 0; i < 14; i++) { g.beginPath(); let x = Math.random() * s, y = 0; g.moveTo(x, y); while (y < s) { x += (Math.random() - .5) * 20; y += 12; g.lineTo(x, y); } g.stroke(); } }
+    });
+    return SKTEX[id] = new THREE.MeshStandardMaterial({ map: t, emissive: id === 'lava' ? '#ff4a00' : '#4a2aff', emissiveMap: t, emissiveIntensity: id === 'lava' ? 1 : .6, roughness: .35, metalness: .4 });
+  };
+  const h0 = makeHat;
+  makeHat = function (id) {
+    if (id === 'halo') { const g = new THREE.Group(), t = new THREE.Mesh(new THREE.TorusGeometry(.17, .025, 8, 24), MT('#ffd23f', { emissive: '#ffb000', emissiveIntensity: 1.2, metalness: .8 })); t.rotation.x = Math.PI / 2; t.position.y = .48; g.add(t); return g; }
+    if (id === 'viking') { const g = new THREE.Group(), s = sph(.2, MT('#8a8f96', { metalness: .7, roughness: .35 }), g, true); s.position.y = .17; for (const k of [-1, 1]) { const h = new THREE.Mesh(new THREE.ConeGeometry(.05, .3, 8), MT('#efe6d2')); h.position.set(k * .22, .32, 0); h.rotation.z = -k * .6; g.add(h); } return g; }
+    return h0(id);
+  };
+}
+
+// ---------- ranked ----------
+const TIERS = [{ n: 'Bronze', p: 0, c: '#c47a3a' }, { n: 'Silver', p: 300, c: '#c0c8d0' }, { n: 'Gold', p: 700, c: '#ffcc33' }, { n: 'Platinum', p: 1200, c: '#5fe0d0' }, { n: 'Diamond', p: 1800, c: '#6fb6ff' }, { n: 'Master', p: 2600, c: '#c27bff' }, { n: 'Bull Legend', p: 3500, c: '#ff4646' }];
+const RANK = Object.assign({ pts: 0, best: 0 }, store.get('rank', {}));
+const tierOf = p => { let i = 0; while (i < TIERS.length - 1 && p >= TIERS[i + 1].p) i++; return i; };
+function rankBadge(p = RANK.pts) { const i = tierOf(p), T = TIERS[i], N = TIERS[i + 1]; return `<span class="rkb" style="color:${T.c};border-color:${T.c}">${T.n}</span> <small>${p} RP${N ? ` · ${N.p - p} to ${N.n}` : ''}</small>`; }
+function rankResult(win, place) {
+  const ti = tierOf(RANK.pts), placePts = win ? 80 : place <= 2 ? 55 : place <= 3 ? 40 : place <= 5 ? 25 : place <= 10 ? 12 : 0;
+  const delta = placePts + ME.kills * 5 - (10 + ti * 5);
+  const before = ti; RANK.pts = Math.max(0, RANK.pts + delta); RANK.best = Math.max(RANK.best, RANK.pts); store.set('rank', RANK);
+  const after = tierOf(RANK.pts); if (after > before) setTimeout(() => { say(`${TIERS[after].n}!`); toast(`Ranked up to ${TIERS[after].n}!`); }, 2500);
+  if (TIERS[after].n === 'Gold' || after >= 2) achDone('gold');
+  return `${delta >= 0 ? '+' : ''}${delta} RP · ${TIERS[after].n} (${RANK.pts} RP)`;
+}
+
+// ---------- achievements ----------
+const ACHL = [
+  { id: 'firstwin', n: 'First Victory', d: 'Win a match', c: 100 },
+  { id: 'pistol', n: 'Pistol Pro', d: 'Win a match using only the pistol', c: 250 },
+  { id: 'hs10', n: 'Sharpshooter', d: '10 headshots in one match', c: 200 },
+  { id: 'k5', n: 'Squad Wiper', d: '5 kills in one match', c: 120 },
+  { id: 'k10', n: 'One Bull Army', d: '10 kills in one match', c: 300 },
+  { id: 'noheal', n: 'Tough as Nails', d: 'Win without healing', c: 200 },
+  { id: 'mvp', n: 'Most Valuable', d: 'Be the MVP of a match', c: 150 },
+  { id: 'k100', n: 'Centurion', d: '100 kills in total', c: 250, cnt: 'kills', n2: 100 },
+  { id: 'w10', n: 'Champion', d: 'Win 10 matches', c: 300 },
+  { id: 'box200', n: 'Treasure Hunter', d: 'Open 200 loot boxes', c: 150, cnt: 'box', n2: 200 },
+  { id: 'drive10', n: 'Road Warrior', d: 'Drive or fly 10 km', c: 150, cnt: 'drive', n2: 10000 },
+  { id: 'rev10', n: 'Medic', d: 'Revive 10 teammates', c: 150, cnt: 'revive', n2: 10 },
+  { id: 'barrel', n: 'Kaboom!', d: 'Get a kill with a gas barrel', c: 100 },
+  { id: 'nade', n: 'Grenadier', d: 'Get a kill with a grenade', c: 100 },
+  { id: 'tank', n: 'Tank Commander', d: 'Get a kill with the tank cannon', c: 120 },
+  { id: 'rocket', n: 'Air Strike', d: 'Get a kill with rockets', c: 150 },
+  { id: 'night', n: 'Night Hunter', d: 'Win a night match', c: 150 },
+  { id: 'rain', n: 'Storm Chaser', d: 'Win a match in the rain', c: 150 },
+  { id: 'lvl10', n: 'Veteran', d: 'Reach level 10', c: 200 },
+  { id: 'gold', n: 'Golden', d: 'Reach Gold rank', c: 200 },
+];
+const ACH = Object.assign({ done: {}, cnt: {} }, store.get('ach', {}));
+function achDone(id) {
+  if (ACH.done[id]) return; const A = ACHL.find(a => a.id === id); if (!A) return;
+  ACH.done[id] = Date.now(); LOCK.coins += A.c; store.set('ach', ACH); saveLock();
+  setTimeout(() => { toast(`Achievement: ${A.n} · +${A.c} coins`); sWin(); }, 400 + Math.random() * 800);
+}
+function achEvent(ev, amt, extra) {
+  if (!G.mode || G.mode === 'tut') return;
+  if (ev === 'kill') { ACH.cnt.kills = (ACH.cnt.kills || 0) + 1; if (extra === 'barrel') achDone('barrel'); if (extra === 'frag') achDone('nade'); if (extra === 'cannon') achDone('tank'); if (extra === 'rocket') achDone('rocket'); }
+  if (ev === 'box' || ev === 'drive' || ev === 'revive') ACH.cnt[ev] = (ACH.cnt[ev] || 0) + amt;
+  if (ev === 'head') G.hsMatch = (G.hsMatch || 0) + 1;
+  for (const A of ACHL) if (A.cnt && (ACH.cnt[A.cnt] || 0) >= A.n2) achDone(A.id);
+  if (G.hsMatch >= 10) achDone('hs10');
+  if (ME && ME.kills >= 5) achDone('k5'); if (ME && ME.kills >= 10) achDone('k10');
+}
+function achMatchEnd(win) {
+  if (win) { achDone('firstwin'); if (!G.usedOther && G.usedPistol) achDone('pistol'); if (!G.healed) achDone('noheal'); if (ATM.tod === 'night') achDone('night'); if (ATM.wx === 'rain') achDone('rain'); }
+  if (STATS.wins >= 10) achDone('w10'); if (PROG.lvl >= 10) achDone('lvl10');
+  const mvp = CH.filter(c => !c.dummy).sort((a, b) => b.kills - a.kills || b.dmg - a.dmg)[0]; if (mvp === ME && ME.kills > 0 && G.over) achDone('mvp');
+  store.set('ach', ACH);
+}
+// track every challenge event for achievements too
+{ const c0 = chal; chal = function (ev, amt, extra) { c0(ev, amt, extra); achEvent(ev, amt, extra); }; }
+
+// ---------- daily shop ----------
+function shopToday() {
+  let h = 7; for (const ch of today()) h = (h * 31 + ch.charCodeAt(0)) | 0;
+  const rng = mulberry(h), pool = [];
+  for (const s of OSKINS) if (s.p && !s.lv && !s.pass) pool.push({ key: 'o:' + s.id, ...s, kind: 'Outfit' });
+  for (const s of HATS) if (s.p && !s.lv && !s.pass) pool.push({ key: 'h:' + s.id, ...s, kind: 'Hat' });
+  for (const s of CHUTES) if (s.p && !s.lv && !s.pass) pool.push({ key: 'c:' + s.id, ...s, kind: 'Parachute' });
+  for (const s of EMOTES) if (s.p && !s.pass) pool.push({ key: 'e:' + s.id, ...s, kind: 'Emote' });
+  for (const s of GSKINS) if (s.p && !s.lv && !s.pass) { const g = Object.keys(WEAP)[Math.floor(rng() * 5)]; pool.push({ key: 'g:' + g + ':' + s.id, ...s, kind: WEAP[g].name + ' skin' }); }
+  const special = pool.filter(p => p.shop), normal = pool.filter(p => !p.shop), out = [];
+  const take = (L) => L.splice(Math.floor(rng() * L.length), 1)[0];
+  out.push({ ...take(special), feat: 1 }); if (rng() < .5) out.push({ ...take(special), feat: 1 });
+  while (out.length < 6 && normal.length) { const it = take(normal); out.push({ ...it, p: Math.round(it.p * .75 / 10) * 10, was: it.p }); }
+  return out;
+}
+function buyShop(it) {
+  if (LOCK.own.includes(it.key)) { toast('You already own this — equip it in the Locker'); return; }
+  if (LOCK.coins < it.p) { toast(`You need ${it.p - LOCK.coins} more coins`); return; }
+  LOCK.coins -= it.p; LOCK.own.push(it.key); saveLock(); sWin(); toast(`Bought ${it.n}! Equip it in the Locker`); renderHub();
+}
+
+// ---------- season pass ----------
+const SEASON = { n: 'Season 1 · Bull Rising', end: new Date(2027, 1, 1), per: 400 };
+const PASS_R = { 5: 'c:star', 10: 'o:storm', 15: 'h:viking', 20: 'g:all:lava', 25: 'e:bow', 30: 'o:champ' };
+const PASS = Object.assign({ xp: 0, got: 0 }, store.get('pass', {}));
+const passTier = () => Math.min(30, Math.floor(PASS.xp / SEASON.per));
+function passReward(t) { const k = PASS_R[t]; if (!k) return { coins: t % 2 ? 50 : 80, n: `${t % 2 ? 50 : 80} coins` }; const [s, id, id2] = k.split(':'); const L = { o: OSKINS, h: HATS, c: CHUTES, e: EMOTES, g: GSKINS }[s], it = L.find(x => x.id === (s === 'g' ? id2 : id)); return { key: k, it, n: it ? it.n : k }; }
+function passAdd(xp) {
+  if (new Date() > SEASON.end) return;
+  PASS.xp += xp; const t = passTier();
+  while (PASS.got < t) {
+    PASS.got++; const r = passReward(PASS.got);
+    if (r.coins) LOCK.coins += r.coins;
+    else if (r.key.startsWith('g:all:')) { for (const k of Object.keys(WEAP)) LOCK.own.push('g:' + k + ':' + r.key.split(':')[2]); }
+    else LOCK.own.push(r.key);
+    const tt = PASS.got; setTimeout(() => toast(`Season pass tier ${tt}: ${r.n}!`), 1800 + tt * 120);
+  }
+  store.set('pass', PASS); saveLock();
+}
+
+// ---------- leaderboard (online, from accounts) ----------
+let LB = { kind: 'wins', rows: null, err: '' };
+async function loadLB() {
+  LB.rows = null; LB.err = ''; renderHub();
+  try { const r = await rpc('br_leaderboard', { p_kind: LB.kind }); LB.rows = Array.isArray(r) ? r : []; }
+  catch (_) { LB.err = "Can't reach the leaderboard here. It works when the game is on its own website."; }
+  renderHub();
+}
+
+// ---------- Hub panel ----------
+let HUB = 'shop';
+function openHub(t) { HUB = t || HUB; $('hubP').classList.remove('hide'); if (HUB === 'lb' && !LB.rows) loadLB(); renderHub(); }
+function renderHub() {
+  if ($('hubP').classList.contains('hide')) return;
+  $('hubC').textContent = LOCK.coins;
+  document.querySelectorAll('#hubTabs button').forEach(b => b.classList.toggle('on', b.dataset.t === HUB));
+  const el = $('hubL');
+  if (HUB === 'shop') {
+    const mid = new Date(); mid.setHours(24, 0, 0, 0); const left = Math.round((mid - new Date()) / 60000);
+    el.innerHTML = `<p class="lkhow">New items in ${Math.floor(left / 60)}h ${left % 60}m · Featured items are only sold here.</p><div class="shopg">` + shopToday().map((it, i) => {
+      const own = LOCK.own.includes(it.key), rc = RAR[it.r].c;
+      return `<button class="shi ${it.feat ? 'feat' : ''}" data-shop="${i}" style="border-color:${rc}">${it.feat ? '<em class="tag2">FEATURED · SHOP ONLY</em>' : '<em class="tag2 off">25% OFF</em>'}<b>${esc(it.n)}</b><small style="color:${rc}">${RAR[it.r].n} ${esc(it.kind)}</small>${it.c ? `<i class="sw" style="background:${it.c}"></i>` : ''}<span>${own ? 'Owned' : `<i class="coin"></i>${it.p}${it.was ? ` <s>${it.was}</s>` : ''}`}</span></button>`;
+    }).join('') + '</div>';
+  } else if (HUB === 'pass') {
+    const t = passTier(), ended = new Date() > SEASON.end, days = Math.max(0, Math.ceil((SEASON.end - new Date()) / 864e5));
+    el.innerHTML = `<p style="margin:0 0 6px"><b>${SEASON.n}</b> <small class="lkhow">${ended ? 'Season ended — Season 2 coming soon' : `${days} days left · every match gives pass XP`}</small></p>
+      <div class="xpb" style="height:9px"><u style="width:${Math.min(100, (PASS.xp % SEASON.per) / SEASON.per * 100)}%"></u></div><p class="lkhow" style="margin:2px 0 8px">Tier ${t} / 30 · ${PASS.xp % SEASON.per} / ${SEASON.per} XP to the next tier</p>
+      <div class="passr">` + Array.from({ length: 30 }, (_, i) => { const n = i + 1, r = passReward(n), got = n <= PASS.got, sp = !r.coins; return `<div class="pt ${got ? 'got' : ''} ${sp ? 'sp' : ''}" style="${sp && r.it ? `border-color:${RAR[r.it.r].c}` : ''}"><small>Tier ${n}</small><b>${esc(r.n)}</b>${got ? '<span>✓</span>' : ''}</div>`; }).join('') + '</div>';
+  } else if (HUB === 'ach') {
+    const n = Object.keys(ACH.done).length;
+    el.innerHTML = `<p class="lkhow">${n} / ${ACHL.length} unlocked</p><div class="achg">` + ACHL.map(A => { const d = ACH.done[A.id], pr = A.cnt ? ` · ${Math.min(A.n2, Math.floor(ACH.cnt[A.cnt] || 0)).toLocaleString()} / ${A.n2.toLocaleString()}` : ''; return `<div class="ach ${d ? 'got' : ''}"><i>${d ? '★' : '☆'}</i><div><b>${esc(A.n)}</b><small>${esc(A.d)}${d ? '' : pr}</small></div><span><i class="coin"></i>${A.c}</span></div>`; }).join('') + '</div>';
+  } else if (HUB === 'lb') {
+    const me = (ACC.user || '').toLowerCase();
+    el.innerHTML = `<div class="seg" id="lbK" style="margin-bottom:8px">${[['wins', 'Wins'], ['kills', 'Kills'], ['level', 'Level'], ['rank', 'Ranked']].map(([k, n]) => `<button data-k="${k}" class="${LB.kind === k ? 'on' : ''}">${n}</button>`).join('')}</div>`
+      + (ACC.user ? '' : '<p class="lkhow">Log in to appear on the leaderboard.</p>')
+      + (LB.err ? `<p class="lkhow">${esc(LB.err)}</p>` : !LB.rows ? '<p class="lkhow">Loading…</p>' : !LB.rows.length ? '<p class="lkhow">No players yet — be the first!</p>'
+        : '<div class="lbt">' + LB.rows.map((r, i) => `<div class="lbr ${String(r.u).toLowerCase() === me ? 'me' : ''}"><span>#${i + 1}</span><b>${esc(r.u)}</b><small>${LB.kind === 'rank' ? esc(TIERS[tierOf(+r.rp || 0)].n) + ' · ' + (+r.rp || 0) + ' RP' : `${+r.w || 0} wins · ${+r.k || 0} kills · Lv ${+r.l || 1}`}</small></div>`).join('') + '</div>');
+  }
+}
+$('hubTabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; HUB = b.dataset.t; if (HUB === 'lb') loadLB(); renderHub(); };
+$('hubL').addEventListener('click', e => { const s = e.target.closest('[data-shop]'); if (s) { buyShop(shopToday()[+s.dataset.shop]); return; } const k = e.target.closest('[data-k]'); if (k && HUB === 'lb') { LB.kind = k.dataset.k; loadLB(); } });
+$('hubX').onclick = () => { $('hubP').classList.add('hide'); refreshMenu(); };
+$('bHub').onclick = () => { sUI(); openHub(); };
+Object.assign(window.BR, { RANK, ACH, PASS, TIERS, setStance, doPing, startEmote, setAtmosphere, openHub, me: () => ME, ATM });
+
+// first menu draw (after every module part has loaded)
+refreshMenu();
+Object.assign(window.BR, { NADES, REC, showTick, throwNade, rideVehicle });
 
 </script>
 </body>
