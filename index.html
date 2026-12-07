@@ -4046,6 +4046,57 @@ function emotePose(c, dt) {
 }
 function renderEmoteWheel() { $('emoteL').innerHTML = ownedEmotes().map(e => `<button data-em="${e.id}" style="border-color:${RAR[e.r].c}">${esc(e.n)}</button>`).join('') || '<p>No emotes</p>'; }
 
+// ================= v8.1: vehicle headlights for night, fog and rain =================
+const LAMP_ON = new THREE.MeshStandardMaterial({ color: '#fffbe8', emissive: '#fff3c4', emissiveIntensity: 0 });
+const TAIL_ON = new THREE.MeshStandardMaterial({ color: '#5a0d0d', emissive: '#ff2020', emissiveIntensity: 0 });
+const BEAM_MAT = new THREE.MeshBasicMaterial({ color: '#fff1c0', transparent: true, opacity: .13, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+const BEAM_GEO = (() => { const g = new THREE.ConeGeometry(2.6, 16, 20, 1, true); g.translate(0, -8, 0); return g; })();
+const HELI_BEAM = (() => { const g = new THREE.ConeGeometry(5, 34, 20, 1, true); g.translate(0, -17, 0); return g; })();
+// a small pool of real lights, given to the driven vehicles nearest the camera
+const VLP = Array.from({ length: 4 }, () => { const l = new THREE.SpotLight('#fff3d0', 0, 90, .6, .5, 1); scene.add(l, l.target); return l; });
+const lightsNeeded = () => ATM.tod === 'night' || ATM.wx === 'fog' || ATM.wx === 'rain';
+
+function addVehLights(v) {
+  const box = new THREE.Box3().setFromObject(v.body), W = box.max.x - box.min.x, H = box.max.y - box.min.y;
+  const k = v.kind, front = box.max.z - .04, back = box.min.z + .04;
+  const lampY = k === 'heli' ? box.min.y + .35 : k === 'tank' ? box.min.y + H * .42 : k === 'bike' ? box.min.y + H * .55 : box.min.y + H * .38;
+  const xs = k === 'bike' || k === 'heli' ? [0] : [-W * .32, W * .32];
+  v.lamps = []; v.beams = [];
+  const lampGeo = new THREE.SphereGeometry(k === 'tank' ? .16 : .13, 10, 8);
+  for (const x of xs) {
+    const lamp = new THREE.Mesh(lampGeo, LAMP_ON); lamp.position.set(x, lampY, k === 'heli' ? front * .75 : front); v.body.add(lamp); v.lamps.push(lamp);
+    const beam = new THREE.Mesh(k === 'heli' ? HELI_BEAM : BEAM_GEO, BEAM_MAT);
+    beam.position.copy(lamp.position); beam.rotation.x = -Math.PI / 2 + (k === 'heli' ? .95 : .1); beam.visible = false; beam.renderOrder = 5; v.body.add(beam); v.beams.push(beam);
+  }
+  if (k !== 'heli') for (const x of (k === 'bike' ? [0] : [-W * .36, W * .36])) { const t = new THREE.Mesh(new THREE.BoxGeometry(.22, .1, .05), TAIL_ON); t.position.set(x, box.min.y + H * (k === 'bike' ? .5 : .42), back); v.body.add(t); }
+  v.lampFront = new THREE.Vector3(0, lampY, k === 'heli' ? front * .75 : front);
+  v.lampDir = new THREE.Vector3(0, k === 'heli' ? -Math.sin(.95) : -Math.sin(.1), k === 'heli' ? Math.cos(.95) : Math.cos(.1));
+}
+{ const g0 = addVehGuns; addVehGuns = function (v) { try { addVehLights(v); } catch (e) { console.warn(e); } g0(v); }; }
+
+const _vl1 = new THREE.Vector3(), _vl2 = new THREE.Vector3();
+function vehLightsTick() {
+  const need = lightsNeeded() && (G.phase === 'play' || G.show);
+  LAMP_ON.emissiveIntensity = need ? 2.4 : 0; TAIL_ON.emissiveIntensity = need ? 1.6 : 0;
+  BEAM_MAT.opacity = ATM.wx === 'fog' ? .2 : ATM.tod === 'night' ? .13 : .09;
+  const lit = [];
+  for (const v of VH) {
+    const on = need && !v.dead && !!v.driver;
+    if (v.beams) for (const b of v.beams) b.visible = on;
+    if (on && v.lampFront) lit.push([v, v.mesh.position.distanceToSquared(camera.position)]);
+  }
+  lit.sort((a, b) => a[1] - b[1]);
+  VLP.forEach((l, i) => {
+    const e = lit[i]; if (!e) { l.intensity = 0; return; }
+    const v = e[0]; v.mesh.updateMatrixWorld();
+    l.position.copy(v.lampFront).applyMatrix4(v.body.matrixWorld);
+    _vl2.copy(v.lampDir).transformDirection(v.body.matrixWorld);
+    l.target.position.copy(l.position).addScaledVector(_vl2, 20); l.target.updateMatrixWorld();
+    l.intensity = v.kind === 'heli' ? 220 : 150; l.distance = v.kind === 'heli' ? 130 : 90;
+  });
+}
+{ const a0 = atmTick; atmTick = function (dt) { a0(dt); vehLightsTick(); }; }
+
 
 // ================= v8: ranked, achievements, daily shop, season pass, leaderboard (Hub) =================
 
