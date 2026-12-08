@@ -1783,8 +1783,8 @@ function updateVM(dt, c, fpp, ads, sniperScope) {
 
 // ================= characters =================
 const CH = [];
-let ME = null, MYID = store.get('id', null);
-if (!MYID) { MYID = Math.random().toString(36).slice(2, 9); store.set('id', MYID); }
+// a new ID for every tab/window, so two players on the same computer (or the same browser) are never mixed up
+let ME = null, MYID = Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-3);
 try { const q = new URLSearchParams(location.search).get('pid'); if (q) MYID = q; } catch (_) { }
 const BOTN = ['Kampung_King', 'NoScopeNinja', 'DurianDan', 'SambalSniper', 'TehTarik', 'RotiRacer', 'KopiKiller', 'LaksaLord', 'NasiLemak_No1', 'SatayStorm', 'ChickenRice', 'MamakMaster', 'RapidRaju', 'TigerBalmer', 'MeeGorengGG', 'Ah_Beng99', 'KL_Runner', 'PenangPilot', 'CendolCamper', 'BoltBoy', 'PixelPanda', 'LagLord', 'HeadshotHana', 'FrostByte', 'ZeroChill', 'TurboTurtle', 'SilentSiti', 'JetLeeX', 'BulletBun', 'KuihKrusher', 'RendangRush', 'PisangGoreng', 'MonsoonMike', 'Jaguh_Gamer', 'OrangUtanOP', 'CampingCikgu', 'LuckyLim', 'DragonFruit7', 'IpohIce', 'SnakeyRaj', 'BakKutTeh', 'RamblingRiz', 'NightOwlNur', 'ShadowSaiful', 'ToyolTom', 'PetaiPower', 'WauBulan', 'HornbillHero', 'MalaccaMax', 'SabahStrike'];
 class Char {
@@ -2024,6 +2024,10 @@ function setupMatch(seed, humans, max, mode, diff, squad) {
   for (let i = 0; i < nb; i++) { const c = new Char({ nid: 'b' + i, name: names[i % names.length] + (i >= names.length ? i : ''), bot: true }); c.jumpAt = .12 + R() * .75; c.ai = { land: pick(TOWNS) }; CH.push(c); }
   G.squad = !!squad && mode !== 'tut';
   CH.forEach((c, i) => { c.team = G.squad ? Math.floor(i / 4) : i; });
+  if (G.squad && humans.some(h => h.tm != null)) { // teams chosen by the server host (friends together), bots fill the gaps
+    const cnt = {}; for (const c of CH) if (!c.bot) { const h = humans.find(x => x.nid === c.nid); c.team = h && h.tm != null ? h.tm : 0; cnt[c.team] = (cnt[c.team] || 0) + 1; }
+    let t = 0; for (const c of CH) if (c.bot) { while ((cnt[t] || 0) >= 4) t++; c.team = t; cnt[t] = (cnt[t] || 0) + 1; }
+  }
   if (G.squad && ME) { const tm = CH.filter(c => c.team === ME.team && c.bot), lead = tm[0]; for (const b of tm) { b.jumpAt = .2 + R() * .05; b.ai.land = null; b.ai.follow = true; } }
   RNG = Math.random;
   for (const c of CH) { c.state = 'plane'; c.m.root.visible = false; }
@@ -2966,6 +2970,8 @@ async function netInit() {
   const to = setTimeout(() => { if (NET.status !== 'on') setNet('off'); }, 10000);
   ch.subscribe(st => { if (st === 'SUBSCRIBED') { clearTimeout(to); NET.lobby = ch; setNet('on'); lobbyTrack(); } else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT') { if (NET.status !== 'on') setNet('off'); } });
 }
+setInterval(() => { if (!document.hidden) lobbyTrack(); }, 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(lobbyTrack, 800); });
 function lobbyTrack() { if (NET.lobby) NET.lobby.track({ n: myName(), s: NET.srv ? NET.srv.id : '', m: G.phase === 'play' && G.mode === 'online' ? 1 : 0 }); }
 function lobbyList() { const L = []; for (const k in NET.lp) { const p = NET.lp[k][0]; if (p) L.push({ nid: k, n: p.n, s: p.s, m: p.m }); } return L; }
 function friendAlerts() {
@@ -2989,7 +2995,7 @@ function renderFriends() {
   }).join('');
 }
 $('frL').addEventListener('click', e => { const j = e.target.closest('[data-jf]'), r = e.target.closest('[data-rf]'); if (j) joinServer(SERVERS.find(s => s.id === j.dataset.jf)); if (r) { FRIENDS.splice(+r.dataset.rf, 1); store.set('friends', FRIENDS); renderFriends(); renderServers(); } });
-$('fAdd').onclick = () => { const v = $('fIn').value.trim(); if (!v || isFriend(v) || v.toLowerCase() === myName().toLowerCase()) return; FRIENDS.push(v); store.set('friends', FRIENDS); acctSave(); $('fIn').value = ''; renderFriends(); renderServers(); };
+$('fAdd').onclick = () => { const v = $('fIn').value.trim(); if (!v || isFriend(v) || v.toLowerCase() === myName().toLowerCase()) return; FRIENDS.push(v); store.set('friends', FRIENDS); if (NET.room) NET.room.track(roomMe()); acctSave(); $('fIn').value = ''; renderFriends(); renderServers(); };
 $('nameIn').addEventListener('change', () => { const v = $('nameIn').value.trim().replace(/[^\w .-]/g, '').slice(0, 16); NAME = v; store.set('name', v); $('nameIn').value = myName(); lobbyTrack(); });
 
 function joinServer(sv) {
@@ -2999,7 +3005,7 @@ function joinServer(sv) {
   const ch = NET.sb.channel('brs-' + sv.id, { config: { presence: { key: MYID }, broadcast: { self: false } } });
   ch.on('presence', { event: 'sync' }, () => roomSync(ch.presenceState()));
   for (const ev of ['start', 'p', 'b', 'hit', 'die', 'loot', 'vhit', 'clk', 'end', 'lobby', 'gren', 'brk', 'knock', 'rev', 'rkt', 'ping', 'qc', 'emo']) ch.on('broadcast', { event: ev }, ({ payload }) => onNet(ev, payload));
-  ch.subscribe(st => { if (st === 'SUBSCRIBED') { NET.room = ch; ch.track({ n: myName(), t: NET.joinT }); lobbyTrack(); showRoom(); } });
+  ch.subscribe(st => { if (st === 'SUBSCRIBED') { NET.room = ch; ch.track(roomMe()); lobbyTrack(); showRoom(); } });
   $('roomT').textContent = sv.n; $('roomS').textContent = 'Joining…'; $('roomL').innerHTML = ''; $('roomP').classList.remove('hide'); $('menu').classList.add('hide');
 }
 function leaveServer() {
@@ -3007,8 +3013,21 @@ function leaveServer() {
   NET.room = null; NET.srv = null; NET.host = false; NET.members = []; $('roomP').classList.add('hide'); lobbyTrack();
 }
 $('roomX').onclick = () => { leaveServer(); toMenu(); };
+function roomMe() { return { n: myName(), t: NET.joinT, f: FRIENDS.slice(0, 30).map(x => x.toLowerCase()) }; }
+// squads: friends always share a team. Friends are linked if either one has the other in their list.
+function squadTeams(M) {
+  const lc = m => String(m.name).toLowerCase(), grp = M.map((_, i) => i), find = i => grp[i] === i ? i : (grp[i] = find(grp[i]));
+  for (let i = 0; i < M.length; i++) for (let j = i + 1; j < M.length; j++) if ((M[i].f || []).includes(lc(M[j])) || (M[j].f || []).includes(lc(M[i]))) grp[find(i)] = find(j);
+  const parties = []; const seen = {}; M.forEach((m, i) => { const r = find(i); if (!(r in seen)) { seen[r] = parties.length; parties.push([]); } parties[seen[r]].push(m); });
+  const used = []; const out = {};
+  for (const P of parties.sort((a, b) => b.length - a.length)) for (let k = 0; k < P.length; k += 4) {
+    const chunk = P.slice(k, k + 4); let t = used.findIndex(u => u + chunk.length <= 4); if (t < 0) { t = used.length; used.push(0); }
+    used[t] += chunk.length; for (const m of chunk) out[m.nid] = t;
+  }
+  return out;
+}
 function roomSync(state) {
-  const L = []; for (const k in state) { const p = state[k][0]; if (p) L.push({ nid: k, name: p.n, t: p.t }); }
+  const L = []; for (const k in state) { const p = state[k][0]; if (p) L.push({ nid: k, name: p.n, t: p.t, f: p.f || [] }); }
   L.sort((a, b) => a.t - b.t || (a.nid < b.nid ? -1 : 1)); NET.members = L;
   const was = NET.host; NET.host = !!L.length && L[0].nid === MYID;
   if (G.mode === 'online' && G.phase === 'play') {
@@ -3032,7 +3051,7 @@ function roomTick(dt) {
     if (NET.cd == null) NET.cd = NET.members.length > 1 ? 15 : 8;
     NET.cd -= dt;
     if (NET.bcT <= 0) { NET.bcT = 1; NET.info = { cd: Math.max(0, Math.ceil(NET.cd)), run: 0 }; NET.room.send({ type: 'broadcast', event: 'lobby', payload: NET.info }); renderRoom(); }
-    if (NET.cd <= 0) { NET.cd = null; const p = { seed: (Math.random() * 1e9) | 0, h: NET.members.slice(0, NET.srv.max).map(m => ({ nid: m.nid, name: m.name })), max: NET.srv.max, diff: 1, sq: NET.srv.sq ? 1 : 0, rk: NET.srv.rk ? 1 : 0 }; NET.room.send({ type: 'broadcast', event: 'start', payload: p }); onStart(p); }
+    if (NET.cd <= 0) { NET.cd = null; const p = { seed: (Math.random() * 1e9) | 0, h: (() => { const M = NET.members.slice(0, NET.srv.max), T = NET.srv.sq ? squadTeams(M) : null; return M.map(m => T ? { nid: m.nid, name: m.name, tm: T[m.nid] } : { nid: m.nid, name: m.name }); })(), max: NET.srv.max, diff: 1, sq: NET.srv.sq ? 1 : 0, rk: NET.srv.rk ? 1 : 0 }; NET.room.send({ type: 'broadcast', event: 'start', payload: p }); onStart(p); }
   } else if (NET.bcT <= 0) { NET.bcT = 2; NET.room.send({ type: 'broadcast', event: 'lobby', payload: { run: 1, alive: G.alive } }); NET.room.send({ type: 'broadcast', event: 'clk', payload: { T: +G.T.toFixed(2) } }); }
 }
 function onStart(p) { if (!p.h.find(h => h.nid === MYID)) { NET.info = { run: 1, alive: p.h.length }; renderRoom(); return; } startMatch('online', p.seed, p.h, p.max, p.diff, !!p.sq, !!p.rk); }
@@ -3372,7 +3391,7 @@ setInterval(() => {
   if (document.hidden && G.mode === 'online' && CH.length && G.phase !== 'menu') for (let t = 0; t < dt; t += .05) step(.05);
 }, 250);
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden && NET.room && NET.host && NET.members.length > 1) { NET.joinT = Date.now(); NET.room.track({ n: myName(), t: NET.joinT }); }
+  if (document.hidden && NET.room && NET.host && NET.members.length > 1) { NET.joinT = Date.now(); NET.room.track(roomMe()); }
 });
 window.BR = { G, CH, CR, VH, PL, TOWNS, step, NET, enterVehicle, applyHit, leaveVehicle, DOORS, WINS, BARRELS, get ME() { return ME; }, startTutorial, takeAll, damageChar, jumpOut };
 boot();
@@ -4334,7 +4353,7 @@ function vehLightsTick() {
     K.build(vm, false);
   };
 }
-Object.assign(window.BR, { THREE, vm, VM, makeChar: (...a) => makeChar(...a), makeGun: (...a) => makeGun(...a), makeHat: (...a) => makeHat(...a), SKINS, HAIR, RAR });
+Object.assign(window.BR, { THREE, vm, VM, NET, getFriends: () => FRIENDS, makeChar: (...a) => makeChar(...a), makeGun: (...a) => makeGun(...a), makeHat: (...a) => makeHat(...a), SKINS, HAIR, RAR });
 
 
 // ================= v8: ranked, achievements, daily shop, season pass, leaderboard (Hub) =================
