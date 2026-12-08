@@ -1639,7 +1639,7 @@ makeChar = function (skin, hairCol, look) {
   const packStripe = new THREE.Mesh(mergeGeometries([sbx(.3, .025, .012, 0, .2, -.093), sbx(.22, .02, .012, 0, .005, -.126)]), psM); pack.add(packStripe);
 
   // hats were made for the old big head: shrink them to fit the new one
-  const hat = new THREE.Group(); hat.scale.setScalar(.74); hat.position.y = .02; head.add(hat);
+  const hat = new THREE.Group(); hat.scale.setScalar(.74); hat.position.y = .004; head.add(hat);
   return { root, hat, hair, setHair, skinMat: sk, hairMat: hairM, legL, legR, torso, head, up, gun, armsGun, armsIdle, vest, vestStripe, helmet, hband, pack, packBody, packStripe, shirt, pants, ia, ib, bt: f ? 1 : 0, hs };
 };
 
@@ -2143,7 +2143,7 @@ function bestMed(c) {
   return has('drink') ? 'drink' : null;
 }
 function raySphere(o, d, cx, cy, cz, r) { const ox = o.x - cx, oy = o.y - cy, oz = o.z - cz, b = ox * d.x + oy * d.y + oz * d.z, c = ox * ox + oy * oy + oz * oz - r * r, h = b * b - c; if (h < 0) return Infinity; const t = -b - Math.sqrt(h); return t >= 0 ? t : Infinity; }
-const SPH_STAND = [[1.86, .2, 1], [1.33, .34, 0], [.8, .3, 0], [.35, .26, 0]], SPH_SIT = [[1.86, .2, 1], [1.35, .34, 0]];
+const SPH_STAND = [[1.76, .175, 1], [1.33, .34, 0], [.8, .3, 0], [.35, .26, 0]], SPH_SIT = [[1.76, .175, 1], [1.35, .34, 0]];
 function rayChars(o, d, maxT, ex) {
   let best = null, bt = maxT;
   for (const c of CH) {
@@ -4143,7 +4143,7 @@ function stanceSpread(c) { return c.stance === 'prone' ? .5 : c.stance === 'crou
 function charSpheres(c) {
   if (c.state === 'drive' || c.state === 'ride') return SPH_SIT.map(s => [0, s[0], 0, s[1], s[2]]);
   const st = c.stance || 'stand';
-  if (st === 'crouch') return [[0, 1.33, 0, .2, 1], [0, .92, 0, .34, 0], [0, .48, 0, .3, 0]];
+  if (st === 'crouch') return [[0, 1.33, 0, .175, 1], [0, .92, 0, .34, 0], [0, .48, 0, .3, 0]];
   if (st === 'prone' || c.knocked) { const fx = Math.sin(c.yaw), fz = Math.cos(c.yaw), s = c.knocked ? -1 : 1; return [[fx * .85 * s, .3, fz * .85 * s, .2, 1], [fx * .3 * s, .3, fz * .3 * s, .3, 0], [-fx * .35 * s, .25, -fz * .35 * s, .28, 0], [-fx * .9 * s, .2, -fz * .9 * s, .24, 0]]; }
   return SPH_STAND.map(s => [0, s[0], 0, s[1], s[2]]);
 }
