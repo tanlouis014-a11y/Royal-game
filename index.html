@@ -2989,6 +2989,7 @@ async function netInit() {
   const ch = NET.sb.channel('brl-lobby', { config: { presence: { key: MYID } } });
   ch.on('presence', { event: 'sync' }, () => { NET.lp = ch.presenceState(); friendAlerts(); renderServers(); renderFriends(); });
   ch.on('broadcast', { event: 'inv' }, ({ payload }) => onInvite(payload));
+  ch.on('broadcast', { event: 'fadd' }, ({ payload }) => onFriendAdded(payload));
   const to = setTimeout(() => { if (NET.status !== 'on') setNet('off'); }, 10000);
   ch.subscribe(st => { if (st === 'SUBSCRIBED') { clearTimeout(to); NET.lobby = ch; setNet('on'); lobbyTrack(); } else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT') { if (NET.status !== 'on') setNet('off'); } });
 }
@@ -3020,7 +3021,7 @@ $('frL').addEventListener('click', e => { const j = e.target.closest('[data-jf]'
 $('fAdd').onclick = async () => {
   let v = $('fIn').value.trim(); if (!v || isFriend(v) || nkey(v) === nkey(myName())) return;
   try { const r = await rpc('br_find_user', { p_user: v }); if (r && r.user) { if (r.user !== v) toast(`Added ${r.user} — that's how their account name is spelled`); v = r.user; } else toast(`No account called ${v} yet — added anyway (works if they play as a guest with this name)`); } catch (_) {}
-  if (isFriend(v)) return; FRIENDS.push(v); store.set('friends', FRIENDS); if (NET.room) NET.room.track(roomMe()); acctSave(); $('fIn').value = ''; renderFriends(); renderServers(); };
+  if (isFriend(v)) return; FRIENDS.push(v); tellFriendAdded(v); store.set('friends', FRIENDS); if (NET.room) NET.room.track(roomMe()); acctSave(); $('fIn').value = ''; renderFriends(); renderServers(); };
 $('nameIn').addEventListener('change', () => { const v = $('nameIn').value.trim().replace(/[^\w .-]/g, '').slice(0, 16); NAME = v; store.set('name', v); $('nameIn').value = myName(); lobbyTrack(); });
 
 function joinServer(sv) {
@@ -3029,7 +3030,7 @@ function joinServer(sv) {
   NET.srv = sv; NET.joinT = Date.now(); NET.host = false; NET.info = null; NET.cd = null; NET.ready = false; NET.chat = [];
   const ch = NET.sb.channel('brs-' + sv.id, { config: { presence: { key: MYID }, broadcast: { self: false } } });
   ch.on('presence', { event: 'sync' }, () => roomSync(ch.presenceState()));
-  for (const ev of ['start', 'p', 'b', 'hit', 'die', 'loot', 'vhit', 'clk', 'end', 'lobby', 'gren', 'brk', 'knock', 'rev', 'rkt', 'ping', 'qc', 'emo', 'chat']) ch.on('broadcast', { event: ev }, ({ payload }) => onNet(ev, payload));
+  for (const ev of ['start', 'p', 'b', 'hit', 'die', 'loot', 'vhit', 'clk', 'end', 'lobby', 'gren', 'brk', 'knock', 'rev', 'rkt', 'ping', 'qc', 'emo', 'chat', 'late']) ch.on('broadcast', { event: ev }, ({ payload }) => onNet(ev, payload));
   ch.subscribe(st => { if (st === 'SUBSCRIBED') { NET.room = ch; ch.track(roomMe()); lobbyTrack(); showRoom(); } });
   $('roomT').textContent = sv.n; $('roomS').textContent = 'Joining…'; $('roomL').innerHTML = ''; $('roomP').classList.remove('hide'); $('menu').classList.add('hide');
 }
@@ -3079,7 +3080,7 @@ function roomTick(dt) {
     NET.cd -= dt;
     if (NET.bcT <= 0) { NET.bcT = 1; NET.info = { cd: Math.max(0, Math.ceil(NET.cd)), run: 0 }; NET.room.send({ type: 'broadcast', event: 'lobby', payload: NET.info }); renderRoom(); }
     if (NET.cd <= 0) { NET.cd = null; const p = { seed: (Math.random() * 1e9) | 0, h: (() => { const M = NET.members.slice(0, NET.srv.max), T = NET.srv.sq ? squadTeams(M) : null; return M.map(m => T ? { nid: m.nid, name: m.name, tm: T[m.nid] } : { nid: m.nid, name: m.name }); })(), max: NET.srv.max, diff: 1, sq: NET.srv.sq ? 1 : 0, rk: NET.srv.rk ? 1 : 0 }; NET.room.send({ type: 'broadcast', event: 'start', payload: p }); onStart(p); }
-  } else if (NET.bcT <= 0) { NET.bcT = 2; NET.room.send({ type: 'broadcast', event: 'lobby', payload: { run: 1, alive: G.alive } }); NET.room.send({ type: 'broadcast', event: 'clk', payload: { T: +G.T.toFixed(2) } }); }
+  } else if (NET.bcT <= 0) { NET.bcT = 2; NET.room.send({ type: 'broadcast', event: 'lobby', payload: { run: 1, alive: G.alive, T: Math.round(G.T) } }); NET.room.send({ type: 'broadcast', event: 'clk', payload: { T: +G.T.toFixed(2) } }); }
 }
 function onStart(p) { if (!p.h.find(h => h.nid === MYID)) { NET.info = { run: 1, alive: p.h.length }; renderRoom(); return; } startMatch('online', p.seed, p.h, p.max, p.diff, !!p.sq, !!p.rk); }
 const NIDS = new Map();
@@ -3100,6 +3101,7 @@ function onNet(ev, d) {
     case 'start': onStart(d); break;
     case 'lobby': NET.info = d; renderRoom(); break;
     case 'chat': onChat(d); break;
+    case 'late': onLate(d); break;
     case 'clk': if (playing && Math.abs(G.T - d.T) > .6) G.T = d.T + .1; break;
     case 'p': {
       if (!playing) return; const c = byNid(d.i); if (!c || c.isP || !c.alive) return;
@@ -5006,6 +5008,70 @@ function pickServer() {
 }
 $('sOnl').onclick = e => { const b = e.target.closest('button'); if (!b) return; SET.onl = +b.dataset.v; saveSet(); refreshMenu(); };
 { const sn0 = setNet; setNet = function (...a) { sn0(...a); try { refreshMenu(); } catch (_) { } }; }
+
+// ---------- late join: a friend who arrives just after the match started takes a bot's place ----------
+const LATE = new Set(), LATE_MAX_T = 75;
+{ const st1 = startMatch; startMatch = function (mode, seed, humans, max, diff, squad, ranked) { G.startArgs = { seed, h: humans, max, diff, sq: squad ? 1 : 0, rk: ranked ? 1 : 0 }; LATE.clear(); return st1(mode, seed, humans, max, diff, squad, ranked); }; }
+function pickLateBot(m) {
+  const humans = CH.filter(c => !c.bot && !c.dummy), mf = m.f || [];
+  const isMyFriend = h => mf.includes(nkey(h.name)) || ((NET.members.find(x => x.nid === h.nid) || {}).f || []).includes(nkey(m.name));
+  const ok = c => c.bot && c.alive && (c.state === 'plane' || c.state === 'fall' || c.state === 'chute');
+  const fT = new Set(humans.filter(isMyFriend).map(h => h.team)), hT = new Set(humans.map(h => h.team));
+  return CH.find(c => ok(c) && fT.has(c.team)) || CH.find(c => ok(c) && hT.has(c.team)) || CH.find(c => ok(c) && c.state === 'plane') || CH.find(ok);
+}
+function applyLate(d) {
+  const c = byNid(d.bot); if (!c) return false;
+  NIDS.delete(c.nid); c.nid = d.nid; c.name = d.name; c.bot = false; NIDS.set(c.nid, c);
+  if (d.nid === MYID) {
+    c.isP = true; c.remote = false; ME = c; c.look = myLook(); c.rebuildModel(); c.applyLook();
+    if (d.st && d.st !== 'plane') { c.p.set(d.p[0], d.p[1], d.p[2]); c.state = 'fall'; c.vy = 0; c.m.root.visible = true; }
+    msg(`You joined the match in progress — ${c.state === 'plane' ? 'jump when you\'re ready!' : 'open your parachute!'}`, '#9ff0b5', 3.5);
+  } else { c.remote = true; c.isP = false; c.tgt = null; feedMsg(`${d.name} joined the match`); }
+  G.alive = CH.filter(x => x.alive).length; return true;
+}
+function onLate(d) {
+  if (!d || LATE.has(d.nid)) return; LATE.add(d.nid);
+  if (d.nid === MYID) {
+    if (G.mode === 'online' && G.phase === 'play') return;
+    startMatch('online', d.seed, d.h, d.max, d.diff, !!d.sq, !!d.rk); G.T = d.T; LATE.add(d.nid);
+    if (!applyLate(d)) { toast('Could not join this match — you\'ll join the next round'); toMenu(); }
+    return;
+  }
+  if (G.mode === 'online' && G.phase === 'play') applyLate(d);
+}
+{
+  const rs0 = roomSync;
+  roomSync = function (state) {
+    rs0(state);
+    if (!NET.host || G.mode !== 'online' || G.phase !== 'play' || G.over || !G.startArgs || G.T > LATE_MAX_T) return;
+    for (const m of NET.members) {
+      if (m.nid === MYID || byNid(m.nid) || LATE.has(m.nid)) continue;
+      const b = pickLateBot(m); if (!b) continue;
+      const d = Object.assign({ nid: m.nid, name: m.name, bot: b.nid, T: +G.T.toFixed(2), st: b.state, p: [+b.p.x.toFixed(1), +b.p.y.toFixed(1), +b.p.z.toFixed(1)] }, G.startArgs);
+      NET.room.send({ type: 'broadcast', event: 'late', payload: d }); onLate(d);
+    }
+  };
+  const rr1 = renderRoom;
+  renderRoom = function () { rr1(); const i = NET.info; if (i && i.run && G.mode !== 'online') $('roomS').textContent = i.T != null && i.T < LATE_MAX_T ? 'Match just started — joining it now…' : `Match in progress — ${i.alive} alive. You'll join the next round.`; };
+}
+
+// ---------- two-way friends: when I add you, you get me too ----------
+function tellFriendAdded(name) {
+  if (NET.lobby) NET.lobby.send({ type: 'broadcast', event: 'fadd', payload: { to: nkey(name), from: myName(), fid: MYID } }); // instant if they're online now
+  if (ACC.token && ACC.user) rpc('br_add_friend', { p_token: ACC.token, p_to: name }).catch(() => { }); // saved for later if they're offline
+}
+function addFriendFrom(name, quiet) {
+  if (!name || isFriend(name) || nkey(name) === nkey(myName())) return false;
+  FRIENDS.push(name); store.set('friends', FRIENDS); if (NET.room) NET.room.track(roomMe()); acctSave(); renderFriends(); renderServers();
+  if (!quiet) toast(`★ ${name} added you as a friend — they're in your Friends list now`); return true;
+}
+function onFriendAdded(d) { if (!d || d.fid === MYID || d.to !== nkey(myName())) return; addFriendFrom(d.from); }
+async function claimFriends() {
+  if (!ACC.token || !ACC.user) return;
+  try { const r = await rpc('br_claim_friends', { p_token: ACC.token }); const L = (r && r.friends) || []; const added = L.filter(n => addFriendFrom(n, true)); if (added.length) toast(`★ ${added.join(', ')} added you as a friend`); } catch (_) { }
+}
+{ const cg0 = claimGifts; claimGifts = async function () { await cg0(); await claimFriends(); }; }
+Object.assign(window.BR, { onFriendAdded, claimFriends });
 
 
 // ================= v8: ranked, achievements, daily shop, season pass, leaderboard (Hub) =================
