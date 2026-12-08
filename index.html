@@ -110,7 +110,7 @@ input[type=range]{width:130px;accent-color:var(--acc)}
     <h1>BULL<br><span>ROYALE</span></h1>
     <p class="sub">Drop onto Bull Island, crack open loot boxes, gear up and be the last player standing while the zone closes in.</p>
     <div><button class="big" id="bPlay">▶ PLAY</button></div>
-    <div class="mrow"><button class="sec" id="bHub">Hub</button><button class="sec" id="bLock">Locker</button><button class="sec" id="bTut">Tutorial</button><button class="sec" id="bHow">Controls</button></div>
+    <div class="mrow"><button class="sec" id="bHub">Hub</button><button class="sec" id="bProf">Profile</button><button class="sec" id="bCrew">Crew</button><button class="sec" id="bLock">Locker</button><button class="sec" id="bTut">Tutorial</button><button class="sec" id="bHow">Controls</button></div>
     <div id="acctChip" class="achip"></div>
     <div id="lvl" class="lvl"></div><div id="rankM" class="lvl" style="margin-top:6px"></div>
     <div class="stats"><div><b id="stC"><i class="coin"></i>0</b>Coins</div><div><b id="stW">0</b>Wins</div><div><b id="stK">0</b>Kills</div><div><b id="stG">0</b>Matches</div></div>
@@ -131,6 +131,7 @@ input[type=range]{width:130px;accent-color:var(--acc)}
       <div id="tab-online" class="hide">
         <div class="set"><label for="nameIn">Your player name<small>Friends find you by this name</small></label><input id="nameIn" class="tin" maxlength="16" autocomplete="off"></div>
         <div id="netSt" class="nst"></div>
+        <div class="set" style="gap:6px"><label>Private room<small>Only people with the code can join</small></label><div style="display:flex;gap:6px;flex-wrap:wrap"><button id="prCreate">Create</button><input id="prCode" inputmode="numeric" maxlength="4" placeholder="Code" style="width:80px"><button id="prJoin" class="sec">Join</button></div></div>
         <div id="srvL"></div>
       </div>
       <div id="tab-friends" class="hide">
@@ -141,6 +142,8 @@ input[type=range]{width:130px;accent-color:var(--acc)}
       <div id="tab-settings" class="hide">
         <div class="set"><label>Graphics</label><div class="seg" id="sGfx"><button data-v="0">Fast</button><button data-v="1">High</button><button data-v="2">Ultra</button></div></div>
         <div class="set"><label>Camera</label><div class="seg" id="sView"><button data-v="0">Third person</button><button data-v="1">First person</button></div></div>
+        <div class="set"><label>Touch buttons<small>Move and resize the buttons on your screen</small></label><button id="bCtlEd">Edit layout</button></div>
+        <div class="set"><label>Blocked players<small>You won't see their chat, invites or friend adds</small></label><div id="blkL" style="text-align:right"></div></div>
         <div class="set"><label for="sSens">Look speed</label><input type="range" id="sSens" min="0.4" max="2.2" step="0.1"></div>
         <div class="set"><label for="sVol">Sound volume</label><input type="range" id="sVol" min="0" max="1" step="0.05"></div>
         <div class="set"><label for="sMus">Music volume</label><input type="range" id="sMus" min="0" max="1" step="0.05"></div>
@@ -348,6 +351,9 @@ body.touch #teamP{top:52%;left:calc(max(10px,env(safe-area-inset-left)) + 80px);
 #acctP.hide{display:none}#acctForm{width:min(380px,94vw)}
 .af{display:block;font-weight:600;font-size:14px;margin-top:8px}.af .tin{width:100%;margin-top:4px}.af.hide{display:none}
 .achip{margin-top:10px;font-size:13px;color:var(--dim)}.achip b{color:var(--ink)}.achip button{color:var(--acc);font-weight:700;text-decoration:underline;padding:4px}
+#profP,#crewP{left:50%;top:50%;transform:translate(-50%,-50%);width:min(94vw,560px);max-height:88vh;overflow:auto;z-index:91}#profP.hide,#crewP.hide{display:none}
+.pfh{display:flex;gap:12px;align-items:center}.pfh img{width:110px;height:140px;border-radius:12px;background:#1b222c;object-fit:cover}.pfg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}.pfg div{background:rgba(255,255,255,.06);border-radius:8px;padding:6px;text-align:center}.pfg b{display:block;font:16px 'Russo One'}.pfg small{color:var(--dim);font-size:11px}.hrow{display:flex;justify-content:space-between;padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px}.mbar{height:6px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden}.mbar u{display:block;height:100%;background:var(--acc)}
+.ced{position:absolute;border-radius:50%;background:rgba(15,20,28,.7);border:2px dashed rgba(255,255,255,.7);color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;text-align:center;touch-action:none;user-select:none;transform-origin:center}.ced.sel{border-color:var(--acc);box-shadow:0 0 0 3px rgba(255,122,26,.4)}
 #giftP,#dailyP{left:50%;top:50%;transform:translate(-50%,-50%);width:min(94vw,520px);max-height:86vh;overflow:auto;z-index:90}#giftP.hide,#dailyP.hide{display:none}
 .dgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:8px 0}.dday{border:2px solid rgba(255,255,255,.15);border-radius:10px;padding:6px 2px;text-align:center;font-size:11px;background:rgba(255,255,255,.05)}.dday b{display:block;font:14px 'Russo One';color:#ffd23f}.dday.got{opacity:.5}.dday.now{border-color:var(--acc);background:rgba(255,122,26,.18)}
 #hubP{inset:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));z-index:72;display:flex;flex-direction:column;overflow:hidden}#hubP.hide{display:none}
@@ -416,6 +422,10 @@ body.touch #teamP{top:52%;left:calc(max(10px,env(safe-area-inset-left)) + 80px);
 <div id="invP" class="hide" style="position:fixed;left:50%;top:calc(60px + env(safe-area-inset-top));transform:translateX(-50%);z-index:96;background:rgba(10,15,22,.96);border:2px solid var(--acc);border-radius:14px;padding:12px 14px;width:min(92vw,420px);text-align:center"><b id="invT"></b><div style="display:flex;gap:8px;justify-content:center;margin-top:10px"><button id="invYes" style="background:var(--acc);color:#120800">Join</button><button id="invNo" class="sec">No thanks</button></div></div>
 <div id="giftP" class="panel hide"><div class="ph"><h3 id="giftT">Send a gift</h3><span class="cbal"><i class="coin"></i><b id="giftC">0</b></span><button id="giftX">✕ Close</button></div><div id="giftB"></div></div>
 <div id="dailyP" class="panel hide"><div class="ph"><h3>Daily reward</h3><button id="dailyX">✕</button></div><div id="dailyB"></div></div>
+<div id="profP" class="panel hide"><div class="ph"><h3>Player profile</h3><button id="profX">✕ Close</button></div><div id="profB"></div></div>
+<div id="crewP" class="panel hide"><div class="ph"><h3>Crew</h3><button id="crewX">✕ Close</button></div><div id="crewB"></div></div>
+<div id="ctlEd" class="hide" style="position:fixed;inset:0;z-index:120;background:rgba(5,10,16,.78);touch-action:none"><div style="position:absolute;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);display:flex;gap:8px;align-items:center;background:rgba(10,15,22,.95);border:1px solid var(--line);border-radius:12px;padding:8px 10px;z-index:2;flex-wrap:wrap;justify-content:center;max-width:94vw"><b id="ctlSel" style="min-width:90px">Drag a button</b><span>Size</span><input id="ctlSize" type="range" min="0.6" max="1.8" step="0.05" value="1" style="width:120px"><button id="ctlReset" class="sec">Reset all</button><button id="ctlDone" style="background:var(--acc);color:#120800">Done</button></div><div id="ctlArea" style="position:absolute;inset:0"></div></div>
+<div id="specBar" class="hide" style="position:fixed;left:50%;top:calc(90px + env(safe-area-inset-top));transform:translateX(-50%);z-index:60;background:rgba(10,15,22,.9);border:1px solid var(--line);border-radius:12px;padding:6px 12px;display:flex;gap:10px;align-items:center"><span id="specT">Watching</span><button id="specNext" class="sec">Next</button><button id="specStop">Stop watching</button></div>
 <div id="flashO"></div>
 <div id="showBan" class="hide"></div>
 <div id="rotate">Turn your device sideways to play ↻</div>
@@ -1703,7 +1713,7 @@ const LOCK = Object.assign({ coins: 5, own: [], eq: { o: '', h: '', c: '', g: {}
 if (!LOCK.eq.g) LOCK.eq.g = {};
 const saveLock = () => { store.set('locker', LOCK); acctSave(); };
 const findS = (L, id) => L.find(s => s.id === id) || L[0];
-function myLook() { return { o: LOCK.eq.o, h: LOCK.eq.h, c: LOCK.eq.c, g: Object.assign({}, LOCK.eq.g), skin: LOCK.skin, hair: LOCK.hair, bt: LOCK.bt | 0, hs: LOCK.hs | 0 }; }
+function myLook() { return { o: LOCK.eq.o, h: LOCK.eq.h, c: LOCK.eq.c, g: Object.assign({}, LOCK.eq.g), skin: LOCK.skin, hair: LOCK.hair, bt: LOCK.bt | 0, hs: LOCK.hs | 0, ct: window.__crew || '' }; }
 function randLook() {
   const L = { o: '', h: '', c: pick(CHUTES).id, g: {}, skin: Math.floor(Math.random() * SKINS.length), hair: Math.floor(Math.random() * HAIR.length) }; L.bt = Math.random() < .4 ? 1 : 0; L.hs = L.bt ? pick([3, 3, 5, 4, 1]) : pick([0, 0, 1, 2, 4]);
   if (Math.random() < .45) L.o = pick(OSKINS.slice(1, 5)).id;
@@ -1848,9 +1858,9 @@ class Char {
     m.armsGun.visible = !!w; m.armsIdle.visible = !w;
   }
   gunSkin(k) { return this.look.g[k] || this.look.g.any || ''; }
-  gearSig() { const w = this.wep, L = this.look; return [w ? w.k : '', w ? w.r : -1, this.vest ? this.vest.r : -1, this.helmet ? this.helmet.r : -1, this.pack ? this.pack.r : -1, this.outfit ? this.outfit.r : -1].join(',') + '|' + [L.o, L.h, L.c, w ? this.gunSkin(w.k) : '', L.skin, L.hair, L.bt | 0, L.hs | 0].join(','); }
+  gearSig() { const w = this.wep, L = this.look; return [w ? w.k : '', w ? w.r : -1, this.vest ? this.vest.r : -1, this.helmet ? this.helmet.r : -1, this.pack ? this.pack.r : -1, this.outfit ? this.outfit.r : -1].join(',') + '|' + [L.o, L.h, L.c, w ? this.gunSkin(w.k) : '', L.skin, L.hair, L.bt | 0, L.hs | 0, L.ct || ''].join(','); }
   setSig(s) { if (s === this.sig) return; this.sig = s; const parts = s.split('|'), a = parts[0].split(',');
-    if (parts[1]) { const b = parts[1].split(','); this.look = { o: b[0], h: b[1], c: b[2], g: { any: b[3] }, skin: +b[4] || 0, hair: +b[5] || 0, bt: +b[6] || 0, hs: +b[7] || 0 }; if (this.m.bt !== this.look.bt || this.m.hs !== this.look.hs) this.rebuildModel(); } const n = i => +a[i]; this.w = [a[0] ? { t: 'weapon', k: a[0], r: n(1), mag: 99 } : null, null]; this.cur = 0; this.vest = n(2) >= 0 ? mkGear('vest', n(2)) : null; this.helmet = n(3) >= 0 ? mkGear('helmet', n(3)) : null; this.pack = n(4) >= 0 ? { t: 'pack', r: n(4) } : null; this.outfit = n(5) >= 0 ? { t: 'outfit', r: n(5) } : null; this.applyLook(); }
+    if (parts[1]) { const b = parts[1].split(','); this.look = { o: b[0], h: b[1], c: b[2], g: { any: b[3] }, skin: +b[4] || 0, hair: +b[5] || 0, bt: +b[6] || 0, hs: +b[7] || 0, ct: b[8] || '' }; if (this.m.bt !== this.look.bt || this.m.hs !== this.look.hs) this.rebuildModel(); } const n = i => +a[i]; this.w = [a[0] ? { t: 'weapon', k: a[0], r: n(1), mag: 99 } : null, null]; this.cur = 0; this.vest = n(2) >= 0 ? mkGear('vest', n(2)) : null; this.helmet = n(3) >= 0 ? mkGear('helmet', n(3)) : null; this.pack = n(4) >= 0 ? { t: 'pack', r: n(4) } : null; this.outfit = n(5) >= 0 ? { t: 'outfit', r: n(5) } : null; this.applyLook(); }
   remove() { if (this.m.root.parent) this.m.root.parent.remove(this.m.root); }
 }
 const eyeOf = (c, o) => o.set(c.p.x, c.p.y + (c.stance ? stEye(c) : 1.62), c.p.z);
@@ -2671,7 +2681,7 @@ function updateCamera(dt) {
   else if (c.state === 'drive') {
     const v = c.veh; if (v.kind !== 'tank' && !PL.fire && performance.now() - PL.lastLook > 1400) { PL.camYaw += angDiff(PL.camYaw, v.yaw) * Math.min(1, dt * 2.5); PL.camPitch = lerp(PL.camPitch, -.16, Math.min(1, dt * 2)); }
     pivot.set(v.p.x, v.p.y + (v.kind === 'heli' ? 2.6 : v.kind === 'tank' ? 3 : 2.1), v.p.z); dist = v.kind === 'bike' ? 5 : v.kind === 'heli' ? 13 : v.kind === 'tank' ? 10 : 7.5; side = 0; up = v.kind === 'heli' ? 2 : .6; fov = 70 + Math.min(14, Math.abs(v.spd) * .3);
-  } else if (c.state === 'dead') { const sp = G.squad ? CH.find(o => o.alive && o.team === c.team && o.state !== 'plane') : null; const f = sp || c; pivot.set(f.p.x, f.p.y + 1.5, f.p.z); dist = sp ? 5 : 7; side = 0; up = 1.5; if (sp) PL.camYaw += angDiff(PL.camYaw, sp.yaw) * Math.min(1, dt * 2); else PL.camYaw += dt * .25; }
+  } else if (c.state === 'dead') { const wt = G.specT ? byNid(G.specT) : null, sp = (wt && wt.alive && wt.state !== 'plane' ? wt : null) || (G.squad ? CH.find(o => o.alive && o.team === c.team && o.state !== 'plane') : null) || (G.specT ? CH.find(o => o.alive && !o.bot && o.state !== 'plane') || CH.find(o => o.alive && o.state !== 'plane') : null); const f = sp || c; pivot.set(f.p.x, f.p.y + 1.5, f.p.z); dist = sp ? 5 : 7; side = 0; up = 1.5; if (sp) PL.camYaw += angDiff(PL.camYaw, sp.yaw) * Math.min(1, dt * 2); else PL.camYaw += dt * .25; }
   else {
     pivot.set(c.p.x, c.p.y + (c.state === 'ground' ? stEye(c) : 1.62), c.p.z);
     if (c.state === 'fall' || c.state === 'chute') { dist = c.state === 'fall' ? 6 : 9; side = 0; up = 1.2; }
@@ -2863,7 +2873,7 @@ function updateTags() {
     if (c === ME || !c.alive || c.state === 'plane') continue;
     const mate = G.squad && c.team === ME.team, fr = c.remote && G.mode === 'online';
     if (!mate && !fr) continue; const d = camera.position.distanceTo(c.p); if (d > (mate ? 400 : 160)) continue;
-    const s = vis(c.p, 2.3); if (s) want.push({ s, t: (isFriend(c.name) ? '★ ' : '') + c.name + (mate ? ` · ${Math.ceil(c.hp)}` : ''), col: mate ? teamCol(c.team) : isFriend(c.name) ? '#46d369' : '#fff' });
+    const s = vis(c.p, 2.3); if (s) want.push({ s, t: (isFriend(c.name) ? '★ ' : '') + (c.look && c.look.ct ? `[${c.look.ct}] ` : '') + c.name + (mate ? ` · ${Math.ceil(c.hp)}` : ''), col: mate ? teamCol(c.team) : isFriend(c.name) ? '#46d369' : '#fff' });
   }
   for (const v of VH) {
     if (v.dead || v.hp >= v.hpMax || (ME.veh === v)) continue; const d = camera.position.distanceTo(v.p); if (d > 80) continue;
@@ -2979,6 +2989,7 @@ let NAME = (() => { try { return new URLSearchParams(location.search).get('name'
 const myName = () => NAME || ('Player' + MYID.slice(0, 4).toUpperCase());
 const nkey = n => String(n).toLowerCase().replace(/[l1|]/g, 'i').replace(/0/g, 'o');
 const isFriend = n => FRIENDS.some(f => nkey(f) === nkey(n));
+function srvById(id) { let s = SERVERS.find(x => x.id === id); if (!s && /^p\d{4}$/.test(String(id))) { s = { id, n: 'Private room ' + id.slice(1), max: 16, sq: 1, priv: 1 }; SERVERS.push(s); } return s; }
 function amHost() { return G.mode !== 'online' || NET.host; }
 function netSend(ev, payload) { if (NET.room && G.mode === 'online') NET.room.send({ type: 'broadcast', event: ev, payload }); }
 function setNet(st, why) { NET.status = st; const e = $('netSt'); e.className = 'nst' + (st === 'on' ? '' : ' off'); e.innerHTML = st === 'on' ? '<b>●</b> Online — pick a server' : st === 'connecting' ? 'Connecting to servers…' : `<b>●</b> Offline. ${esc(why || 'Online servers work when the game runs on its own website (like Vercel). Solo vs bots still works.')}`; renderServers(); renderFriends(); }
@@ -2998,26 +3009,26 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) setT
 function lobbyTrack() { if (NET.lobby) NET.lobby.track({ n: myName(), s: NET.srv ? NET.srv.id : '', m: G.phase === 'play' && G.mode === 'online' ? 1 : 0, p: G.phase === 'play' && G.mode !== 'online' ? (G.mode === 'tut' ? 'tut' : (G.gm || 'br')) : '' }); }
 function lobbyList() { const L = []; for (const k in NET.lp) { const p = NET.lp[k][0]; if (p) L.push({ nid: k, n: p.n, s: p.s, m: p.m, p: p.p }); } return L; }
 function friendAlerts() {
-  for (const p of lobbyList()) if (p.nid !== MYID && isFriend(p.n)) { const was = NET.friendWas[p.n.toLowerCase()]; if (p.s && was !== p.s) { const sv = SERVERS.find(s => s.id === p.s); if (sv) toast(`★ ${p.n} joined ${sv.n}`); } NET.friendWas[p.n.toLowerCase()] = p.s; }
+  for (const p of lobbyList()) if (p.nid !== MYID && isFriend(p.n)) { const was = NET.friendWas[p.n.toLowerCase()]; if (p.s && was !== p.s) { const sv = srvById(p.s); if (sv) toast(`★ ${p.n} joined ${sv.n}`); } NET.friendWas[p.n.toLowerCase()] = p.s; }
 }
 function renderServers() {
   const el = $('srvL'); if (!el) return; const L = lobbyList();
-  el.innerHTML = SERVERS.map(sv => {
+  el.innerHTML = SERVERS.filter(s => !s.priv).map(sv => {
     const here = L.filter(p => p.s === sv.id), fr = here.filter(p => p.nid !== MYID && isFriend(p.n));
     return `<div class="sv"><div><b>${esc(sv.n)}</b><small>${here.length} online · max ${sv.max} players${fr.length ? ` · <span class="fr">★ ${fr.map(f => esc(f.n)).join(', ')}</span>` : ''}</small></div><button data-sv="${sv.id}" ${NET.status !== 'on' ? 'disabled' : ''}>Join</button></div>`;
   }).join('');
 }
-$('srvL').addEventListener('click', e => { const b = e.target.closest('[data-sv]'); if (!b) return; audioInit(); joinServer(SERVERS.find(s => s.id === b.dataset.sv)); });
+$('srvL').addEventListener('click', e => { const b = e.target.closest('[data-sv]'); if (!b) return; audioInit(); joinServer(srvById(b.dataset.sv)); });
 function renderFriends() {
   const el = $('frL'); if (!el) return; const L = lobbyList();
   if (!FRIENDS.length) { el.innerHTML = '<p style="color:var(--dim);font-size:14px">Add your friends by their player name. You will see which server they are on and can join them.</p>'; return; }
   el.innerHTML = FRIENDS.map((f, i) => {
-    const p = L.find(x => nkey(x.n) === nkey(f) && x.nid !== MYID), sv = p && p.s ? SERVERS.find(s => s.id === p.s) : null;
+    const p = L.find(x => nkey(x.n) === nkey(f) && x.nid !== MYID), sv = p && p.s ? srvById(p.s) : null;
     const st = !p ? '<span class="dot"></span>Offline' : p.p ? `<span class="dot srv"></span>Playing ${p.p === 'tut' ? 'the tutorial' : p.p === 'train' ? 'in the Training ground' : p.p === 'tdm' ? 'a solo Team DM' : 'a solo match'} vs bots — can't join. Invite them to an online server!` : sv ? `<span class="dot srv"></span>On ${esc(sv.n)}${p.m ? ' · in a match' : ' · waiting'}` : '<span class="dot on"></span>Online in the menu';
-    return `<div class="sv"><div><b>${esc(f)}</b><small>${st}</small></div>${sv ? `<button data-jf="${sv.id}" ${NET.status !== 'on' ? 'disabled' : ''}>Join</button>` : ''}${p && NET.srv && (!sv || sv.id !== NET.srv.id) ? `<button data-inv="${esc(p.n)}">Invite</button>` : ''}<button data-gift="${esc(f)}" title="Send a gift">🎁</button><button class="xbtn" data-rf="${i}" aria-label="Remove friend">✕</button></div>`;
+    return `<div class="sv"><div><b class="frn" data-prof="${esc(f)}" style="cursor:pointer;text-decoration:underline dotted">${esc(f)}</b><small>${st}</small></div>${p && p.m && sv ? `<button data-watch="${sv.id}" data-wn="${esc(p.n)}">Watch</button>` : ''}${sv ? `<button data-jf="${sv.id}" ${NET.status !== 'on' ? 'disabled' : ''}>Join</button>` : ''}${p && NET.srv && (!sv || sv.id !== NET.srv.id) ? `<button data-inv="${esc(p.n)}">Invite</button>` : ''}<button data-gift="${esc(f)}" title="Send a gift">🎁</button><button class="xbtn" data-rf="${i}" aria-label="Remove friend">✕</button></div>`;
   }).join('');
 }
-$('frL').addEventListener('click', e => { const j = e.target.closest('[data-jf]'), r = e.target.closest('[data-rf]'); if (j) joinServer(SERVERS.find(s => s.id === j.dataset.jf)); if (r) { FRIENDS.splice(+r.dataset.rf, 1); store.set('friends', FRIENDS); renderFriends(); renderServers(); } });
+$('frL').addEventListener('click', e => { const j = e.target.closest('[data-jf]'), r = e.target.closest('[data-rf]'); if (j) joinServer(srvById(j.dataset.jf)); if (r) { FRIENDS.splice(+r.dataset.rf, 1); store.set('friends', FRIENDS); renderFriends(); renderServers(); } });
 $('fAdd').onclick = async () => {
   let v = $('fIn').value.trim(); if (!v || isFriend(v) || nkey(v) === nkey(myName())) return;
   try { const r = await rpc('br_find_user', { p_user: v }); if (r && r.user) { if (r.user !== v) toast(`Added ${r.user} — that's how their account name is spelled`); v = r.user; } else toast(`No account called ${v} yet — added anyway (works if they play as a guest with this name)`); } catch (_) {}
@@ -3030,7 +3041,7 @@ function joinServer(sv) {
   NET.srv = sv; NET.joinT = Date.now(); NET.host = false; NET.info = null; NET.cd = null; NET.ready = false; NET.chat = [];
   const ch = NET.sb.channel('brs-' + sv.id, { config: { presence: { key: MYID }, broadcast: { self: false } } });
   ch.on('presence', { event: 'sync' }, () => roomSync(ch.presenceState()));
-  for (const ev of ['start', 'p', 'b', 'hit', 'die', 'loot', 'vhit', 'clk', 'end', 'lobby', 'gren', 'brk', 'knock', 'rev', 'rkt', 'ping', 'qc', 'emo', 'chat', 'late']) ch.on('broadcast', { event: ev }, ({ payload }) => onNet(ev, payload));
+  for (const ev of ['start', 'p', 'b', 'hit', 'die', 'loot', 'vhit', 'clk', 'end', 'lobby', 'gren', 'brk', 'knock', 'rev', 'rkt', 'ping', 'qc', 'emo', 'chat', 'late', 'spec']) ch.on('broadcast', { event: ev }, ({ payload }) => onNet(ev, payload));
   ch.subscribe(st => { if (st === 'SUBSCRIBED') { NET.room = ch; ch.track(roomMe()); lobbyTrack(); showRoom(); } });
   $('roomT').textContent = sv.n; $('roomS').textContent = 'Joining…'; $('roomL').innerHTML = ''; $('roomP').classList.remove('hide'); $('menu').classList.add('hide');
 }
@@ -3053,7 +3064,7 @@ function squadTeams(M) {
   return out;
 }
 function roomSync(state) {
-  const L = []; for (const k in state) { const p = state[k][0]; if (p) L.push({ nid: k, name: p.n, t: p.t, f: p.f || [], rd: !!p.rd, inv: (NET.invited || []).includes(nkey(p.n)) }); }
+  const L = []; for (const k in state) { const p = state[k][0]; if (p && !p.sp) L.push({ nid: k, name: p.n, t: p.t, f: p.f || [], rd: !!p.rd, inv: (NET.invited || []).includes(nkey(p.n)) }); }
   L.sort((a, b) => a.t - b.t || (a.nid < b.nid ? -1 : 1)); NET.members = L;
   const was = NET.host; NET.host = !!L.length && L[0].nid === MYID;
   if (G.mode === 'online' && G.phase === 'play') {
@@ -3102,6 +3113,7 @@ function onNet(ev, d) {
     case 'lobby': NET.info = d; renderRoom(); break;
     case 'chat': onChat(d); break;
     case 'late': onLate(d); break;
+    case 'spec': onSpec(d); break;
     case 'clk': if (playing && Math.abs(G.T - d.T) > .6) G.T = d.T + .1; break;
     case 'p': {
       if (!playing) return; const c = byNid(d.i); if (!c || c.isP || !c.alive) return;
@@ -3479,7 +3491,7 @@ function lkItems() {
   if (t === 'g') return GSKINS.map(s => Object.assign({ key: 'g:' + LK.gun + ':' + s.id, slot: 'g' }, s));
   return [];
 }
-const lkOwned = it => !it.id || (!it.p && !it.lv && !it.shop && !it.pass) || LOCK.own.includes(it.key);
+const lkOwned = it => !it.id || (!it.p && !it.lv && !it.shop && !it.pass && !it.mast) || LOCK.own.includes(it.key);
 const lkEq = it => it.slot === 'g' ? (LOCK.eq.g[LK.gun] || '') === it.id : it.slot === 'e' ? (LOCK.eq.e || 'dance') === it.id : (LOCK.eq[it.slot] || '') === it.id;
 function renderLocker() {
   $('lkC').textContent = LOCK.coins;
@@ -3495,7 +3507,7 @@ function renderLocker() {
   }
   $('lkL').innerHTML = lkItems().map(it => {
     const own = lkOwned(it), eq = lkEq(it), rc = RAR[it.r].c, conf = LK.conf === it.key;
-    const label = eq ? (it.slot === 'e' ? 'Victory emote' : 'Equipped') : own ? (it.slot === 'e' ? 'Tap to set as victory emote' : 'Tap to equip') : it.lv ? `Reach level ${it.lv}` : it.shop ? 'Daily shop only' : it.pass ? `Season pass tier ${it.pass}` : conf ? 'Tap again to buy' : `<i class="coin"></i>${it.p}`;
+    const label = eq ? (it.slot === 'e' ? 'Victory emote' : 'Equipped') : own ? (it.slot === 'e' ? 'Tap to set as victory emote' : 'Tap to equip') : it.mast ? `Mastery: ${it.mast} kills with this gun` : it.lv ? `Reach level ${it.lv}` : it.shop ? 'Daily shop only' : it.pass ? `Season pass tier ${it.pass}` : conf ? 'Tap again to buy' : `<i class="coin"></i>${it.p}`;
     return `<button class="lki ${eq ? 'eq' : ''} ${own ? '' : 'lock'} ${!own && LOCK.coins < it.p ? 'cant' : ''} ${conf ? 'conf' : ''}" data-k="${esc(it.key)}" style="border-color:${rc}"><b>${esc(it.n)}</b><em style="color:${rc}">${RAR[it.r].n.toUpperCase()}</em>${it.c ? `<div class="sw" style="background:${it.c}"></div>` : ''}<span>${label}</span></button>`;
   }).join('');
 }
@@ -3516,6 +3528,7 @@ $('lkL').onclick = e => {
   const it = lkItems().find(x => x.key === b.dataset.k); if (!it) return;
   if (it.slot === 'e') LK.em = { k: it.id, t: 0, long: true };
   if (lkOwned(it)) { if (it.slot === 'g') LOCK.eq.g[LK.gun] = it.id; else LOCK.eq[it.slot] = it.id; LK.conf = null; saveLock(); sGear(); }
+  else if (it.mast) { toast(`Get ${it.mast} kills with this gun to unlock it (you have ${(LOCK.mast || {})[LK.gun] || 0})`); }
   else if (it.lv || it.shop || it.pass) { toast(it.lv ? `Reach level ${it.lv} to unlock this` : it.shop ? 'This one is only sold in the Daily shop (Hub)' : `Unlock it on Season pass tier ${it.pass}`); }
   else if (LOCK.coins < it.p) { toast(`You need ${it.p - LOCK.coins} more coins — play matches to earn them`); LK.conf = null; }
   else if (LK.conf !== it.key) { LK.conf = it.key; sUI(); }
@@ -4884,7 +4897,7 @@ function sendInvite(name) {
 }
 function onInvite(d) {
   if (!d || d.to !== nkey(myName()) || d.fid === MYID) return;
-  const sv = SERVERS.find(s => s.id === d.s); if (!sv) return;
+  const sv = srvById(d.s); if (!sv) return;
   if (NET.srv && NET.srv.id === sv.id) return;
   INV = { sv, from: d.from, t: Date.now() };
   $('invT').innerHTML = `★ ${esc(d.from)} invites you to <span style="color:var(--acc)">${esc(sv.n)}</span>${G.phase === 'play' ? '<br><small style="color:var(--dim)">You\'ll join after this match</small>' : ''}`;
@@ -5072,6 +5085,242 @@ async function claimFriends() {
 }
 { const cg0 = claimGifts; claimGifts = async function () { await cg0(); await claimFriends(); }; }
 Object.assign(window.BR, { onFriendAdded, claimFriends });
+
+
+// ================= v11: private rooms, spectate, block, weapon mastery, profiles, crews, custom touch buttons =================
+
+// ---------- block players ----------
+LOCK.block = LOCK.block || [];
+const isBlocked = n => (LOCK.block || []).some(b => nkey(b) === nkey(n));
+function renderBlocked() {
+  const el = $('blkL'); if (!el) return; const L = LOCK.block || [];
+  el.innerHTML = L.length ? L.map((n, i) => `<span style="display:inline-flex;gap:4px;align-items:center;margin:2px;background:rgba(255,255,255,.06);border-radius:8px;padding:2px 6px">${esc(n)}<button class="xbtn" data-unb="${i}" style="padding:0 6px">✕</button></span>`).join('') : '<small style="color:var(--dim)">Nobody blocked</small>';
+}
+$('blkL').addEventListener('click', e => { const b = e.target.closest('[data-unb]'); if (!b) return; const n = LOCK.block.splice(+b.dataset.unb, 1)[0]; saveLock(); renderBlocked(); toast(`Unblocked ${n}`); });
+function blockPlayer(n) {
+  if (!n || isBlocked(n) || nkey(n) === nkey(myName())) return; LOCK.block.push(n); saveLock();
+  const i = FRIENDS.findIndex(f => nkey(f) === nkey(n)); if (i >= 0) { FRIENDS.splice(i, 1); store.set('friends', FRIENDS); acctSave(); }
+  renderBlocked(); renderFriends(); toast(`Blocked ${n} — you won't see their chat, invites or friend adds`);
+}
+{
+  const oc = onChat; onChat = function (d) { if (d && d.n && isBlocked(d.n)) return; return oc(d); };
+  const oi = onInvite; onInvite = function (d) { if (d && d.from && isBlocked(d.from)) return; return oi(d); };
+  const af = addFriendFrom; addFriendFrom = function (n, q) { if (isBlocked(n)) return false; return af(n, q); };
+  renderRoomChat = function () {
+    const el = $('roomChat'); if (!el) return;
+    el.innerHTML = (NET.chat || []).filter(x => !isBlocked(x.n)).map(x => `<div><b style="color:${x.me ? 'var(--acc)' : '#9fd3ff'}">${esc(x.n)}:</b> ${esc(x.m)}${x.me ? '' : ` <button class="xbtn" data-blk="${esc(x.n)}" title="Block" style="padding:0 5px;font-size:11px">⛔</button>`}</div>`).join(''); el.scrollTop = 1e6;
+  };
+  $('roomChat').addEventListener('click', e => { const b = e.target.closest('[data-blk]'); if (b && confirmBlock(b.dataset.blk)) blockPlayer(b.dataset.blk), renderRoomChat(); });
+}
+function confirmBlock(n) { const now = Date.now(); if (confirmBlock.n === n && now - confirmBlock.t < 3000) { confirmBlock.n = null; return true; } confirmBlock.n = n; confirmBlock.t = now; toast(`Tap ⛔ again to block ${n}`); return false; }
+
+// ---------- private rooms ----------
+$('prCreate').onclick = () => { if (NET.status !== 'on') return toast('Online rooms work on the game website'); const code = String(1000 + Math.floor(Math.random() * 9000)); joinServer(srvById('p' + code)); toast(`Private room ${code} — tell your friends the code!`); };
+$('prJoin').onclick = () => { const c = $('prCode').value.trim(); if (!/^\d{4}$/.test(c)) return toast('Type the 4-digit room code'); if (NET.status !== 'on') return toast('Online rooms work on the game website'); joinServer(srvById('p' + c)); };
+{
+  const rr = renderRoom; renderRoom = function () { rr(); if (NET.srv && NET.srv.priv) { $('roomT').textContent = `🔒 Private room · code ${NET.srv.id.slice(1)}`; if (!(NET.info && NET.info.run)) $('roomS').textContent = 'Tell your friends the code: Online tab → Private room → type ' + NET.srv.id.slice(1) + ' → Join. ' + $('roomS').textContent; } if (NET.spec) $('roomS').textContent = '👀 Watching — waiting for the match. ' + $('roomS').textContent; };
+  const ps = pickServer; pickServer = function () { const hid = SERVERS.filter(s => s.priv); hid.forEach(s => SERVERS.splice(SERVERS.indexOf(s), 1)); try { return ps(); } finally { SERVERS.push(...hid); } };
+}
+
+// ---------- spectate a friend ----------
+const SPEC_SENT = new Set();
+{
+  const js = joinServer; joinServer = function (sv, spec) { NET.spec = !!spec; return js(sv); };
+  const rm = roomMe; roomMe = function () { return NET.spec ? { n: myName(), t: NET.joinT, sp: 1 } : rm(); };
+  const rs = roomSync;
+  roomSync = function (state) {
+    rs(state);
+    if (!NET.host || G.mode !== 'online' || G.phase !== 'play' || G.over || !G.startArgs) return;
+    for (const k in state) { const p = state[k][0]; if (p && p.sp && !SPEC_SENT.has(k)) { SPEC_SENT.add(k); NET.room.send({ type: 'broadcast', event: 'spec', payload: Object.assign({ to: k, T: +G.T.toFixed(2) }, G.startArgs) }); } }
+  };
+  const sm = startMatch;
+  startMatch = function (mode, seed, humans, max, diff, squad, ranked) {
+    SPEC_SENT.clear();
+    if (mode === 'online' && NET.spec) {
+      const coins = LOCK.coins, games = STATS.games, r = sm(mode, seed, humans, max, diff, squad, ranked);
+      LOCK.coins = coins; saveLock(); STATS.games = games; store.set('stats', STATS); G.paid = false; becomeSpectator(); return r;
+    }
+    $('dailyP').classList.add('hide'); G.spectating = false; G.specT = null; $('specBar').classList.add('hide'); return sm(mode, seed, humans, max, diff, squad, ranked);
+  };
+  const sr = showResult; showResult = function (win, final) { if (G.spectating) return; return sr(win, final); };
+  const tm = toMenu; toMenu = function (...a) { G.spectating = false; G.specT = null; $('specBar').classList.add('hide'); return tm(...a); };
+}
+function becomeSpectator() {
+  const me = new Char({ nid: MYID, name: myName(), isP: true }); me.alive = false; me.state = 'dead'; me.team = -99; me.hp = 0; me.m.root.visible = false;
+  ME = me; G.spectating = true;
+  const t = CH.find(c => !c.bot && nkey(c.name) === nkey(G.specWant || '')) || CH.find(c => !c.bot && c.alive);
+  G.specT = t ? t.nid : null; $('specBar').classList.remove('hide'); updSpec(); closePanels && closePanels();
+  msg(`Watching ${t ? t.name : 'the match'} — you can't play in this round`, '#9fd3ff', 3);
+}
+function updSpec() { const t = G.specT && byNid(G.specT); $('specT').textContent = `👀 Watching ${t ? (t.alive ? t.name : t.name + ' (out)') : '…'} · ${G.alive} alive`; }
+function onSpec(d) { if (!d || d.to !== MYID || !NET.spec || G.phase === 'play') return; startMatch('online', d.seed, d.h, d.max, d.diff, !!d.sq, !!d.rk); G.T = d.T; }
+function watchFriend(svId, name) { const sv = srvById(svId); if (!sv) return; if (NET.status !== 'on') return toast('Watching works on the game website'); G.specWant = name; joinServer(sv, true); toast(`Joining ${sv.n} to watch ${name}…`); }
+$('specNext').onclick = () => { const L = CH.filter(c => c.alive && c.state !== 'plane').sort((a, b) => (a.bot - b.bot)); if (!L.length) return; const i = L.findIndex(c => c.nid === G.specT); G.specT = L[(i + 1) % L.length].nid; updSpec(); };
+$('specStop').onclick = () => { NET.spec = false; leaveServer(); toMenu(); };
+setInterval(() => { if (!G.spectating) return; updSpec(); if (G.over && !G.specEnd) { G.specEnd = true; setTimeout(() => { if (G.spectating) { G.specEnd = false; toMenu(); } }, 12000); } }, 1000);
+// after you die online: the camera follows a friend who is still alive (if no teammate is)
+{ const od = onDeath; onDeath = function (c, att, wk) { od(c, att, wk); if (c === ME && G.mode === 'online' && !G.spectating) { const f = CH.find(o => o.alive && !o.bot && o !== ME && isFriend(o.name)); if (f) G.specT = f.nid; } }; }
+
+// ---------- weapon mastery ----------
+LOCK.mast = LOCK.mast || {};
+const MAST_LV = [10, 25, 50, 100, 200];
+GSKINS.push({ id: 'mastery', n: 'Mastery Gold', r: 4, p: 0, mast: 50 }, { id: 'diamond', n: 'Diamond', r: 5, p: 0, mast: 200 });
+{
+  const g0 = gunSkinMat;
+  gunSkinMat = function (id) {
+    if (id !== 'mastery' && id !== 'diamond') return g0(id); if (SKTEX[id]) return SKTEX[id];
+    const t = canvasTex(128, (g, s) => {
+      if (id === 'mastery') { const gr = g.createLinearGradient(0, 0, s, s); gr.addColorStop(0, '#2a1d05'); gr.addColorStop(.5, '#d4a52a'); gr.addColorStop(1, '#3a2a08'); g.fillStyle = gr; g.fillRect(0, 0, s, s); g.strokeStyle = 'rgba(0,0,0,.5)'; g.lineWidth = 2; for (let i = -s; i < s * 2; i += 14) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i + s, s); g.stroke(); } }
+      else { g.fillStyle = '#bfe9ff'; g.fillRect(0, 0, s, s); for (let i = 0; i < 60; i++) { const x = Math.random() * s, y = Math.random() * s, r = 6 + Math.random() * 16; g.fillStyle = `hsla(${190 + Math.random() * 30},90%,${70 + Math.random() * 25}%,.8)`; g.beginPath(); g.moveTo(x, y - r); g.lineTo(x + r * .7, y); g.lineTo(x, y + r); g.lineTo(x - r * .7, y); g.fill(); } }
+    });
+    return SKTEX[id] = new THREE.MeshStandardMaterial({ map: t, metalness: id === 'diamond' ? .9 : .75, roughness: id === 'diamond' ? .12 : .3, emissive: id === 'diamond' ? '#5fd8ff' : '#6a4a00', emissiveMap: t, emissiveIntensity: id === 'diamond' ? .35 : .2 });
+  };
+}
+function masteryLevel(n) { let l = 0; while (l < MAST_LV.length && n >= MAST_LV[l]) l++; return l; }
+function masteryKill(k) {
+  const n = LOCK.mast[k] = (LOCK.mast[k] || 0) + 1, i = MAST_LV.indexOf(n); if (i < 0) { saveLock(); return; }
+  const w = WEAP[k].name; let txt = '';
+  if (i === 0) { LOCK.coins += 50; txt = '+50 coins'; } else if (i === 1) { LOCK.coins += 100; txt = '+100 coins'; } else if (i === 2) { LOCK.own.push(`g:${k}:mastery`); txt = 'Mastery Gold skin unlocked!'; } else if (i === 3) { LOCK.coins += 300; txt = '+300 coins'; } else { LOCK.own.push(`g:${k}:diamond`); txt = 'DIAMOND skin unlocked!'; }
+  saveLock(); setTimeout(() => { say(`${w} mastery ${i + 1}`); toast(`🏅 ${w} mastery level ${i + 1} (${n} kills) — ${txt}`); sWin(); }, 600);
+}
+{ const od = onDeath; onDeath = function (c, att, wk) { od(c, att, wk); if (att && att === ME && c !== ME && !c.dummy && WEAP[wk] && G.mode !== 'tut' && G.gm !== 'train' && !(G.squad && c.team === ME.team)) masteryKill(wk); }; }
+
+// ---------- match history (for the profile) ----------
+let HIST = store.get('hist', []);
+{
+  const sr = showResult;
+  showResult = function (win, final) {
+    const r = sr(win, final);
+    if (G.statSaved && !G.histSaved && ME && G.mode !== 'tut' && !G.spectating) { G.histSaved = true; HIST.unshift({ t: Date.now(), m: G.map || 'bull', g: G.mode === 'online' ? 'online' : (G.gm || 'br'), p: ME.place || G.myPlace || 0, k: ME.kills || 0, w: win ? 1 : 0 }); HIST = HIST.slice(0, 15); store.set('hist', HIST); acctSave(); }
+    return r;
+  };
+  const sm = startMatch; startMatch = function (...a) { G.histSaved = false; return sm(...a); };
+  const cd = collectData; collectData = function () { return Object.assign(cd(), { hist: HIST }); };
+  const ad = applyData; applyData = function (d) { ad(d); if (d && Array.isArray(d.hist)) { HIST = d.hist; store.set('hist', HIST); } if (d && d.lock) { LOCK.block = LOCK.block || []; LOCK.mast = LOCK.mast || {}; } };
+}
+
+// ---------- avatar picture ----------
+let AVR = null;
+function renderAvatar(look) {
+  try {
+    if (!AVR) { const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); r.setSize(220, 280); r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; const sc = new THREE.Scene(); sc.add(new THREE.HemisphereLight('#e6f0ff', '#3a3428', 1.3)); const d = new THREE.DirectionalLight('#fff2dc', 2.4); d.position.set(1.5, 3, 3); sc.add(d); const cam = new THREE.PerspectiveCamera(28, 220 / 280, .1, 20); cam.position.set(.35, 1.55, 2.6); cam.lookAt(0, 1.35, 0); AVR = { r, sc, cam }; }
+    const L = look || {}, m = makeChar(SKINS[L.skin | 0] || SKINS[0], HAIR[L.hair | 0] || HAIR[0], { bt: L.bt | 0, hs: L.hs | 0 });
+    const O = OSKINS.find(x => x.id === (L.o || '')) || OSKINS[0]; m.shirt.color.set(O.shirt); m.pants.color.set(O.pants); if (O.glow) { m.shirt.emissive.set(O.glow); m.shirt.emissiveIntensity = .25; }
+    if (L.h) { try { m.hat.add(makeHat(L.h)); m.hair.visible = false; } catch (_) { } }
+    m.armsGun.visible = false; m.armsIdle.visible = true; m.root.rotation.y = -.35; AVR.sc.add(m.root); AVR.r.render(AVR.sc, AVR.cam);
+    const url = AVR.r.domElement.toDataURL('image/png'); AVR.sc.remove(m.root); m.root.traverse(o => { if (o.geometry) o.geometry.dispose(); }); return url;
+  } catch (e) { return ''; }
+}
+
+// ---------- player profile ----------
+async function openProfile(name) {
+  const mine = !name || nkey(name) === nkey(myName());
+  $('profP').classList.remove('hide'); $('profB').innerHTML = '<p class="lkhow">Loading…</p>';
+  let P;
+  if (mine) P = { u: myName(), me: 1, lvl: PROG.lvl, rp: RANK.pts, stats: STATS, hist: HIST, mast: LOCK.mast, crew: window.__crew || '', since: '', look: { skin: LOCK.skin, hair: LOCK.hair, bt: LOCK.bt, hs: LOCK.hs, o: LOCK.eq.o, h: LOCK.eq.h } };
+  else { try { P = await rpc('br_profile', { p_user: name }); } catch (_) { P = { error: 'Profiles of other players work on the game website' }; } }
+  if (!P || P.error) { $('profB').innerHTML = `<p>${esc((P && P.error) || 'Could not load')}${mine ? '' : ' — they may be playing as a guest.'}</p>`; return; }
+  const S = P.stats || {}, g = S.games || 0, w = S.wins || 0, k = S.kills || 0, M = P.mast || {};
+  const fav = Object.keys(M).sort((a, b) => M[b] - M[a])[0], T = TIERS[tierOf(P.rp || 0)];
+  const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago'; };
+  const gm = h => h.g === 'online' ? 'Online' : h.g === 'tdm' ? 'Team DM' : 'Battle Royale';
+  $('profB').innerHTML = `<div class="pfh"><img src="${renderAvatar(P.look)}" alt=""><div><h2 style="margin:0">${P.crew ? `<span style="color:var(--acc)">[${esc(P.crew)}]</span> ` : ''}${esc(P.u)}</h2>
+      <p style="margin:4px 0">Level ${P.lvl} · <span style="color:${T.c}">${T.n}</span> (${P.rp || 0} RP)</p>${P.since ? `<small class="lkhow">Playing since ${esc(P.since)}</small>` : ''}
+      <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">${mine ? '<button id="pfEdit" class="sec">Change look (Locker)</button>' : `${isFriend(P.u) ? '' : `<button data-pfadd="${esc(P.u)}">Add friend</button>`}<button data-pfgift="${esc(P.u)}" class="sec">🎁 Gift</button><button data-pfblk="${esc(P.u)}" class="sec">⛔ Block</button>`}</div></div></div>
+    <div class="pfg"><div><b>${w}</b><small>Wins</small></div><div><b>${k}</b><small>Kills</small></div><div><b>${g}</b><small>Matches</small></div><div><b>${g ? Math.round(w / g * 100) : 0}%</b><small>Win rate</small></div>
+      <div><b>${(k / Math.max(1, g - w)).toFixed(1)}</b><small>K/D</small></div><div><b style="font-size:13px">${fav ? esc(WEAP[fav] ? WEAP[fav].name : fav) : '—'}</b><small>Favourite gun</small></div><div><b>${Object.values(M).reduce((a, b) => a + b, 0)}</b><small>Gun kills</small></div><div><b>${Object.keys(M).filter(x => masteryLevel(M[x]) >= 3).length}</b><small>Gold guns</small></div></div>
+    <b>Weapon mastery</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin:6px 0 10px">${Object.keys(WEAP).map(x => { const n = M[x] || 0, l = masteryLevel(n), nx = MAST_LV[l]; return `<div><small>${esc(WEAP[x].name)} · Lv ${l}${nx ? ` · ${n}/${nx}` : ' · MAX'}</small><div class="mbar"><u style="width:${nx ? Math.min(100, n / nx * 100) : 100}%"></u></div></div>`; }).join('')}</div>
+    <b>Recent matches</b><div style="margin-top:4px">${(P.hist || []).length ? P.hist.slice(0, 10).map(h => `<div class="hrow"><span>${h.w ? '🏆 ' : ''}#${h.p || '?'} · ${h.k} kills</span><span>${gm(h)} · ${esc((MAPS[h.m] || MAPS.bull).n)}</span><small style="color:var(--dim)">${ago(h.t)}</small></div>`).join('') : '<p class="lkhow">No matches yet</p>'}</div>
+    ${mine ? '<p class="lkhow" style="margin-top:8px">Get kills with a gun to level up its mastery: Lv 1 (10 kills) +50 coins · Lv 2 (25) +100 · Lv 3 (50) Mastery Gold skin · Lv 4 (100) +300 · Lv 5 (200) Diamond skin.</p>' : ''}`;
+}
+$('profB').addEventListener('click', e => {
+  if (e.target.closest('#pfEdit')) { $('profP').classList.add('hide'); $('bLock').click(); return; }
+  const a = e.target.closest('[data-pfadd]'); if (a) { $('fIn').value = a.dataset.pfadd; $('fAdd').click(); a.remove(); return; }
+  const g = e.target.closest('[data-pfgift]'); if (g) { openGift(g.dataset.pfgift); return; }
+  const b = e.target.closest('[data-pfblk]'); if (b && confirmBlock(b.dataset.pfblk)) { blockPlayer(b.dataset.pfblk); $('profP').classList.add('hide'); }
+});
+$('profX').onclick = () => $('profP').classList.add('hide');
+$('bProf').onclick = () => { sUI(); openProfile(); };
+$('frL').addEventListener('click', e => {
+  const p = e.target.closest('[data-prof]'); if (p) { openProfile(p.dataset.prof); return; }
+  const w = e.target.closest('[data-watch]'); if (w) watchFriend(w.dataset.watch, w.dataset.wn);
+});
+
+// ---------- crews ----------
+let CREW = null, CREW_LV = 0;
+async function loadCrew() { if (!ACC.token || !ACC.user) { window.__crew = ''; CREW = null; return; } try { const r = await rpc('br_crew_info', { p_token: ACC.token }); CREW = r && r.crew; window.__crew = CREW ? CREW.tag : ''; } catch (_) { } }
+async function openCrew() {
+  $('crewP').classList.remove('hide');
+  if (!ACC.user) { $('crewB').innerHTML = '<p>Log in to make or join a crew — crews are saved to accounts.</p>'; return; }
+  $('crewB').innerHTML = '<p class="lkhow">Loading…</p>'; await loadCrew();
+  let board = []; try { board = await rpc('br_crew_board', {}); } catch (_) { }
+  const top = `<b>Crew leaderboard</b><div class="lbt" style="margin-top:6px">${(board || []).length ? board.map((c, i) => `<div class="lbr ${CREW && c.tag === CREW.tag ? 'me' : ''}"><span>#${i + 1}</span><b>[${esc(c.tag)}] ${esc(c.name)}</b><small>${c.w} wins · ${c.k} kills · ${c.n} players</small></div>`).join('') : '<p class="lkhow">No crews yet — make the first one!</p>'}</div>`;
+  if (!CREW) {
+    $('crewB').innerHTML = `<p class="lkhow" style="margin:0 0 8px">A crew is a team of friends (up to 20). Your crew tag shows next to your name in matches.</p>
+      <b>Make a crew</b><div style="display:flex;gap:6px;margin:6px 0 10px;flex-wrap:wrap"><input id="crName" maxlength="20" placeholder="Crew name" style="flex:1;min-width:140px"><input id="crTag" maxlength="4" placeholder="TAG" style="width:80px;text-transform:uppercase"><button id="crMake">Create</button></div>
+      <b>Join a crew</b><div style="display:flex;gap:6px;margin:6px 0 12px"><input id="crJoinTag" maxlength="4" placeholder="Crew tag" style="flex:1;text-transform:uppercase"><button id="crJoin" class="sec">Join</button></div>${top}`;
+  } else {
+    $('crewB').innerHTML = `<h2 style="margin:0 0 4px"><span style="color:var(--acc)">[${esc(CREW.tag)}]</span> ${esc(CREW.name)}</h2><p class="lkhow" style="margin:0 0 8px">Friends join with the tag <b>${esc(CREW.tag)}</b> (Crew → Join a crew).</p>
+      <div class="lbt">${(CREW.members || []).map(m => `<div class="lbr ${nkey(m.u) === nkey(myName()) ? 'me' : ''}"><span>${m.own ? '★' : '•'}</span><b class="frn" data-prof="${esc(m.u)}" style="cursor:pointer">${esc(m.u)}</b><small>Lv ${m.l} · ${m.w} wins · ${m.k} kills</small></div>`).join('')}</div>
+      <button id="crLeave" class="sec" style="margin:10px 0">Leave crew</button>${top}`;
+  }
+}
+$('crewB').addEventListener('click', async e => {
+  const t = e.target;
+  if (t.closest('[data-prof]')) { openProfile(t.closest('[data-prof]').dataset.prof); return; }
+  let r = null;
+  try {
+    if (t.id === 'crMake') r = await rpc('br_crew_create', { p_token: ACC.token, p_name: $('crName').value, p_tag: $('crTag').value });
+    else if (t.id === 'crJoin') r = await rpc('br_crew_join', { p_token: ACC.token, p_tag: $('crJoinTag').value });
+    else if (t.id === 'crLeave') { const now = Date.now(); if (!(CREW_LV && now - CREW_LV < 3000)) { CREW_LV = now; toast('Tap Leave crew again to confirm'); return; } CREW_LV = 0; r = await rpc('br_crew_leave', { p_token: ACC.token }); }
+    else return;
+  } catch (_) { toast('Crews work on the game website'); return; }
+  if (r && r.error) { toast(r.error); return; }
+  sWin(); await openCrew(); toast(CREW ? `You're in crew [${CREW.tag}]!` : 'You left the crew'); lobbyTrack();
+});
+$('crewX').onclick = () => $('crewP').classList.add('hide');
+$('bCrew').onclick = () => { sUI(); openCrew(); };
+{ const ai = acctIn; acctIn = function (r) { ai(r); loadCrew(); }; const ao = acctOut; acctOut = function (...a) { window.__crew = ''; CREW = null; return ao(...a); }; }
+setTimeout(loadCrew, 4000);
+
+// ---------- custom touch buttons ----------
+const CTL_IDS = ['tFire', 'tFire2', 'tAim', 'tJump', 'tRel', 'tHeal', 'tBag', 'tView', 'tNade', 'tNadeS', 'tCrouch', 'tProne', 'tPing', 'tChat', 'tEmote', 'tAct'];
+SET.ctl = SET.ctl || {};
+function applyCtl() {
+  for (const id of CTL_IDS) {
+    const el = $(id); if (!el) continue; const c = SET.ctl[id];
+    if (!c) { el.style.left = el.style.top = el.style.right = el.style.bottom = el.style.transform = ''; continue; }
+    el.style.left = (c.x * 100).toFixed(2) + '%'; el.style.top = (c.y * 100).toFixed(2) + '%'; el.style.right = 'auto'; el.style.bottom = 'auto'; el.style.transform = `translate(-50%,-50%) scale(${c.s || 1})`;
+  }
+}
+let CED = { sel: null, drag: null };
+function openCtlEd() {
+  const hud = $('touch'), hadHide = hud.classList.contains('hide'); hud.classList.remove('hide'); hud.style.visibility = 'hidden';
+  const area = $('ctlArea'), W = innerWidth, H = innerHeight; area.innerHTML = '';
+  CTL_IDS.forEach((id, i) => {
+    const el = $(id); if (!el) return; const pd = el.style.display, tr = el.style.transform; el.style.display = 'flex'; el.style.transform = SET.ctl[id] ? 'translate(-50%,-50%)' : '';
+    const r = el.getBoundingClientRect(); el.style.display = pd; el.style.transform = tr;
+    const c = SET.ctl[id] || { x: r.width ? (r.left + r.width / 2) / W : .1 + (i % 6) * .15, y: r.width ? (r.top + r.height / 2) / H : .3 + Math.floor(i / 6) * .15, s: 1 };
+    if (SET.ctl[id] && r.width) { /* r already includes scale; size from css */ }
+    const w = r.width || 56, h = r.height || 56;
+    const d = document.createElement('div'); d.className = 'ced'; d.dataset.id = id; d.textContent = (el.textContent || id).trim().slice(0, 12) || id;
+    Object.assign(d.style, { width: w + 'px', height: h + 'px', left: c.x * 100 + '%', top: c.y * 100 + '%', transform: `translate(-50%,-50%) scale(${c.s || 1})` }); d._c = { ...c };
+    area.appendChild(d);
+  });
+  if (hadHide) hud.classList.add('hide'); hud.style.visibility = '';
+  $('ctlEd').classList.remove('hide'); CED.sel = null; $('ctlSel').textContent = 'Drag a button';
+}
+function cedSelect(d) { document.querySelectorAll('.ced.sel').forEach(x => x.classList.remove('sel')); CED.sel = d; if (d) { d.classList.add('sel'); $('ctlSel').textContent = d.textContent; $('ctlSize').value = d._c.s || 1; } }
+$('ctlArea').addEventListener('pointerdown', e => { const d = e.target.closest('.ced'); if (!d) return; e.preventDefault(); cedSelect(d); CED.drag = { d, id: e.pointerId }; d.setPointerCapture(e.pointerId); });
+$('ctlArea').addEventListener('pointermove', e => { const g = CED.drag; if (!g || g.id !== e.pointerId) return; const x = clamp(e.clientX / innerWidth, .03, .97), y = clamp(e.clientY / innerHeight, .08, .97); g.d._c.x = x; g.d._c.y = y; g.d.style.left = x * 100 + '%'; g.d.style.top = y * 100 + '%'; });
+$('ctlArea').addEventListener('pointerup', () => { CED.drag = null; });
+$('ctlSize').oninput = () => { const d = CED.sel; if (!d) return; d._c.s = +$('ctlSize').value; d.style.transform = `translate(-50%,-50%) scale(${d._c.s})`; };
+$('ctlReset').onclick = () => { SET.ctl = {}; saveSet(); applyCtl(); openCtlEd(); toast('Buttons back to normal'); };
+$('ctlDone').onclick = () => { document.querySelectorAll('.ced').forEach(d => { SET.ctl[d.dataset.id] = { x: +d._c.x.toFixed(4), y: +d._c.y.toFixed(4), s: +(d._c.s || 1).toFixed(2) }; }); saveSet(); applyCtl(); $('ctlEd').classList.add('hide'); toast('Button layout saved'); };
+$('bCtlEd').onclick = () => { sUI(); openCtlEd(); };
+applyCtl();
+{ const rm = refreshMenu; refreshMenu = function () { rm(); renderBlocked(); }; }
+Object.assign(window.BR, { openProfile, openCrew, blockPlayer, isBlocked, watchFriend, masteryKill, applyCtl, openCtlEd, HIST: () => HIST, CREW: () => CREW });
 
 
 // ================= v8: ranked, achievements, daily shop, season pass, leaderboard (Hub) =================
