@@ -275,6 +275,9 @@ body.touch #teamP{top:52%;left:calc(max(10px,env(safe-area-inset-left)) + 80px);
 #tNade{width:52px;height:52px;right:calc(max(14px,env(safe-area-inset-right)) + 226px);bottom:calc(max(18px,env(safe-area-inset-bottom)) + 20px);font-size:11px!important}
 #tNadeS{width:34px;height:34px;right:calc(max(14px,env(safe-area-inset-right)) + 236px);bottom:calc(max(18px,env(safe-area-inset-bottom)) + 80px);font-size:16px!important}
 #tCrouch{width:58px;height:44px;border-radius:12px!important;right:calc(max(14px,env(safe-area-inset-right)) + 4px);bottom:calc(max(18px,env(safe-area-inset-bottom)) + 182px);font-size:11px!important}
+#tBuild,#tPiece,#tMat,#tAir{width:58px;height:44px;border-radius:12px!important;font-size:11px!important;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 236px)}
+#tMat{right:calc(max(14px,env(safe-area-inset-right)) + 4px)}#tPiece{right:calc(max(14px,env(safe-area-inset-right)) + 66px)}#tBuild{right:calc(max(14px,env(safe-area-inset-right)) + 128px);color:#9fd3ff}
+#tAir{right:calc(max(14px,env(safe-area-inset-right)) + 190px);bottom:calc(max(18px,env(safe-area-inset-bottom)) + 182px);background:rgba(192,57,43,.85)!important;color:#fff}
 #tProne{width:58px;height:44px;border-radius:12px!important;right:calc(max(14px,env(safe-area-inset-right)) + 66px);bottom:calc(max(18px,env(safe-area-inset-bottom)) + 182px);font-size:11px!important}
 #tPing{width:46px;height:40px;border-radius:10px!important;left:calc(max(14px,env(safe-area-inset-left)) + 6px);top:calc(38% + 66px);font-size:11px!important;color:#ffd23f}
 #tChat{width:46px;height:40px;border-radius:10px!important;left:calc(max(14px,env(safe-area-inset-left)) + 6px);top:calc(38% + 112px);font-size:11px!important}
@@ -295,6 +298,10 @@ body.touch #teamP{top:52%;left:calc(max(10px,env(safe-area-inset-left)) + 80px);
 </style>
 <div id="touch" class="hide">
   <div id="joyHint"></div><div id="joy"><i></i></div>
+  <div class="tb hide" id="tAir">AIR</div>
+  <div class="tb hide" id="tBuild">BUILD</div>
+  <div class="tb hide" id="tPiece">WALL</div>
+  <div class="tb hide" id="tMat">WOOD</div>
   <div class="tb" id="tFire">FIRE</div><div class="tb" id="tFire2">FIRE</div>
   <div class="tb" id="tAim">AIM</div><div class="tb" id="tJump">JUMP</div>
   <div class="tb" id="tRel">↻</div><div class="tb" id="tHeal">✚</div><div class="tb" id="tBag">BAG</div><div class="tb" id="tView">3rd</div><div class="tb" id="tNade">NADE</div><div class="tb" id="tNadeS">⟳</div><div class="tb" id="tCrouch">CROUCH</div><div class="tb" id="tProne">PRONE</div><div class="tb" id="tPing">PING</div><div class="tb" id="tChat">CHAT</div><div class="tb" id="tEmote">EMOTE</div>
@@ -381,7 +388,8 @@ body.touch #teamP{top:52%;left:calc(max(10px,env(safe-area-inset-left)) + 80px);
 <div id="pauseP" class="panel hide"><h3 style="font:22px 'Russo One';margin:4px 0 6px">Paused</h3><button class="big" id="resume">Resume</button><button class="sec" id="pHelp">Controls</button><button class="sec" id="quit">Leave match</button></div>
 <div id="resP" class="panel hide"><div class="rk" id="resRank">#1</div><h2 id="resT">BULL CHAMPION!</h2><div class="rs"><div><b id="resK">0</b>Kills</div><div><b id="resD">0</b>Damage</div><div><b id="resS">0:00</b>Survived</div></div><div id="podium"></div><p id="resCoin" style="margin:0 0 12px;font-weight:700;color:#ffd23f"></p><button class="sec" id="watch" style="width:100%;margin-bottom:8px">Keep watching</button><button class="big" id="again" style="width:100%">Play again</button><button class="sec" id="toMenu" style="width:100%;margin-top:10px">Main menu</button></div>
 <div id="tutP" class="panel hide"><div class="ph" style="margin:0"><span class="tn" id="tutN">STEP 1 / 13</span><button id="tutSkip">Skip tutorial</button></div><p id="tutTx"></p><div id="tutBtns"></div></div>
-<div id="roomP" class="panel hide"><div class="ph"><h3 id="roomT">Server</h3><button id="roomX">Leave server</button></div><p id="roomS" style="margin:0 0 8px;font-weight:700"></p><div id="roomL"></div><button id="roomReady" class="sec" style="margin-top:8px;width:100%">I'm ready</button><div id="roomChat" style="margin-top:8px;max-height:120px;overflow:auto;font-size:13px"></div><div style="display:flex;gap:6px;margin-top:6px"><input id="roomIn" maxlength="80" placeholder="Chat with everyone here…" style="flex:1"><button id="roomSend">Send</button></div><p style="font-size:12px;color:var(--dim);margin:8px 0 0">Empty spots are filled with NPC bots when the match starts.</p></div>
+<div id="roomP" class="panel hide"><div class="ph"><h3 id="roomT">Server</h3><button id="roomX">Leave server</button></div><p id="roomS" style="margin:0 0 8px;font-weight:700"></p><div id="roomL"></div><button id="roomReady" class="sec" style="margin-top:8px;width:100%">I'm ready</button><div id="cbBox" class="hide" style="margin-top:8px"><button id="cbBtn" class="sec" style="width:100%">⚔ Turn on crew battle</button><small id="cbInfo" style="display:block;color:var(--dim);margin-top:4px"></small></div>
+<div style="margin-top:8px"><div style="display:flex;justify-content:space-between;align-items:center"><b>🎯 Shooting range</b><button id="mgGo" class="sec">Play (30 s)</button></div><canvas id="mgC" width="320" height="140" style="width:100%;border-radius:10px;margin-top:6px;touch-action:none;background:#16202b"></canvas><small id="mgTop" style="color:var(--dim)"></small></div><div id="roomChat" style="margin-top:8px;max-height:120px;overflow:auto;font-size:13px"></div><div style="display:flex;gap:6px;margin-top:6px"><input id="roomIn" maxlength="80" placeholder="Chat with everyone here…" style="flex:1"><button id="roomSend">Send</button></div><p style="font-size:12px;color:var(--dim);margin:8px 0 0">Empty spots are filled with NPC bots when the match starts.</p></div>
 <div id="tags" style="position:fixed;inset:0;z-index:19;pointer-events:none"></div>
 <div id="toast" style="position:fixed;z-index:95;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);background:rgba(10,15,22,.92);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:700;display:none"></div>
 <div id="lockP" class="panel hide">
@@ -426,6 +434,10 @@ body.touch #teamP{top:52%;left:calc(max(10px,env(safe-area-inset-left)) + 80px);
 <div id="crewP" class="panel hide"><div class="ph"><h3>Crew</h3><button id="crewX">✕ Close</button></div><div id="crewB"></div></div>
 <div id="ctlEd" class="hide" style="position:fixed;inset:0;z-index:120;background:rgba(5,10,16,.78);touch-action:none"><div style="position:absolute;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);display:flex;gap:8px;align-items:center;background:rgba(10,15,22,.95);border:1px solid var(--line);border-radius:12px;padding:8px 10px;z-index:2;flex-wrap:wrap;justify-content:center;max-width:94vw"><b id="ctlSel" style="min-width:90px">Drag a button</b><span>Size</span><input id="ctlSize" type="range" min="0.6" max="1.8" step="0.05" value="1" style="width:120px"><button id="ctlReset" class="sec">Reset all</button><button id="ctlDone" style="background:var(--acc);color:#120800">Done</button></div><div id="ctlArea" style="position:absolute;inset:0"></div></div>
 <div id="specBar" class="hide" style="position:fixed;left:50%;top:calc(90px + env(safe-area-inset-top));transform:translateX(-50%);z-index:60;background:rgba(10,15,22,.9);border:1px solid var(--line);border-radius:12px;padding:6px 12px;display:flex;gap:10px;align-items:center"><span id="specT">Watching</span><button id="specNext" class="sec">Next</button><button id="specStop">Stop watching</button></div>
+<div id="jetF" class="hide" style="position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%);width:160px;height:8px;background:rgba(0,0,0,.5);border-radius:4px;overflow:hidden;z-index:30"><u style="display:block;height:100%;background:#ffb347"></u></div>
+<div id="radarT" class="hide" style="position:fixed;left:50%;top:calc(84px + env(safe-area-inset-top));transform:translateX(-50%);z-index:30;color:#ff5a4a;font:14px 'Russo One',sans-serif;text-shadow:0 1px 3px #000">📡 RADAR ACTIVE</div>
+<div id="cbHud" class="hide" style="position:fixed;left:50%;top:calc(56px + env(safe-area-inset-top));transform:translateX(-50%);z-index:30;background:rgba(0,0,0,.6);border-radius:10px;padding:4px 12px;font:14px 'Russo One',sans-serif;color:#fff"></div>
+<div id="bldH" class="hide" style="position:fixed;left:50%;bottom:calc(120px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;background:rgba(0,0,0,.6);border-radius:10px;padding:4px 12px;font:13px 'Russo One',sans-serif;color:#fff"></div>
 <div id="flashO"></div>
 <div id="showBan" class="hide"></div>
 <div id="rotate">Turn your device sideways to play ↻</div>
@@ -2713,7 +2725,7 @@ function feedLine(html, me) { const f = $('feed'), d = document.createElement('d
 function feedMsg(t) { feedLine(esc(t), false); }
 function feed(att, wk, v) {
   const me = att === ME || v === ME;
-  const wn = wk === 'zone' ? 'the zone' : wk === 'vehicle' ? 'Vehicle' : wk === 'cannon' ? 'Tank Cannon' : wk === 'barrel' ? 'Gas Barrel' : wk === 'frag' ? 'Frag Grenade' : wk === 'rocket' ? 'Rocket' : wk === 'boom' ? 'Explosion' : WEAP[wk] ? WEAP[wk].name : '';
+  const wn = wk === 'zone' ? 'the zone' : wk === 'vehicle' ? 'Vehicle' : wk === 'cannon' ? 'Tank Cannon' : wk === 'barrel' ? 'Gas Barrel' : wk === 'frag' ? 'Frag Grenade' : wk === 'rocket' ? 'Rocket' : wk === 'airstrike' ? 'Airstrike' : wk === 'knife' ? 'Throwing Knife' : wk === 'boom' ? 'Explosion' : WEAP[wk] ? WEAP[wk].name : '';
   if (att && att !== v) feedLine(`${esc(att.name)} <span style="color:var(--dim)">[${esc(wn)}]</span> ${esc(v.name)}`, me);
   else feedLine(`${esc(v.name)} ${wk === 'zone' ? 'was caught by the zone' : 'was eliminated'}`, me);
   if (att === ME && v !== ME) msg(`You eliminated ${v.name}`, '#ff9a4d', 2);
@@ -2872,7 +2884,9 @@ function updateTags() {
   for (const c of CH) {
     if (c === ME || !c.alive || c.state === 'plane') continue;
     const mate = G.squad && c.team === ME.team, fr = c.remote && G.mode === 'online';
-    if (!mate && !fr) continue; const d = camera.position.distanceTo(c.p); if (d > (mate ? 400 : 160)) continue;
+    const rad = G.radarT > G.T && !mate && c.p.distanceTo(ME.p) < 220;
+    if (!mate && !fr && !rad) continue; const d = camera.position.distanceTo(c.p); if (d > (mate ? 400 : rad ? 220 : 160)) continue;
+    if (rad && !fr) { const s = vis(c.p, 2.3); if (s) want.push({ s, t: '⚠ ENEMY', col: '#ff5a4a' }); continue; }
     const s = vis(c.p, 2.3); if (s) want.push({ s, t: (isFriend(c.name) ? '★ ' : '') + (c.look && c.look.ct ? `[${c.look.ct}] ` : '') + c.name + (mate ? ` · ${Math.ceil(c.hp)}` : ''), col: mate ? teamCol(c.team) : isFriend(c.name) ? '#46d369' : '#fff' });
   }
   for (const v of VH) {
@@ -2982,7 +2996,7 @@ canvas.addEventListener('contextmenu', e => e.preventDefault());
 canvas.addEventListener('wheel', e => { if (G.phase === 'play' && ME) switchWeapon(ME.cur ? 0 : 1); }, { passive: true });
 
 // ================= online (Supabase Realtime) =================
-const SB_URL = 'https://ncnmwogozluiqhhttspq.supabase.co', SB_KEY = 'sb_publishable_wD6k_02ketLAsk17b-uxzw_UbQtYEq9';
+const SB_URL = 'https://kplgcuoiokvudxnpyyol.supabase.co', SB_KEY = 'sb_publishable_0cCjFY8QXVHsPALbZkTCKA_NeZavKc_';
 const SERVERS = [{ id: 'as1', n: 'Asia 1 · Solo', max: 13 }, { id: 'as2', n: 'Asia 2 · Squads', max: 16, sq: 1 }, { id: 'as3', n: 'Asia 3 · Big Squads', max: 32, sq: 1 }, { id: 'eu1', n: 'Europe 1 · Squads', max: 16, sq: 1 }, { id: 'us1', n: 'America 1 · Solo', max: 20 }, { id: 'mini', n: 'Mini · Squads', max: 8, sq: 1 }, { id: 'rk1', n: 'Asia Ranked · Squads', max: 16, sq: 1, rk: 1 }, { id: 'rk2', n: 'Asia Ranked · Solo', max: 13, rk: 1 }];
 const NET = { sb: null, status: 'off', lobby: null, room: null, srv: null, members: [], host: false, lp: {}, info: null, cd: null, bcT: 0, pT: 0, bT: 0, friendWas: {} };
 let NAME = (() => { try { return new URLSearchParams(location.search).get('name'); } catch (_) { return null; } })() || store.get('name', ''), FRIENDS = store.get('friends', []);
@@ -3041,7 +3055,7 @@ function joinServer(sv) {
   NET.srv = sv; NET.joinT = Date.now(); NET.host = false; NET.info = null; NET.cd = null; NET.ready = false; NET.chat = [];
   const ch = NET.sb.channel('brs-' + sv.id, { config: { presence: { key: MYID }, broadcast: { self: false } } });
   ch.on('presence', { event: 'sync' }, () => roomSync(ch.presenceState()));
-  for (const ev of ['start', 'p', 'b', 'hit', 'die', 'loot', 'vhit', 'clk', 'end', 'lobby', 'gren', 'brk', 'knock', 'rev', 'rkt', 'ping', 'qc', 'emo', 'chat', 'late', 'spec']) ch.on('broadcast', { event: ev }, ({ payload }) => onNet(ev, payload));
+  for (const ev of ['start', 'p', 'b', 'hit', 'die', 'loot', 'vhit', 'clk', 'end', 'lobby', 'gren', 'brk', 'knock', 'rev', 'rkt', 'ping', 'qc', 'emo', 'chat', 'late', 'spec', 'as', 'bld', 'bdm']) ch.on('broadcast', { event: ev }, ({ payload }) => onNet(ev, payload));
   ch.subscribe(st => { if (st === 'SUBSCRIBED') { NET.room = ch; ch.track(roomMe()); lobbyTrack(); showRoom(); } });
   $('roomT').textContent = sv.n; $('roomS').textContent = 'Joining…'; $('roomL').innerHTML = ''; $('roomP').classList.remove('hide'); $('menu').classList.add('hide');
 }
@@ -3114,6 +3128,9 @@ function onNet(ev, d) {
     case 'chat': onChat(d); break;
     case 'late': onLate(d); break;
     case 'spec': onSpec(d); break;
+    case 'as': { const b = byNid(d.by); if (b && b !== ME) runAirstrike(d.x, d.z, b, false); break; }
+    case 'bld': onBuildNet(d); break;
+    case 'bdm': onBuildDmg(d); break;
     case 'clk': if (playing && Math.abs(G.T - d.T) > .6) G.T = d.T + .1; break;
     case 'p': {
       if (!playing) return; const c = byNid(d.i); if (!c || c.isP || !c.alive) return;
@@ -3386,7 +3403,7 @@ function step(dt) {
     if (lastIdx !== z.idx) { lastIdx = z.idx; setRing(z.next.cx, z.next.cz, z.next.r); }
     const sk = z.idx + z.stage; if (sk !== lastStage) { if (lastStage && z.stage === 'shrink') { msg('The zone is shrinking — get inside the white circle!', '#8fc6ff', 3); sAlert(); } if (lastStage && z.stage === 'wait' && z.idx > 0) msg('Zone stopped. Next circle marked on your map', '#cfe6ff', 2.5); lastStage = sk; }
   }
-  updatePings(dt); updateNades(dt); updateDoors(dt); knockTick(dt); squadRide(dt); recTick(dt); timeUp();
+  updatePings(dt); updateNades(dt); updateDoors(dt); knockTick(dt); squadRide(dt); recTick(dt); window.__dt = dt; timeUp();
   if (ME && ME.alive && G.mode !== 'tut') { G.surv = (G.surv || 0) + dt; if (G.surv >= 5) { G.surv -= 5; chal('survive', 5); } }
   PL.act = findAction();
   if (openBox && (!ME || !ME.alive || Math.hypot(openBox.x - ME.p.x, openBox.z - ME.p.z) > 3.2)) closeBox();
@@ -5254,7 +5271,7 @@ async function openCrew() {
   if (!ACC.user) { $('crewB').innerHTML = '<p>Log in to make or join a crew — crews are saved to accounts.</p>'; return; }
   $('crewB').innerHTML = '<p class="lkhow">Loading…</p>'; await loadCrew();
   let board = []; try { board = await rpc('br_crew_board', {}); } catch (_) { }
-  const top = `<b>Crew leaderboard</b><div class="lbt" style="margin-top:6px">${(board || []).length ? board.map((c, i) => `<div class="lbr ${CREW && c.tag === CREW.tag ? 'me' : ''}"><span>#${i + 1}</span><b>[${esc(c.tag)}] ${esc(c.name)}</b><small>${c.w} wins · ${c.k} kills · ${c.n} players</small></div>`).join('') : '<p class="lkhow">No crews yet — make the first one!</p>'}</div>`;
+  const top = `<b>Crew leaderboard</b><div class="lbt" style="margin-top:6px">${(board || []).length ? board.map((c, i) => `<div class="lbr ${CREW && c.tag === CREW.tag ? 'me' : ''}"><span>#${i + 1}</span><b>[${esc(c.tag)}] ${esc(c.name)}</b><small>${c.bw ? `⚔ ${c.bw} crew-battle wins · ` : ''}${c.w} wins · ${c.k} kills · ${c.n} players</small></div>`).join('') : '<p class="lkhow">No crews yet — make the first one!</p>'}</div>`;
   if (!CREW) {
     $('crewB').innerHTML = `<p class="lkhow" style="margin:0 0 8px">A crew is a team of friends (up to 20). Your crew tag shows next to your name in matches.</p>
       <b>Make a crew</b><div style="display:flex;gap:6px;margin:6px 0 10px;flex-wrap:wrap"><input id="crName" maxlength="20" placeholder="Crew name" style="flex:1;min-width:140px"><input id="crTag" maxlength="4" placeholder="TAG" style="width:80px;text-transform:uppercase"><button id="crMake">Create</button></div>
@@ -5321,6 +5338,378 @@ $('bCtlEd').onclick = () => { sUI(); openCtlEd(); };
 applyCtl();
 { const rm = refreshMenu; refreshMenu = function () { rm(); renderBlocked(); }; }
 Object.assign(window.BR, { openProfile, openCrew, blockPlayer, isBlocked, watchFriend, masteryKill, applyCtl, openCtlEd, HIST: () => HIST, CREW: () => CREW });
+
+
+// ================= v12 part 1+2: grappling hook, jetpack, night vision, thermal scope, kill streaks, crew battles, waiting-room mini-game =================
+
+// ---------- new items (they use the grenade slot: tap NADE to use) ----------
+Object.assign(GREN, {
+  grapple: { name: 'Grappling Hook', ic: 'HOOK', r: 3, desc: 'Aim at a wall, roof or hill up to 70 m away — it pulls you there. 3 uses' },
+  jetpack: { name: 'Jetpack', ic: 'JET', r: 4, desc: 'Puts on a jetpack: tap JUMP in the air to fly up. Fuel refills slowly' },
+  nvg: { name: 'Night Vision', ic: 'NV', r: 3, desc: 'Goggles: tap to switch night vision on and off' },
+});
+NADEC.grapple = '#8a6a3a'; NADEC.jetpack = '#c0392b'; NADEC.nvg = '#2e7d32';
+ATT.thermal = { n: 'Thermal Scope', slot: 'scope', ic: 'THRM', r: 4, zoom: 2.6, d: 'Enemies glow white-hot when you aim — great at night and in fog' };
+{
+  const gl = genLoot;
+  genLoot = function (tier, ...rest) {
+    const L = gl(tier, ...rest), drop = tier >= 5 || !!rest[0];
+    if (R() < (drop ? .5 : .1)) { const k = pick(['grapple', 'grapple', 'jetpack', 'nvg', 'nvg']); L.push({ t: 'gren', k, r: GREN[k].r, n: k === 'grapple' ? 3 : 1 }); }
+    if (R() < (drop ? .35 : .04)) L.push({ t: 'att', k: 'thermal', r: 4 });
+    return L;
+  };
+  // make sure everyone can carry the new items
+  const ck = c => { for (const k of ['grapple', 'jetpack', 'nvg']) if (c.gren && c.gren[k] == null) c.gren[k] = 0; };
+  const kc = killChar; killChar = function (c, ...a) { const r = kc(c, ...a); ck(c); c.jet = 0; c.nvgOn = false; return r; };
+  const sm = setupMatch; setupMatch = function (...a) { const r = sm(...a); for (const c of CH) { ck(c); c.jet = 0; c.nvgOn = false; c.grap = null; } return r; };
+}
+
+// ---------- using them ----------
+const ropeM = new THREE.Mesh(new THREE.CylinderGeometry(.02, .02, 1, 5), MT('#2a2a2a')); ropeM.visible = false; scene.add(ropeM);
+function aimDir(c) { return c.isP ? camera.getWorldDirection(new THREE.Vector3()) : new THREE.Vector3(Math.sin(c.yaw), 0, Math.cos(c.yaw)); }
+function grappleFrom(c) {
+  const o = c.isP ? camera.position.clone() : eyeOf(c, new THREE.Vector3()), d = aimDir(c);
+  let t = rayWorld(o, d, 90), hit = t < 90;
+  for (let s = 1; s < Math.min(t, 90); s += 1) { const p = o.clone().addScaledVector(d, s); if (p.y < heightAt(p.x, p.z) + .2) { t = s; hit = true; break; } }
+  const to = o.clone().addScaledVector(d, Math.max(0, t - .6));
+  if (!hit || to.distanceTo(c.p) > 72 || to.distanceTo(c.p) < 3) { if (c.isP) msg('Nothing to hook onto there (max 70 m)', '#ffd2a8', 1.6); return false; }
+  c.grap = { to, t: 0 }; c.state === 'ground' && (c.ground = false);
+  if (ME) toneHit(400, .2, .4, c.isP ? 0 : c.p.distanceTo(ME.p), 0, 'square');
+  return true;
+}
+{
+  const tn = throwNade;
+  throwNade = function (c, k, dir, net = true) {
+    if (k === 'nvg') { if (!c.gren.nvg) return false; c.nvgOn = !c.nvgOn; if (c.isP) { msg(`Night vision ${c.nvgOn ? 'ON' : 'OFF'}`, '#7dff7a', 1.4); sClick(AU.C ? AU.C.currentTime : 0, c.nvgOn ? 1400 : 700, .3); } return true; }
+    if (k === 'jetpack') { if (!c.gren.jetpack) return false; c.gren.jetpack--; c.jet = 100; if (c.isP) msg('Jetpack on! Tap JUMP in the air to fly up', '#ffb27a', 2.5); return true; }
+    if (k === 'grapple') { if (!c.gren.grapple || c.swim || c.state !== 'ground') return false; if (!grappleFrom(c)) return false; c.gren.grapple--; return true; }
+    return tn(c, k, dir, net);
+  };
+}
+function gadgetTick(dt) {
+  for (const c of CH) {
+    if (!c.alive) { c.grap = null; continue; }
+    if (c.grap) {
+      const g = c.grap; g.t += dt; const d = g.to.clone().sub(c.p), L = d.length();
+      if (L < 1.4 || g.t > 3 || c.state !== 'ground') { c.grap = null; c.vy = 4; if (c === ME) ropeM.visible = false; continue; }
+      c.p.addScaledVector(d.normalize(), Math.min(L, 30 * dt)); c.vy = 0; c.ground = false; if (c.vel) c.vel.set(0, 0, 0);
+      if (c === ME || (ME && c.p.distanceTo(ME.p) < 120)) { const a = c.p.clone().setY(c.p.y + 1.3); ropeM.position.copy(a).add(g.to).multiplyScalar(.5); ropeM.scale.y = a.distanceTo(g.to); ropeM.lookAt(g.to); ropeM.rotateX(Math.PI / 2); ropeM.visible = true; }
+    }
+    if (c.jet > 0 && c.jet < 100 && c.ground) c.jet = Math.min(100, c.jet + dt * 8);
+  }
+  if (!CH.some(c => c.grap)) ropeM.visible = false;
+}
+function jetBoost() {
+  const c = ME; if (!c || !c.alive || c.state !== 'ground' || !(c.jet > 0) || c.ground || c.swim) return false;
+  if (c.jet < 15) { msg('Jetpack fuel low — land to refill', '#ffd2a8', 1.2); return true; }
+  c.vy = Math.max(c.vy, 9.5); c.jet -= 15; c.p.y += .05;
+  for (let i = 0; i < 8; i++) smoke(c.p.clone().add(new THREE.Vector3(rand(-.3, .3), .6, rand(-.3, .3))), i < 3 ? '#ffb347' : '#cfcfcf', .4, .6, 0, -1.5, 0, .5);
+  nzBurst(.4, 500, .6, .35, 0, 0, 'lowpass'); return true;
+}
+addEventListener('keydown', e => { if (e.code === 'Space' && jetBoost()) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+$('tJump').addEventListener('pointerdown', e => { if (jetBoost()) e.stopImmediatePropagation(); }, true);
+
+// ---------- night vision + thermal (screen effects) ----------
+let VIS = { mode: '' }; const cv = renderer.domElement;
+function setThermalGlow(on) {
+  for (const c of CH) {
+    if (c === ME || !c.m) continue; const m = c.m, mats = [m.shirt, m.pants, m.skinMat];
+    if (on) { if (!c._th) c._th = mats.map(x => [x.emissive.getHex(), x.emissiveIntensity]); mats.forEach(x => { x.emissive.set('#ffffff'); x.emissiveIntensity = 1.4; }); }
+    else if (c._th) { mats.forEach((x, i) => { x.emissive.setHex(c._th[i][0]); x.emissiveIntensity = c._th[i][1]; }); c._th = null; }
+  }
+}
+function visionTick() {
+  let mode = '';
+  if (ME && ME.alive && G.phase === 'play') {
+    const w = ME.wep, aim = PL.aim && w && WEAP[w.k] && !WEAP[w.k].melee && wstats(w).scope === 'thermal';
+    if (aim) mode = 'thermal'; else if (ME.nvgOn) mode = 'nvg';
+  }
+  if (mode === VIS.mode) { if (mode === 'thermal') setThermalGlow(true); return; }
+  if (VIS.mode === 'thermal') setThermalGlow(false);
+  VIS.mode = mode;
+  cv.style.filter = mode === 'nvg' ? 'brightness(2.6) contrast(1.15) sepia(1) hue-rotate(55deg) saturate(2.6)' : mode === 'thermal' ? 'grayscale(1) contrast(1.7) brightness(.75)' : '';
+  if (mode === 'thermal') setThermalGlow(true);
+}
+{ const ws = wstats; wstats = function (it) { const s = ws(it); if (it && it.att && Object.values(it.att).includes('thermal')) s.scope = 'thermal'; return s; }; }
+
+// ---------- kill-streak rewards ----------
+G.streak = 0; G.radarT = 0; G.airstrike = 0;
+{
+  const od = onDeath;
+  onDeath = function (c, att, wk) {
+    od(c, att, wk);
+    if (c === ME) { G.streak = 0; return; }
+    if (att && att === ME && !c.dummy && G.mode !== 'tut' && G.gm !== 'train') {
+      G.streak++;
+      if (G.streak === 3) { G.radarT = G.T + 12; say('Radar online'); msg('3-kill streak: RADAR — enemies near you show in red for 12 s', '#ff8a7a', 3); }
+      if (G.streak === 5 || (G.streak > 5 && G.streak % 5 === 0)) { G.airstrike++; say('Airstrike ready'); msg('5-kill streak: AIRSTRIKE ready — tap AIR (or press U) while aiming at a spot', '#ffb27a', 3.5); }
+    }
+  };
+  const sm = startMatch; startMatch = function (...a) { G.streak = 0; G.radarT = 0; G.airstrike = 0; VIS.mode = 'x'; return sm(...a); };
+}
+function callAirstrike() {
+  if (!ME || !ME.alive || !G.airstrike || G.phase !== 'play') return;
+  const o = camera.position.clone(), d = camera.getWorldDirection(new THREE.Vector3());
+  let t = rayWorld(o, d, 320); for (let s = 2; s < t; s += 2) { const p = o.clone().addScaledVector(d, s); if (p.y < heightAt(p.x, p.z)) { t = s; break; } }
+  const at = o.addScaledVector(d, Math.min(t, 320)); if (Math.hypot(at.x - ME.p.x, at.z - ME.p.z) < 25) { msg('Too close! Aim at least 25 m away for the airstrike', '#ffd2a8', 2); return; } G.airstrike--;
+  msg('Airstrike incoming!', '#ffb27a', 2); netSend('as', { x: r2(at.x), z: r2(at.z), by: ME.nid }); runAirstrike(at.x, at.z, ME, true);
+}
+function runAirstrike(x, z, by, real) {
+  const dist = ME ? Math.hypot(x - ME.p.x, z - ME.p.z) : 0;
+  toneHit(160, 2.2, .25, Math.min(dist, 300), 0, 'sawtooth');
+  for (let i = 0; i < 6; i++) setTimeout(() => {
+    if (G.phase !== 'play') return; const px = x + rand(-9, 9), pz = z + rand(-9, 9), p = new THREE.Vector3(px, groundAt(px, pz) + .3, pz);
+    if (real) blast(p, by, 7.5, 115, 450, null, 'airstrike');
+    else explosionFX(p);
+  }, 2200 + i * 260);
+}
+addEventListener('keydown', e => { if (e.code === 'KeyU' && document.activeElement.tagName !== 'INPUT') callAirstrike(); });
+
+// ---------- extra touch buttons (AIR, BUILD, PIECE, MAT are added in the HUD) ----------
+tbtn('tAir', () => callAirstrike());
+function gearHudTick() {
+  const show = !!(ME && ME.alive && G.phase === 'play' && G.airstrike); $('tAir').classList.toggle('hide', !show);
+  if (ME && ME.jet > 0 && ME.alive && G.phase === 'play') { $('jetF').classList.remove('hide'); $('jetF').firstElementChild.style.width = ME.jet + '%'; } else $('jetF').classList.add('hide');
+  $('radarT').classList.toggle('hide', !(G.radarT > G.T && G.phase === 'play'));
+  if (G.cb && G.phase === 'play' && ME) crewHudTick();
+}
+
+// ---------- crew battles (private rooms) ----------
+$('cbBtn').onclick = () => { NET.cb = !NET.cb; if (NET.room) NET.room.track(roomMe()); sUI(); renderRoom(); };
+{
+  const rm = roomMe; roomMe = function () { const r = rm(); if (!r.sp) { r.ct = window.__crew || ''; r.cb = NET.cb ? 1 : 0; r.mg = MG.best || 0; r.mgp = MG.on ? 1 : 0; } return r; };
+  const st = squadTeams;
+  squadTeams = function (M) {
+    const tags = [...new Set(M.map(m => m.ct).filter(Boolean))];
+    if (!(NET.srv && NET.srv.priv && M.some(m => m.cb) && tags.length >= 2)) return st(M);
+    const out = {}; tags.sort(); M.forEach(m => { out[m.nid] = m.ct ? tags.indexOf(m.ct) : tags.length + Object.keys(out).length; }); return out;
+  };
+  const rr = renderRoom;
+  renderRoom = function () {
+    rr(); const priv = NET.srv && NET.srv.priv; $('cbBox').classList.toggle('hide', !priv);
+    if (priv) { const tags = [...new Set(NET.members.map(m => m.ct).filter(Boolean))], on = NET.members.some(m => m.cb);
+      $('cbBtn').textContent = NET.cb ? '⚔ Crew battle: ON (tap to turn off)' : '⚔ Turn on crew battle'; $('cbBtn').style.background = on ? '#c0392b' : '';
+      $('cbInfo').textContent = on ? (tags.length >= 2 ? `Crew battle: ${tags.map(t => '[' + t + ']').join(' vs ')} — each crew is one team` : 'Crew battle needs players from 2 different crews') : 'Two crews? Turn this on to play crew vs crew.'; }
+    const sc = NET.members.filter(m => m.mg).sort((a, b) => b.mg - a.mg).slice(0, 5);
+    $('mgTop').innerHTML = sc.length ? '🎯 Best here: ' + sc.map(m => `${esc(m.name)} ${m.mg}`).join(' · ') : '';
+  };
+  const rs = roomSync; roomSync = function (state) { rs(state); for (const m of NET.members) { const p = (state[m.nid] || [])[0]; if (p) { m.ct = p.ct || ''; m.cb = p.cb || 0; m.mg = p.mg || 0; m.mgp = p.mgp || 0; } } };
+  const sm = startMatch;
+  startMatch = function (mode, seed, humans, max, diff, squad, ranked) {
+    const tags = [...new Set((NET.members || []).map(m => m.ct).filter(Boolean))];
+    G.cb = mode === 'online' && NET.srv && NET.srv.priv && (NET.members || []).some(m => m.cb) && tags.length >= 2 ? tags.sort() : null; G.cbDone = false;
+    return sm(mode, seed, humans, max, diff, squad, ranked);
+  };
+  const eg = endGame;
+  endGame = function (wt) {
+    const r = eg(wt);
+    if (G.cb && !G.cbDone && ME && window.__crew && ACC.token) {
+      G.cbDone = true; const S = crewScores(), mine = window.__crew, vs = G.cb.filter(t => t !== mine).join(',');
+      const winTag = (CH.find(c => c.team === wt && c.look && c.look.ct) || {}).look; const won = winTag ? winTag.ct === mine : (S[mine] || 0) >= Math.max(...Object.values(S));
+      rpc('br_crew_result', { p_token: ACC.token, p_seed: G.seed | 0, p_won: !!won, p_vs: vs }).catch(() => { });
+      setTimeout(() => toast(won ? `⚔ Your crew [${mine}] won the crew battle!` : `⚔ Crew battle lost — [${mine}] ${S[mine] || 0} kills`), 1500);
+    }
+    return r;
+  };
+}
+function crewScores() { const S = {}; for (const c of CH) { const t = c.look && c.look.ct; if (t && G.cb.includes(t) && !c.bot) S[t] = (S[t] || 0) + (c.kills || 0); } return S; }
+function crewHudTick() { const S = crewScores(); $('cbHud').classList.remove('hide'); $('cbHud').innerHTML = '⚔ ' + G.cb.map(t => `<span style="color:${t === window.__crew ? '#7fd1ff' : '#ff8a7a'}">[${esc(t)}] ${S[t] || 0}</span>`).join(' — '); }
+{ const tm = toMenu; toMenu = function (...a) { $('cbHud').classList.add('hide'); cv.style.filter = ''; VIS.mode = ''; setThermalGlow(false); return tm(...a); }; }
+
+// ---------- waiting-room mini-game: shooting range ----------
+const MG = { on: false, t: 0, score: 0, best: 0, tg: [], last: 0 };
+function mgStart() { MG.on = true; if (NET.room) setTimeout(() => NET.room && NET.room.track(roomMe()), 0); MG.t = 30; MG.score = 0; MG.tg = []; MG.last = performance.now(); $('mgGo').textContent = 'Playing…'; requestAnimationFrame(mgLoop); }
+function mgLoop(now) {
+  const cvs = $('mgC'); if (!cvs || !MG.on) return; const g = cvs.getContext('2d'), W = cvs.width, H = cvs.height, dt = Math.min(.05, (now - MG.last) / 1000); MG.last = now; MG.t -= dt;
+  if (Math.random() < dt * 2.2 && MG.tg.length < 4) MG.tg.push({ x: 20 + Math.random() * (W - 40), y: 20 + Math.random() * (H - 40), r: 10 + Math.random() * 10, life: 1.4 + Math.random() * .6, gold: Math.random() < .12 });
+  MG.tg.forEach(t => t.life -= dt); MG.tg = MG.tg.filter(t => t.life > 0);
+  g.fillStyle = '#16202b'; g.fillRect(0, 0, W, H); g.fillStyle = '#2a3a2a'; g.fillRect(0, H - 14, W, 14);
+  for (const t of MG.tg) { const a = Math.min(1, t.life * 2); g.globalAlpha = a; for (const [rr, col] of [[1, t.gold ? '#ffd23f' : '#e74c3c'], [.66, '#fff'], [.33, t.gold ? '#ffd23f' : '#e74c3c']]) { g.fillStyle = col; g.beginPath(); g.arc(t.x, t.y, t.r * rr, 0, 7); g.fill(); } g.globalAlpha = 1; }
+  g.fillStyle = '#fff'; g.font = 'bold 14px sans-serif'; g.fillText(`Score ${MG.score}   Time ${Math.max(0, Math.ceil(MG.t))}`, 8, 18);
+  if (MG.t <= 0) { MG.on = false; if (NET.room) NET.room.track(roomMe()); if (MG.score > MG.best) { MG.best = MG.score; store.set('mgbest', MG.best); if (NET.room) NET.room.track(roomMe()); } $('mgGo').textContent = `Play again (best ${MG.best})`; g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(0, 0, W, H); g.fillStyle = '#ffd23f'; g.font = 'bold 22px sans-serif'; g.fillText(`${MG.score} hits!`, W / 2 - 50, H / 2 + 8); renderRoom(); return; }
+  requestAnimationFrame(mgLoop);
+}
+MG.best = store.get('mgbest', 0);
+$('mgGo').onclick = () => { if (!MG.on) mgStart(); };
+$('mgC').addEventListener('pointerdown', e => {
+  if (!MG.on) return; const r = e.target.getBoundingClientRect(), x = (e.clientX - r.left) * e.target.width / r.width, y = (e.clientY - r.top) * e.target.height / r.height;
+  const i = MG.tg.findIndex(t => Math.hypot(t.x - x, t.y - y) < t.r + 4);
+  if (AU.C) sShot('pistol', 0, 0, true);
+  if (i >= 0) { MG.score += MG.tg[i].gold ? 3 : 1; MG.tg.splice(i, 1); if (AU.C) sClick(AU.C.currentTime, 1500, .2); }
+});
+
+// the waiting room waits for someone playing the shooting range (private rooms, or when you're alone) — up to 35 s
+{
+  const rt = roomTick;
+  roomTick = function (dt) {
+    if (NET.room && NET.host && NET.cd != null && !(G.mode === 'online' && CH.length > 0 && !G.over)) {
+      const playing = NET.members.some(m => m.mgp) && ((NET.srv && NET.srv.priv) || NET.members.length === 1);
+      if (playing) { NET.mgHold = NET.mgHold || Date.now(); if (Date.now() - NET.mgHold < 35000) NET.cd = Math.max(NET.cd, 4); } else NET.mgHold = 0;
+    }
+    return rt(dt);
+  };
+}
+CTL_IDS.push('tBuild', 'tPiece', 'tMat', 'tAir'); if (typeof applyCtl === 'function') applyCtl();
+// ---------- per-frame hook ----------
+{ const tu = timeUp; timeUp = function () { const dt = window.__dt || 1 / 60; try { gadgetTick(dt); visionTick(); gearHudTick(); } catch (e) { console.warn(e); } return tu(); }; }
+Object.assign(window.BR, { callAirstrike, grappleFrom, jetBoost, crewScores, MG, VIS });
+
+
+// ================= v12 part 3: building — walls, floors, ramps from wood and metal =================
+AMMO.wood = { name: 'Wood', pack: 30, ic: 'WOOD' }; AMMO.metal = { name: 'Metal', pack: 20, ic: 'METAL' };
+const BS = 4, BH = 3.4, BCOST = 10, BHP = { wood: 150, metal: 320 };
+const BMAT = { wood: MT('#9a6b3f', { roughness: .85 }), metal: MT('#8f9aa3', { metalness: .6, roughness: .4 }) };
+const BLD = { on: false, piece: 'wall', mat: 'wood', cd: 0, n: 0 };
+const PIECES = new Map(), PCELL = new Map(); // id -> piece, "cx,cz" -> [pieces]
+const ckey = (cx, cz) => cx + ',' + cz;
+{
+  const gl = genLoot;
+  genLoot = function (tier, ...rest) { const L = gl(tier, ...rest); if (R() < .45) L.push({ t: 'ammo', k: R() < .65 ? 'wood' : 'metal', r: 0, n: 20 + Math.floor(R() * 3) * 10 }); return L; };
+  const ck = c => { if (c.ammo) { if (c.ammo.wood == null) c.ammo.wood = 0; if (c.ammo.metal == null) c.ammo.metal = 0; } };
+  const kc = killChar; killChar = function (c, ...a) { const r = kc(c, ...a); ck(c); return r; };
+  const sm = setupMatch; setupMatch = function (...a) { clearPieces(); const r = sm(...a); for (const c of CH) { ck(c); if (G.gm === 'tdm' || G.gm === 'train') { c.ammo.wood = 60; c.ammo.metal = 30; } } BLD.on = false; return r; };
+}
+// ---------- piece geometry ----------
+function pieceGeo(k) {
+  if (k === 'wall') return new THREE.BoxGeometry(BS, BH, .3);
+  if (k === 'floor') return new THREE.BoxGeometry(BS, .2, BS);
+  const g = new THREE.BoxGeometry(BS, .2, Math.hypot(BS, BH)); g.rotateX(-Math.atan2(BH, BS)); return g; // ramp
+}
+const PGEO = { wall: pieceGeo('wall'), floor: pieceGeo('floor'), ramp: pieceGeo('ramp') };
+function makePiece(d) {
+  const p = { id: d.id, k: d.k, m: d.m, x: d.x, y: d.y, z: d.z, dir: d.dir, hp: d.hp || BHP[d.m], max: BHP[d.m], by: d.by, cols: [] };
+  const mesh = new THREE.Mesh(PGEO[p.k], BMAT[p.m]); mesh.castShadow = mesh.receiveShadow = true;
+  const ry = p.dir * Math.PI / 2; mesh.rotation.y = ry;
+  if (p.k === 'wall') mesh.position.set(p.x, p.y + BH / 2, p.z);
+  else if (p.k === 'floor') mesh.position.set(p.x, p.y - .1, p.z);
+  else mesh.position.set(p.x, p.y + BH / 2 - .1, p.z);
+  // frame lines so pieces read clearly
+  const edge = new THREE.LineSegments(new THREE.EdgesGeometry(PGEO[p.k]), new THREE.LineBasicMaterial({ color: p.m === 'wood' ? '#5a3a1e' : '#4b545c' })); mesh.add(edge);
+  scene.add(mesh); p.mesh = mesh;
+  const along = p.dir % 2 === 0; // wall faces ±z when dir is 0/2
+  if (p.k === 'wall') p.cols.push(addCol(along ? { k: 'bld', x0: p.x - BS / 2, x1: p.x + BS / 2, z0: p.z - .15, z1: p.z + .15, y0: p.y, y1: p.y + BH, piece: p } : { k: 'bld', x0: p.x - .15, x1: p.x + .15, z0: p.z - BS / 2, z1: p.z + BS / 2, y0: p.y, y1: p.y + BH, piece: p }));
+  if (p.k === 'floor') p.cols.push(addCol({ k: 'bld', x0: p.x - BS / 2, x1: p.x + BS / 2, z0: p.z - BS / 2, z1: p.z + BS / 2, y0: p.y - .2, y1: p.y, piece: p, thin: 1 }));
+  PIECES.set(p.id, p); const key = ckey(Math.floor(p.x / BS), Math.floor(p.z / BS)); if (!PCELL.has(key)) PCELL.set(key, []); PCELL.get(key).push(p);
+  return p;
+}
+function removePiece(p, fx) {
+  if (!p || !PIECES.has(p.id)) return; PIECES.delete(p.id); scene.remove(p.mesh); p.cols.forEach(b => b.off = true);
+  const L = PCELL.get(ckey(Math.floor(p.x / BS), Math.floor(p.z / BS))); if (L) L.splice(L.indexOf(p), 1);
+  if (fx) { const c = new THREE.Vector3(p.x, p.y + (p.k === 'floor' ? 0 : BH / 2), p.z); for (let i = 0; i < 10; i++) smoke(c.clone().add(new THREE.Vector3(rand(-1.5, 1.5), rand(-1, 1), rand(-1.5, 1.5))), p.m === 'wood' ? '#8a6a45' : '#9aa3aa', .8, 1.2, rand(-1, 1), rand(0, 2), rand(-1, 1), 1); if (ME) toneHit(p.m === 'wood' ? 120 : 260, .3, .4, c.distanceTo(ME.p), 0, p.m === 'wood' ? 'triangle' : 'square'); }
+}
+function clearPieces() { for (const p of [...PIECES.values()]) removePiece(p); BLD.n = 0; ghost.visible = false; }
+// standing on floors and ramps (only ones at or just below your feet, so you can still walk under them)
+let GY = -Infinity;
+function pieceTop(x, z, maxY) {
+  let best = -Infinity; const L = PCELL.get(ckey(Math.floor(x / BS), Math.floor(z / BS))); if (!L) return best;
+  for (const p of L) {
+    if (Math.abs(x - p.x) > BS / 2 || Math.abs(z - p.z) > BS / 2) continue;
+    let top = -Infinity;
+    if (p.k === 'floor') top = p.y;
+    else if (p.k === 'ramp') { const dx = Math.sin(p.dir * Math.PI / 2), dz = Math.cos(p.dir * Math.PI / 2), t = clamp(((x - p.x) * dx + (z - p.z) * dz) / BS + .5, 0, 1); top = p.y + t * BH; }
+    if (top <= maxY && top > best) best = top;
+  }
+  return best;
+}
+{
+  const ga = groundAt; groundAt = function (x, z) { const h = ga(x, z); if (GY === -Infinity || !PIECES.size) return h; const t = pieceTop(x, z, GY + 1.05); return t > h ? t : h; };
+  const mv = moveChar; moveChar = function (c, ...a) { GY = c.p.y; try { return mv(c, ...a); } finally { GY = -Infinity; } };
+  // bullets and explosions break pieces
+  const hb = hitBreakable; hitBreakable = function (b, p, dmg, att) { if (b && b.piece) { damagePiece(b.piece, dmg, att); return; } return hb(b, p, dmg, att); };
+  const bl = blast; blast = function (p, att, R_, ...rest) { const r = bl(p, att, R_, ...rest); if (!att || isLocalAtt(att)) for (const pc of [...PIECES.values()]) { const d = Math.hypot(pc.x - p.x, pc.z - p.z, pc.y + 1 - p.y); if (d < R_ + 2) damagePiece(pc, 260 * (1 - d / (R_ + 2)) + 60, att); } return r; };
+  const tm = toMenu; toMenu = function (...a) { BLD.on = false; clearPieces(); bldHud(); return tm(...a); };
+}
+function damagePiece(p, dmg, att) {
+  if (!PIECES.has(p.id)) return; if (att && !isLocalAtt(att)) return;
+  p.hp -= dmg; if (ME && Math.random() < .5) toneHit(p.m === 'wood' ? 220 : 700, .08, .15, p.mesh.position.distanceTo(ME.p), 0, 'square');
+  netSend('bdm', { id: p.id, hp: Math.max(0, Math.round(p.hp)) });
+  if (p.hp <= 0) removePiece(p, true); else p.mesh.material = p.hp < p.max * .35 ? (p.m === 'wood' ? BMAT_DMG.wood : BMAT_DMG.metal) : BMAT[p.m];
+}
+const BMAT_DMG = { wood: MT('#6e4a2a', { roughness: .95 }), metal: MT('#646d74', { metalness: .5, roughness: .6 }) };
+function onBuildDmg(d) { const p = PIECES.get(d.id); if (!p) return; p.hp = d.hp; if (p.hp <= 0) removePiece(p, true); else p.mesh.material = p.hp < p.max * .35 ? BMAT_DMG[p.m] : BMAT[p.m]; }
+function onBuildNet(d) { if (!PIECES.has(d.id)) { makePiece(d); if (ME) toneHit(d.m === 'wood' ? 300 : 600, .12, .25, Math.hypot(d.x - ME.p.x, d.z - ME.p.z), 0, 'square'); } }
+// ---------- where the next piece goes ----------
+const ghost = new THREE.Mesh(PGEO.wall, new THREE.MeshBasicMaterial({ color: '#5fb8ff', transparent: true, opacity: .28, depthWrite: false })); ghost.visible = false; scene.add(ghost);
+function planPiece(c = ME, d = camera.getWorldDirection(new THREE.Vector3()), kind = BLD.piece) {
+  const fx = d.x, fz = d.z, L = Math.hypot(fx, fz) || 1;
+  const dir = ((Math.round(Math.atan2(fx / L, fz / L) / (Math.PI / 2)) % 4) + 4) % 4, dx = Math.sin(dir * Math.PI / 2), dz = Math.cos(dir * Math.PI / 2);
+  const ahead = kind === 'wall' ? 2.2 : 3.2, tx = c.p.x + dx * ahead, tz = c.p.z + dz * ahead;
+  const cx = Math.floor(tx / BS), cz = Math.floor(tz / BS), mx = (cx + .5) * BS, mz = (cz + .5) * BS;
+  const g0 = groundAt(mx, mz), lv = Math.max(0, Math.round((c.p.y - g0) / BH)); let y = g0 + lv * BH;
+  if (kind === 'floor' && d.y > .35) y += BH; // looking up: build a roof
+  if (kind === 'wall') return { k: 'wall', x: mx - dx * BS / 2, z: mz - dz * BS / 2, y: y - .05, dir };
+  return { k: kind, x: mx, z: mz, y: kind === 'ramp' ? y - .05 : y, dir };
+}
+function pieceExists(pl) { for (const p of PIECES.values()) if (p.k === pl.k && Math.abs(p.x - pl.x) < .5 && Math.abs(p.z - pl.z) < .5 && Math.abs(p.y - pl.y) < 1 && (p.k !== 'wall' || p.dir % 2 === pl.dir % 2)) return true; return false; }
+function placePiece() {
+  const c = ME; if (!c || !c.alive || c.state !== 'ground' || c.swim || BLD.cd > 0) return;
+  if ((c.ammo[BLD.mat] || 0) < BCOST) { msg(`Not enough ${BLD.mat} (needs ${BCOST}) — find it in boxes or hit trees with a melee weapon`, '#ffd2a8', 2); return; }
+  const pl = planPiece(); if (pieceExists(pl)) return;
+  c.ammo[BLD.mat] -= BCOST; BLD.cd = .22;
+  const d = { id: MYID + '-' + (BLD.n++), k: pl.k, m: BLD.mat, x: +pl.x.toFixed(2), y: +pl.y.toFixed(2), z: +pl.z.toFixed(2), dir: pl.dir, by: c.nid };
+  makePiece(d); netSend('bld', d); toneHit(BLD.mat === 'wood' ? 320 : 620, .12, .3, 0, 0, 'square'); chal('build', 1);
+}
+// melee hits on trees, rocks and walls give wood
+{
+  const fw = fireWeapon;
+  fireWeapon = function (c, o, dir) {
+    const it = c.wep, melee = it && WEAP[it.k] && WEAP[it.k].melee, w0 = c.ammo ? c.ammo.wood : 0;
+    if (c.isP && BLD.on && !melee) return; // building, not shooting
+    const r = fw(c, o, dir);
+    if (melee && c.isP && c.ammo) { const eye = eyeOf(c, new THREE.Vector3()), t = rayWorld(eye, dir, 3); if (t < 3) { c.ammo.wood = w0 + 6; if (c.ammo.wood % 30 < 6) toast(`Wood ${c.ammo.wood}`); } }
+    return r;
+  };
+}
+// ---------- controls ----------
+function setBuild(on) { BLD.on = on && !!ME && ME.alive && ME.state === 'ground'; ghost.visible = false; if (BLD.on) msg('BUILD mode: FIRE to place', '#9fd3ff', 2); bldHud(); }
+function cyclePiece() { BLD.piece = { wall: 'floor', floor: 'ramp', ramp: 'wall' }[BLD.piece]; bldHud(); sUI(); }
+function cycleMat() { BLD.mat = BLD.mat === 'wood' ? 'metal' : 'wood'; bldHud(); sUI(); }
+function bldHud() {
+  const show = G.phase === 'play' && ME && ME.alive && ME.state === 'ground' && !ME.swim;
+  $('tBuild').classList.toggle('hide', !show); $('tBuild').textContent = BLD.on ? 'GUN' : 'BUILD'; $('tBuild').style.background = BLD.on ? 'rgba(95,184,255,.8)' : '';
+  $('tPiece').classList.toggle('hide', !(show && BLD.on)); $('tMat').classList.toggle('hide', !(show && BLD.on));
+  $('tPiece').textContent = BLD.piece.toUpperCase(); $('tMat').textContent = BLD.mat.toUpperCase();
+  const h = $('bldH'); h.classList.toggle('hide', !(show && BLD.on));
+  if (show && BLD.on) h.innerHTML = `🔨 ${BLD.piece.toUpperCase()} · ${BLD.mat} — 🪵 ${ME.ammo.wood || 0} · ⚙ ${ME.ammo.metal || 0}${IS_TOUCH ? '' : ' <small style="color:var(--dim)">(Y gun · 1 wall · 2 floor · 3 ramp · M material)</small>'}`;
+}
+tbtn('tBuild', () => setBuild(!BLD.on)); tbtn('tPiece', () => cyclePiece()); tbtn('tMat', () => cycleMat());
+addEventListener('keydown', e => {
+  if (!ME || G.phase !== 'play' || document.activeElement.tagName === 'INPUT') return;
+  if (e.code === 'KeyY') { setBuild(!BLD.on); return; }
+  if (!BLD.on) return;
+  const m = { Digit1: 'wall', Digit2: 'floor', Digit3: 'ramp' }[e.code];
+  if (m) { BLD.piece = m; bldHud(); e.stopImmediatePropagation(); e.preventDefault(); }
+  if (e.code === 'KeyM') { cycleMat(); e.stopImmediatePropagation(); }
+}, true);
+function buildTick(dt) {
+  BLD.cd = Math.max(0, BLD.cd - dt);
+  if (BLD.on && (!ME || !ME.alive || ME.state !== 'ground' || ME.swim)) setBuild(false);
+  if (BLD.on) {
+    const pl = planPiece(); ghost.geometry = PGEO[pl.k]; ghost.rotation.y = pl.dir * Math.PI / 2;
+    ghost.position.set(pl.x, pl.k === 'wall' ? pl.y + BH / 2 : pl.k === 'floor' ? pl.y - .1 : pl.y + BH / 2 - .1, pl.z);
+    ghost.material.color.set((ME.ammo[BLD.mat] || 0) >= BCOST && !pieceExists(pl) ? '#5fb8ff' : '#ff6a5a'); ghost.visible = true;
+    if (PL.fire) placePiece();
+  } else ghost.visible = false;
+  if (G.phase === 'play' && ME) { bldHud.t = (bldHud.t || 0) + dt; if (bldHud.t > .25) { bldHud.t = 0; bldHud(); } }
+}
+{ const tu = timeUp; timeUp = function () { try { buildTick(window.__dt || 1 / 60); } catch (e) { console.warn(e); } return tu(); }; }
+// bots throw up a quick wall when they get shot (max 4 per bot per match)
+{
+  const dc = damageChar;
+  damageChar = function (c, dmg, head, att, wk, raw) {
+    const r = dc(c, dmg, head, att, wk, raw);
+    try {
+      if (c.bot && c.alive && att && att !== c && c.state === 'ground' && !c.swim && isLocal(c) && G.gm !== 'train' && G.mode !== 'tut' && (c.bwall || 0) < 4 && !(c.bwT > G.T) && Math.random() < .45 && att.p.distanceTo(c.p) > 6) {
+        c.bwT = G.T + 7; c.bwall = (c.bwall || 0) + 1;
+        const d = att.p.clone().sub(c.p).setY(0).normalize(), pl = planPiece(c, d, 'wall');
+        if (!pieceExists(pl)) { const pd = { id: c.nid + '-' + MYID + '-' + (BLD.n++), k: 'wall', m: Math.random() < .3 ? 'metal' : 'wood', x: +pl.x.toFixed(2), y: +pl.y.toFixed(2), z: +pl.z.toFixed(2), dir: pl.dir, by: c.nid }; makePiece(pd); netSend('bld', pd); }
+      }
+    } catch (e) { console.warn(e); }
+    return r;
+  };
+  const sm = setupMatch; setupMatch = function (...a) { const r = sm(...a); for (const c of CH) { c.bwall = 0; c.bwT = 0; } return r; };
+}
+Object.assign(window.BR, { damageChar: (...a) => damageChar(...a), onBuildNet, rayWorld: (...a) => rayWorld(...a), camera, groundAt: (...a) => groundAt(...a), hitBreakable: (...a) => hitBreakable(...a), throwNade: (...a) => throwNade(...a), killChar: (...a) => killChar(...a), setBuild, placePiece, PIECES, BLD, planPiece, cyclePiece });
 
 
 // ================= v8: ranked, achievements, daily shop, season pass, leaderboard (Hub) =================
